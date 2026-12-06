@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản sao số kiểm soát mặn ĐBSCL</title>
+<meta name="description" content="Bản sao số vận hành công trình kiểm soát mặn vùng cửa sông Đồng bằng sông Cửu Long; đập hộp chìm, đập tàu thủy, thiết kế tự động. Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23, Trường Đại học Thủy lợi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<style>
+/* Một thế giới hình duy nhất: bản đồ đêm của châu thổ, sông sáng từ lam (ngọt) sang đỏ (mặn).
+   Bố cục: cột chữ hẹp bám lề trái, hình và phim tràn rộng; thang màu độ mặn 0–32 g/L là mô-típ xuyên suốt. */
+:root {
+  color-scheme: dark;
+  --nen: #050b18;         /* nền đêm */
+  --mat: #0b1628;         /* mặt thẻ */
+  --vien: rgba(132, 186, 255, .18);
+  --chu: #eaf2fb;
+  --chu2: #9db3cd;
+  --ngot: #4cc3ff;        /* nước ngọt: màu nhấn */
+  --man: #ff5a3c;         /* nước mặn: chỉ dùng cho thứ nói về mặn */
+  --thang: linear-gradient(90deg, #2f7bff 0%, #36c6ff 12%, #7ff0c3 25%, #ffe45c 50%, #ff9a3c 75%, #ff3b2f 100%);
+  --hien: 'Bahnschrift', 'Barlow Condensed', 'Roboto Condensed', 'Segoe UI', sans-serif;
+  --than: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --le: clamp(18px, 5vw, 84px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--nen); color: var(--chu); font: 400 17px/1.62 var(--than); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+img, video { max-width: 100%; display: block }
+a { color: var(--ngot) }
+a:focus-visible, button:focus-visible, input:focus-visible, video:focus-visible { outline: 3px solid var(--ngot); outline-offset: 3px }
+h1, h2, h3 { font-family: var(--hien); font-weight: 700; line-height: 1.08; text-wrap: balance; letter-spacing: .005em }
+h2 { font-size: clamp(34px, 5.2vw, 68px); text-transform: uppercase }
+h3 { font-size: clamp(24px, 2.6vw, 34px) }
+p { max-width: 66ch }
+.nhan { font: 600 13px/1.3 var(--than); letter-spacing: .26em; text-transform: uppercase; color: var(--ngot) }
+.nho { font-size: 13.5px; line-height: 1.5; color: var(--chu2) }
+.thang { height: 6px; border-radius: 3px; background: var(--thang) }
+section { padding: clamp(56px, 8vw, 120px) var(--le) }
+.dau-muc { display: grid; gap: 18px; margin-bottom: clamp(28px, 4vw, 52px) }
+.dau-muc p { color: var(--chu2); font-size: 18px }
+
+/* thanh trên */
+.thanh { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--le);
+  background: rgba(5, 11, 24, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--vien) }
+.thanh .dv { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: var(--chu) }
+.thanh img { width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 2px; flex: none }
+.thanh b { font: 700 19px/1.1 var(--hien); letter-spacing: .04em; white-space: nowrap }
+.thanh nav { display: flex; gap: clamp(10px, 2vw, 26px); flex-wrap: wrap; justify-content: flex-end }
+.thanh nav a { color: var(--chu2); text-decoration: none; font-size: 14.5px; font-weight: 500 }
+.thanh nav a:hover { color: var(--chu) }
+@media (max-width: 760px) { .thanh nav a:not(.giu) { display: none } }
+
+/* mở đầu */
+.mo { position: relative; padding: 0; isolation: isolate; overflow: hidden }
+.mo video, .mo .phu { position: absolute; inset: 0; width: 100%; height: 100% }
+.mo video { object-fit: cover; z-index: -2 }
+.mo .phu { z-index: -1; background: linear-gradient(90deg, rgba(5,11,24,.94) 0%, rgba(5,11,24,.74) 42%, rgba(5,11,24,.12) 78%), linear-gradient(0deg, var(--nen) 0%, rgba(5,11,24,0) 26%) }
+.mo .trong { padding: clamp(64px, 10vw, 150px) var(--le) clamp(60px, 8vw, 120px); display: grid; gap: 22px; max-width: 1180px }
+.mo h1 { margin-top: .2em; font-size: clamp(76px, 15vw, 232px); line-height: .98; text-transform: uppercase; letter-spacing: -.005em }
+.mo h1 span { display: block; font-size: clamp(25px, 3.5vw, 54px); line-height: 1.14; font-weight: 600; text-transform: none; margin-top: .42em; color: #dcebfb; letter-spacing: 0 }
+.mo .thang { width: min(520px, 70%) }
+.mo .thang-chu { display: flex; justify-content: space-between; width: min(520px, 70%); font-size: 12.5px; color: var(--chu2); margin-top: -14px }
+.mo p { font-size: clamp(17px, 1.5vw, 21px); color: #d3e2f3; max-width: 54ch }
+@media (max-width: 760px) { .mo .phu { background: linear-gradient(0deg, var(--nen) 0%, rgba(5,11,24,.74) 28%, rgba(5,11,24,.74) 100%) } .mo .thang, .mo .thang-chu { width: 100% } .mo .thang-chu span:nth-child(2) { display: none } }
+.nut { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px }
+.nut a { display: inline-block; padding: 13px 22px; border-radius: 6px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid var(--ngot); color: var(--chu) }
+.nut a.chinh { background: var(--ngot); color: #03111f }
+.nut a:hover { filter: brightness(1.12) }
+
+/* ba con số */
+.so { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding-top: 0; padding-bottom: clamp(40px, 6vw, 80px) }
+.so > div { padding: 26px clamp(14px, 2.4vw, 34px) 8px 0; border-top: 1px solid var(--vien); display: grid; gap: 8px; align-content: start }
+.so > div + div { padding-left: clamp(14px, 2.4vw, 34px); border-left: 1px solid var(--vien) }
+.so b { font: 700 clamp(34px, 4.3vw, 64px)/1 var(--hien); font-variant-numeric: tabular-nums; white-space: nowrap }
+.so b small { font-size: .46em; font-weight: 600; margin-left: .12em }
+.so span { color: var(--chu2); font-size: 16px; max-width: 34ch }
+@media (max-width: 760px) { .so { grid-template-columns: 1fr } .so > div + div { padding-left: 0; border-left: 0 } }
+
+/* so sánh hai phương án */
+.ss { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--vien); background: #02060e; --x: 50% }
+.ss video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.ss .b { clip-path: inset(0 0 0 var(--x)) }
+.ss .tay { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.4); pointer-events: none }
+.ss .tay::after { content: '◂ ▸'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: #fff; color: #03111f;
+  display: grid; place-items: center; font: 700 15px/1 var(--than); letter-spacing: .08em; box-shadow: 0 4px 18px rgba(0,0,0,.5) }
+.ss input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0 }
+.ss .ten { position: absolute; bottom: 14px; padding: 7px 13px; border-radius: 5px; font: 600 clamp(12px, 1.3vw, 16px)/1.2 var(--than); background: rgba(5,11,24,.86); border: 1px solid var(--vien); pointer-events: none }
+.ss .ten.a { left: 14px; border-left: 4px solid var(--man) } .ss .ten.b2 { right: 14px; border-left: 4px solid var(--ngot) }
+.duoi-ss { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 60px); margin-top: 22px; align-items: start }
+.duoi-ss .kq { font: 600 clamp(22px, 2.4vw, 32px)/1.22 var(--hien); text-wrap: balance }
+.duoi-ss .kq em { font-style: normal; color: var(--ngot) }
+@media (max-width: 760px) { .duoi-ss { grid-template-columns: 1fr } }
+
+/* phim */
+.phim { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px) }
+.phim figure { display: grid; gap: 14px; min-width: 0 }
+.phim video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid var(--vien); background: #02060e }
+.phim figcaption { display: grid; gap: 6px } .phim figcaption span { color: var(--chu2); font-size: 15.5px }
+@media (max-width: 900px) { .phim { grid-template-columns: 1fr } }
+
+/* năng lực */
+.nl { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 90px); background: var(--mat); border-block: 1px solid var(--vien) }
+.nl dl { display: grid; gap: 0 }
+.nl dl > div { display: grid; grid-template-columns: minmax(150px, .42fr) minmax(0, 1fr); gap: 8px 26px; padding: 20px 0; border-top: 1px solid var(--vien) }
+.nl dl > div:first-child { border-top: 0; padding-top: 0 }
+.nl dt { font: 700 23px/1.15 var(--hien); color: var(--ngot); text-transform: uppercase; letter-spacing: .02em } .nl dd { color: #d0deee }
+@media (max-width: 900px) { .nl { grid-template-columns: 1fr } .nl dl > div { grid-template-columns: 1fr } }
+
+/* kịch bản */
+.kb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px) }
+.kb figure { display: grid; gap: 12px; min-width: 0; align-content: start }
+.kb video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--vien); background: #02060e }
+.kb figcaption { display: grid; gap: 4px } .kb figcaption span { color: var(--chu2); font-size: 15px }
+@media (max-width: 900px) { .kb { grid-template-columns: 1fr } }
+
+/* công trình */
+.ct { display: grid; gap: clamp(30px, 5vw, 70px) }
+.ct article { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 60px); align-items: center }
+.ct article:nth-child(even) > :first-child { order: 2 }
+.ct img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--vien) }
+.ct .chu { display: grid; gap: 14px } .ct .chu p { color: #d0deee }
+.ct .dem { font: 700 clamp(40px, 5vw, 72px)/1 var(--hien); color: var(--ngot); font-variant-numeric: tabular-nums } .ct .dem small { display: block; font: 500 16px/1.4 var(--than); color: var(--chu2); margin: 8px 0 0 }
+@media (max-width: 900px) { .ct article { grid-template-columns: 1fr } .ct article:nth-child(even) > :first-child { order: 0 } }
+
+/* kết quả, ứng dụng */
+.kq2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 90px); background: var(--mat); border-block: 1px solid var(--vien) }
+.kq2 ul { list-style: none; display: grid; gap: 0; margin-top: 22px }
+.kq2 li { padding: 15px 0 15px 26px; border-top: 1px solid var(--vien); position: relative; color: #d6e3f2 }
+.kq2 li::before { content: ''; position: absolute; left: 0; top: 1.5em; width: 12px; height: 3px; background: var(--ngot) }
+.kq2 p { margin-top: 22px; color: #d6e3f2 }
+@media (max-width: 900px) { .kq2 { grid-template-columns: 1fr } }
+
+/* liên hệ */
+.lh { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(22px, 4vw, 60px); align-items: center }
+.lh .qr { width: clamp(150px, 20vw, 250px); aspect-ratio: 1; background: #fff; border-radius: 10px; padding: 10px }
+.lh .ten { font: 700 clamp(32px, 4.2vw, 58px)/1.05 var(--hien) }
+.lh dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 22px; margin-top: 18px; font-size: 18px }
+.lh dt { color: var(--chu2) } .lh dd { font-weight: 500; overflow-wrap: anywhere }
+@media (max-width: 620px) { .lh { grid-template-columns: 1fr } }
+footer { padding: 30px var(--le) 46px; border-top: 1px solid var(--vien); display: grid; gap: 16px }
+footer .lg { display: flex; align-items: center; gap: 12px; flex-wrap: wrap } footer .lg img { width: 62px; height: 62px; border-radius: 50%; background: #fff; padding: 3px }
+footer .lg b { font: 700 22px/1.15 var(--hien); letter-spacing: .03em }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+/* ===== đợt 3: đổi ngôn ngữ, sân khấu có nút chọn, thư viện hình, bộ duyệt, mô phỏng tương tác ===== */
+.nn { display: inline-flex; border: 1px solid var(--vien); border-radius: 999px; overflow: hidden; flex: none }
+.nn button { all: unset; cursor: pointer; padding: 9px 14px; font: 600 13px/1 var(--than); color: var(--chu2); letter-spacing: .06em }
+.nn button[aria-pressed="true"] { background: var(--ngot); color: #03111f }
+.thanh .phai { display: flex; align-items: center; gap: clamp(10px, 2vw, 22px); min-width: 0 }
+.chip { display: flex; flex-wrap: wrap; gap: 8px }
+.chip button { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; border: 1.5px solid var(--vien); font: 500 15px/1.2 var(--than); color: var(--chu) }
+.chip button:hover { border-color: var(--ngot) }
+.chip button[aria-pressed="true"] { background: var(--ngot); border-color: var(--ngot); color: #03111f; font-weight: 600 }
+.chip.to button { font: 700 clamp(19px, 2vw, 26px)/1.1 var(--hien); text-transform: uppercase; letter-spacing: .03em; padding: 12px 22px; border-radius: 8px }
+.san { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(18px, 3.4vw, 54px); align-items: start }
+.san .trai { display: grid; gap: 14px; min-width: 0 }
+.khung { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--vien); background: #02060e }
+.khung video, .khung img, .khung iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: 0 }
+.khung .the { position: absolute; left: 12px; top: 12px; padding: 6px 11px; border-radius: 5px; font: 600 12.5px/1.2 var(--than); letter-spacing: .04em; background: rgba(5,11,24,.86); border: 1px solid rgba(255,190,90,.7); color: #ffd28a; pointer-events: none }
+.san .ben { display: grid; gap: 16px; align-content: start } .san .ben p { color: #d0deee }
+.san ul.y { list-style: none; display: grid; gap: 0 } .san ul.y li { padding: 11px 0 11px 22px; border-top: 1px solid var(--vien); position: relative; color: #d6e3f2; font-size: 16px }
+.san ul.y li::before { content: ''; position: absolute; left: 0; top: 1.35em; width: 10px; height: 3px; background: var(--ngot) }
+.dem { font: 700 clamp(40px, 5vw, 72px)/1 var(--hien); color: var(--ngot); font-variant-numeric: tabular-nums } .dem small { display: block; font: 500 16px/1.4 var(--than); color: var(--chu2); margin: 8px 0 0 }
+.hai-so { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
+@media (max-width: 900px) { .san { grid-template-columns: 1fr } }
+.tv { background: var(--mat); border-block: 1px solid var(--vien) }
+.luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: clamp(10px, 1.6vw, 20px); margin-top: 22px }
+.luoi .h { all: unset; box-sizing: border-box; cursor: zoom-in; display: grid; gap: 9px; align-content: start; padding: 8px 8px 12px; border-radius: 10px; border: 1px solid var(--vien); background: #0e1c33 }
+.luoi .h:hover { border-color: var(--ngot) } .luoi .h img { width: 100%; height: auto; aspect-ratio: 640 / 420; border-radius: 6px; background: #fff }
+.luoi .h span { font-size: 14px; line-height: 1.4; color: #d6e3f2; padding: 0 4px } .luoi .h[hidden] { display: none }
+dialog#hop { border: 0; padding: 0; background: rgba(2, 6, 14, .96); color: var(--chu); width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0 }
+dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
+#hop .trong { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding: 12px clamp(10px, 3vw, 34px) 18px }
+#hop .tren { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 14px/1 var(--than); color: var(--chu2) }
+#hop button { all: unset; cursor: pointer; min-width: 46px; min-height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--vien); font: 600 20px/1 var(--than); color: var(--chu) }
+#hop button:hover { border-color: var(--ngot) } #hop .anh { display: grid; place-items: center; min-height: 0; overflow: auto }
+#hop .anh img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; border-radius: 6px }
+#hop .duoi { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center } #hop .duoi p { max-width: none; text-align: center; font-size: 16px; line-height: 1.4 }
+.bd .khung { aspect-ratio: 16 / 9; cursor: zoom-in } .bd .khung img { transition: opacity .5s; object-fit: cover } .bd .khung img.b { opacity: 0 } .bd .khung.kt img.b { opacity: 1 }
+.cap-doi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px) } .cap-doi figure { display: grid; gap: 12px; min-width: 0; align-content: start }
+.cap-doi figcaption { display: grid; gap: 6px } .cap-doi figcaption span { color: var(--chu2); font-size: 15.5px }
+@media (max-width: 900px) { .cap-doi { grid-template-columns: 1fr } }
+.tt3 { margin-top: clamp(30px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(18px, 3.4vw, 54px); align-items: center }
+.tt3 .khung { aspect-ratio: 16 / 10 } .tt3 .khung img { object-fit: cover; filter: brightness(.55) }
+.tt3 .khung .mo3 { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; text-align: center; padding: 18px }
+.tt3 .khung .mo3 button { all: unset; cursor: pointer; padding: 15px 26px; border-radius: 8px; background: var(--ngot); color: #03111f; font: 700 17px/1.2 var(--than) }
+.tt3 .khung .mo3 small { color: #d3e2f3; font-size: 13.5px; max-width: 44ch }
+.tt3 .lk { display: grid; gap: 10px; margin-top: 6px } .tt3 .lk a { display: flex; justify-content: space-between; gap: 14px; padding: 14px 16px; border-radius: 8px; border: 1.5px solid var(--vien); color: var(--chu); text-decoration: none; font-weight: 500 }
+.tt3 .lk a:hover { border-color: var(--ngot) } .tt3 .lk a::after { content: '↗'; color: var(--ngot) }
+@media (max-width: 900px) { .tt3 { grid-template-columns: 1fr } .tt3 .khung { aspect-ratio: 3 / 4 } }
+[hidden] { display: none !important }
+/* màn hình hẹp (điện thoại, máy tính bảng dọc): mục lục thành hàng thứ hai, vuốt ngang được */
+@media (max-width: 1100px) {
+  .thanh { flex-wrap: wrap; row-gap: 4px } .thanh .phai { display: contents }
+  .thanh nav { order: 3; flex: 0 0 100%; flex-wrap: nowrap; justify-content: flex-start; gap: 20px; overflow-x: auto; padding: 4px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch }
+  .thanh nav::-webkit-scrollbar { display: none } .thanh nav a, .thanh nav a:not(.giu) { display: inline-block; white-space: nowrap; padding: 4px 0 }
+  html { scroll-padding-top: 112px }
+}
+@media (max-width: 560px) { .luoi { grid-template-columns: repeat(2, minmax(0, 1fr)) } .luoi .h { padding: 6px 6px 10px } .luoi .h span { font-size: 12.5px; padding: 0 2px } .thanh img { width: 38px; height: 38px } }
+</style>
+</head>
+<body>
+
+<header class="thanh">
+  <a class="dv" href="#dau" aria-label="Về đầu trang">
+    <img src="tai_nguyen/logo_tlu.png" alt="Logo Trường Đại học Thủy lợi"><img src="tai_nguyen/logo_bkhcn.png" alt="Logo Bộ Khoa học và Công nghệ">
+    <b>ĐTĐL.CN-51/23</b>
+  </a>
+  <div class="phai">
+    <nav aria-label="Mục lục">
+      <a href="#so-sanh" data-en="Compare">So sánh</a><a href="#qua-cong" data-en="Sluice hydraulics">Thủy lực qua cống</a><a href="#cong-trinh" data-en="Two dams">Hai loại đập</a><a href="#tinh-toan" data-en="Calculations">Tính toán</a><a href="#tu-dong" data-en="Automated design">Thiết kế tự động</a><a href="#an-toan" data-en="Safety twin">An toàn</a><a href="#phim" data-en="Films">Phim</a><a class="giu" href="#lien-he" data-en="Contact">Liên hệ</a>
+    </nav>
+    <div class="nn" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-nn="vi" aria-pressed="true">VI</button><button type="button" data-nn="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+
+<main id="dau">
+<section class="mo">
+  <video src="tai_nguyen/mo_dau.mp4" poster="tai_nguyen/mo_dau.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <div class="phu"></div>
+  <div class="trong">
+    <div class="nhan" data-en="National independent research project ĐTĐL.CN-51/23 · Thuyloi University">Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23 · Trường Đại học Thủy lợi</div>
+    <h1 data-en="Digital twin <span>for operating salinity-control barriers in the Mekong Delta estuaries</span>">Bản sao số <span>vận hành công trình kiểm soát mặn vùng cửa sông Đồng bằng sông Cửu Long</span></h1>
+    <div class="thang" role="img" aria-label="Thang màu độ mặn từ 0 đến 32 gam trên lít"></div>
+    <div class="thang-chu"><span data-en="0 g/L · fresh">0 g/L · ngọt</span><span data-en="depth-averaged salinity">độ mặn trung bình độ sâu</span><span data-en="32 g/L · saline">32 g/L · mặn</span></div>
+    <p data-en="Managers can see the consequences of each operating strategy, at regional and local scale, before they decide.">Người quản lý nhìn thấy trước hệ quả của từng cách vận hành, ở cấp vùng và cấp địa phương, trước khi ra quyết định.</p>
+    <div class="nut"><a class="chinh" href="#so-sanh" data-en="Compare two operating strategies">So sánh hai cách vận hành</a><a href="#cong-trinh" data-en="Explore the two dams">Xem hai loại đập</a></div>
+  </div>
+</section>
+
+<section class="so" aria-label="Kết quả chính">
+  <div><b>123<small>km</small></b><span data-en="of river gain more than 10 extra days of fresh water when the gates follow the salinity episodes, 2016 drought.">sông có thêm hơn 10 ngày nước ngọt khi vận hành cống theo đợt mặn, mùa khô hạn mặn 2016.</span></div>
+  <div><b data-en="1.2 – 1.5<small>m</small>">1,2 – 1,5<small>m</small></b><span data-en="lower peak river water level when the gates close against a storm, at My Thuan, Ben Tre and Tra Vinh.">hạ đỉnh mực nước trong sông khi đóng cống chống bão, tại Mỹ Thuận, Bến Tre, Trà Vinh.</span></div>
+  <div><b>0D – 1D – 2D</b><span data-en="a multi-scale model system, from the upper Mekong to the sea.">hệ mô hình đa cấp, phủ từ thượng nguồn Mê Kông ra biển.</span></div>
+</section>
+
+<section id="so-sanh">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Dry season 2016 · spring tide 7–11 April">Mùa khô 2016 · triều cường 7–11/4</div>
+    <h2 data-en="One salinity episode,<br>two ways to operate">Cùng một đợt mặn,<br>hai cách vận hành</h2>
+    <p data-en="Drag the slider left and right. On the left, the estuaries without any structure. On the right, the four barriers at Cua Tieu, Ham Luong, Co Chien and Cung Hau close with each salinity episode.">Kéo thanh trượt sang trái, sang phải. Bên trái là vùng cửa sông khi không có công trình. Bên phải là khi bốn cống Cửa Tiểu, Hàm Luông, Cổ Chiên, Cung Hầu đóng theo đợt mặn.</p>
+  </div>
+  <div class="ss" id="ss">
+    <video class="a" src="tai_nguyen/ss_khong_cong_trinh.mp4" poster="tai_nguyen/ss_khong_cong_trinh.jpg" muted loop playsinline preload="metadata"></video>
+    <video class="b" src="tai_nguyen/ss_bon_cong.mp4" poster="tai_nguyen/ss_bon_cong.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="tay"></div>
+    <div class="ten a" data-en="No structures">Không công trình</div><div class="ten b2" data-en="Four barriers, closing with salinity">Bốn cống đóng theo đợt mặn</div>
+    <input id="ss_truot" type="range" min="0" max="100" value="50" step="0.1" aria-label="Kéo để so sánh không công trình và bốn cống">
+  </div>
+  <div class="duoi-ss">
+    <p class="kq" data-en="Operating the gates with the salinity episodes gives <em>123 km of river</em> <em>more than 10 extra days of fresh water</em>.">Vận hành cống theo đợt mặn cho <em>123 km sông</em> có thêm <em>hơn 10 ngày nước ngọt</em>.</p>
+    <p class="nho" data-en="Playback of results computed with the D-Flow FM 2D model, viewed straight down with north at the top; these are not measurements. Colour is depth-averaged salinity, 0 – 32 g/L. Gate parameters at Cua Tieu, Co Chien and Cung Hau are assumed. Labels inside the footage are in Vietnamese.">Hình phát lại kết quả đã tính bằng mô hình D-Flow FM 2D, nhìn thẳng từ trên xuống, hướng bắc ở phía trên; đây không phải số đo. Màu là độ mặn trung bình độ sâu, thang 0 – 32 g/L. Thông số cống Cửa Tiểu, Cổ Chiên, Cung Hầu là giả định.</p>
+  </div>
+</section>
+
+<section id="kich-ban" style="padding-top:0">
+  <div class="dau-muc">
+    <div class="nhan" data-en="From the same digital twin">Từ bản sao số</div>
+    <h2 data-en="Flow, flood, storm">Dòng chảy, lũ, bão</h2>
+    <p data-en="Three playbacks from the same digital twin, viewed straight down. Titles, clock and legend inside each clip are written by the twin itself.">Ba đoạn phát lại từ cùng một bản sao số, nhìn thẳng từ trên xuống. Bảng tiêu đề, đồng hồ và chú giải trong hình do chính trang bản sao số ghi.</p>
+  </div>
+  <div class="kb">
+    <figure>
+      <video class="tu" src="tai_nguyen/kb_toc_do.mp4" poster="tai_nguyen/kb_toc_do.jpg" muted loop playsinline preload="none"></video>
+      <figcaption><h3 data-en="Estuarine currents">Dòng chảy vùng cửa sông</h3><span data-en="Depth-averaged speed while the four barriers operate, dry season 2016.">Tốc độ trung bình độ sâu khi bốn cống vận hành, mùa khô 2016.</span></figcaption>
+    </figure>
+    <figure>
+      <video class="tu" src="tai_nguyen/kb_lu.mp4" poster="tai_nguyen/kb_lu.jpg" muted loop playsinline preload="none"></video>
+      <figcaption><h3 data-en="A large upstream flood">Lũ lớn từ thượng nguồn</h3><span data-en="Flood scenario, around the peak. Floodplain inundation extent is illustrative.">Kịch bản lũ, quanh đỉnh lũ. Diện ngập nội đồng mang tính minh họa.</span></figcaption>
+    </figure>
+    <figure>
+      <video class="tu" src="tai_nguyen/kb_bao.mp4" poster="tai_nguyen/kb_bao.jpg" muted loop playsinline preload="none"></video>
+      <figcaption><h3 data-en="Storm surge">Nước dâng do bão</h3><span data-en="An average year plus one storm-surge event, a hypothetical scenario. Water level above the national Hon Dau datum.">Năm trung bình cộng một đợt nước dâng do bão, là kịch bản giả định. Mực nước theo cao độ quốc gia Hòn Dấu.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="qua-cong" class="tv">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Detailed model of the Ham Luong barrier · trial results">Mô hình chi tiết cống Hàm Luông · kết quả thử nghiệm</div>
+    <h2 data-en="Eddies and flow<br>through the gates">Xoáy và dòng chảy<br>qua cống</h2>
+    <p data-en="At the scale of piers and gate bays, the model resolves jets, eddies and vortex shedding. Pick a view.">Ở cấp trụ pin và khoang cống, mô hình cho thấy dòng xiết, xoáy lớn và xoáy tách sau trụ. Chọn một góc nhìn.</p>
+  </div>
+  <div class="san sk">
+    <div class="trai">
+      <div class="khung"><video class="tu" src="tai_nguyen/hl_xoay_lon.mp4" poster="tai_nguyen/hl_xoay_lon.jpg" muted loop playsinline preload="none"></video><div class="the" data-en="Trial model">Mô hình thử nghiệm</div></div>
+      <div class="chip" role="group" aria-label="Chọn góc nhìn">
+        <button type="button" aria-pressed="true" data-src="hl_xoay_lon" data-mt="hl1" data-en="Large eddies after closing">Xoáy lớn sau khi đóng cống</button>
+        <button type="button" aria-pressed="false" data-src="hl_xoay_tru" data-mt="hl2" data-en="Vortex shedding behind piers">Xoáy tách sau trụ</button>
+        <button type="button" aria-pressed="false" data-src="hl_don_nguyen" data-mt="hl3" data-en="Flow through one unit">Dòng qua một đơn nguyên</button>
+      </div>
+    </div>
+    <div class="ben">
+      <div data-mt="hl1"><h3 data-en="Large eddies after closing">Xoáy lớn sau khi đóng cống</h3><p data-en="Gates are closed from both banks towards the middle during the spring tide of 19 April 2018. Once the last bays close, the jet rolls up into large eddies on the river side. Colour is flow speed.">Cửa van đóng dần từ hai bờ vào giữa trong con triều cường ngày 19/4/2018. Khi các khoang cuối khép lại, dòng xiết cuộn thành những xoáy lớn ở phía sông. Màu là tốc độ dòng chảy.</p></div>
+      <div data-mt="hl2" hidden><h3 data-en="Vortex shedding behind piers">Xoáy tách luân phiên sau trụ</h3><p data-en="Tracer particles follow the model velocity field around the double pier between two units on the ebb tide, with all 40 gates open. Vortices peel off alternately from each side of the pier.">Hạt trôi theo trường vận tốc của mô hình quanh trụ kép giữa hai đơn nguyên lúc triều rút, 40 cửa mở hết. Xoáy tách ra luân phiên ở hai bên trụ.</p></div>
+      <div data-mt="hl3" hidden><h3 data-en="Flow through one unit">Dòng chảy qua một đơn nguyên</h3><p data-en="Tracer particles passing through the gate bays at maximum ebb with all 40 gates open; the flow accelerates between the piers and leaves wakes behind them.">Hạt trôi qua các khoang cống khi triều rút lớn nhất, 40 cửa mở hết; dòng chảy tăng tốc giữa các trụ và để lại vệt xoáy phía sau.</p></div>
+      <p class="nho" data-en="D-Flow FM 2D detailed model, still under trial and not fully validated. Run parameters are written on the footage itself (in Vietnamese).">Mô hình D-Flow FM 2D chi tiết, đang thử nghiệm, chưa kiểm định đầy đủ. Thông số chạy ghi trên chính khung hình.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cong-trinh">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Structural solutions">Giải pháp công trình</div>
+    <h2 data-en="Submerged box dam<br>and ship-type dam">Đập hộp chìm<br>và đập tàu thủy</h2>
+    <p data-en="Both barrier concepts of the project are designed by an automated program. The BIM model is generated by that same program, so every element carries its dimensions, material, quantity and check results.">Hai kiểu công trình của đề tài được thiết kế bằng chương trình tự động. Mô hình BIM sinh từ chính chương trình đó, nên mỗi cấu kiện mang kích thước, vật liệu, khối lượng và kết quả kiểm tra.</p>
+    <div class="chip to" id="dap_tab" role="group" aria-label="Chọn loại đập">
+      <button type="button" aria-pressed="true" data-dap="dhc" data-en="Submerged box dam">Đập hộp chìm</button><button type="button" aria-pressed="false" data-dap="dtt" data-en="Ship-type dam">Đập tàu thủy</button>
+    </div>
+  </div>
+  <div class="san sk" id="dap">
+    <div class="trai">
+      <div class="khung"><video class="tu" src="tai_nguyen/dap_dhc_vong.mp4" poster="tai_nguyen/dap_dhc_vong.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="chip" data-nhom="dhc" role="group" aria-label="Chọn cảnh đập hộp chìm">
+        <button type="button" aria-pressed="true" data-src="dap_dhc_vong" data-mt="d1" data-en="Orbit the barrier">Vòng quanh tuyến đập</button>
+        <button type="button" aria-pressed="false" data-src="dap_dhc_tach" data-mt="d2" data-en="Exploded unit">Tách lớp một đơn nguyên</button>
+        <button type="button" aria-pressed="false" data-src="dap_dhc_heso" data-mt="d3" data-en="Utilisation ratio">Hệ số sử dụng</button>
+      </div>
+      <div class="chip" data-nhom="dtt" role="group" aria-label="Chọn cảnh đập tàu thủy" hidden>
+        <button type="button" aria-pressed="true" data-src="dap_dtt_vong" data-mt="d4" data-en="Orbit the barrier">Vòng quanh tuyến chắn</button>
+        <button type="button" aria-pressed="false" data-src="dap_dtt_dem" data-mt="d5" data-en="At berth, by night">Tại bến, ban đêm</button>
+      </div>
+      <p class="nho" data-mt="d1" data-en="The barrier line across the river in the salinity-control state, orbiting 360°.">Tuyến đập ngang sông ở trạng thái ngăn mặn, máy quay đi trọn một vòng.</p>
+      <p class="nho" data-mt="d2" hidden data-en="One unit pulled apart and coloured by element type: base box, walls, slabs, gate tiers, service gallery.">Một đơn nguyên được tách lớp và tô màu theo loại cấu kiện: hộp đáy, vách, bản, các tầng cửa van, hành lang.</p>
+      <p class="nho" data-mt="d3" hidden data-en="Each element coloured by its largest utilisation ratio from the checks; the legend is the BIM viewer's own.">Mỗi cấu kiện được tô màu theo hệ số sử dụng lớn nhất trong các kiểm tra; chú giải là của chính trang xem BIM.</p>
+      <p class="nho" data-mt="d4" hidden data-en="The hulls seated on the sill, forming the salinity barrier, orbiting 360°.">Các thân đập ngồi trên ngưỡng tạo thành tuyến chắn mặn, máy quay đi trọn một vòng.</p>
+      <p class="nho" data-mt="d5" hidden data-en="Between salinity episodes the hulls float at their berth and the deck is used; the restaurant module shown is illustrative.">Ngoài đợt mặn, thân đập nổi tại bến và khai thác mặt boong; mô-đun nhà hàng trong hình là minh họa.</p>
+    </div>
+    <div class="ben">
+      <div data-nhom="dhc" style="display:grid;gap:16px">
+        <h3 data-en="Submerged box dam">Đập hộp chìm</h3>
+        <p data-en="Hollow reinforced-concrete units are precast, towed afloat to the alignment, then ballasted with water to sink onto the bed. The units join into a barrier across the river; two-tier gates open and close with the tide.">Đơn nguyên bê tông cốt thép rỗng được đúc sẵn, lai dắt nổi ra tuyến, bơm nước dằn để đánh chìm và ngồi đáy. Các đơn nguyên nối nhau thành tuyến đập ngang sông; cửa van hai tầng đóng mở theo triều.</p>
+        <ul class="y"><li data-en="Study layout at Ham Luong: 13 units × 150 m">Phương án nghiên cứu tại Hàm Luông: 13 đơn nguyên × 150 m</li><li data-en="Hull height 16.99 m; base at −11.59 m, crest at +5.40 m">Thân cao 16,99 m; đáy −11,59 m, đỉnh +5,40 m</li></ul>
+        <div class="dem">122<small data-en="elements in the BIM model of the typical unit at Ham Luong">cấu kiện trong mô hình BIM của đơn nguyên điển hình tại Hàm Luông</small></div>
+      </div>
+      <div data-nhom="dtt" style="display:grid;gap:16px" hidden>
+        <h3 data-en="Ship-type dam">Đập tàu thủy</h3>
+        <p data-en="The hull itself floats. On ordinary days it is moored at its berth and the deck is in use. When salinity rises, it is towed to the alignment, turned across the river and ballasted down to block the flow. After the episode it de-ballasts, floats up and returns to berth.">Thân đập nổi được. Ngày thường đập neo tại bến và khai thác mặt boong. Khi mặn lên, đập được lai dắt ra tuyến, xoay ngang sông, bơm dằn đánh chìm để chắn mặn. Hết đợt mặn, đập xả dằn, nổi lên và trở về bến.</p>
+        <ul class="y"><li data-en="Study layout at Ham Luong: 24 units × 80 m">Phương án nghiên cứu tại Hàm Luông: 24 đơn nguyên × 80 m</li><li data-en="Hull height 16.99 m; sill at −11.59 m, crest at +5.40 m">Thân cao 16,99 m; ngưỡng −11,59 m, đỉnh +5,40 m</li></ul>
+        <div class="dem">572<small data-en="elements in the BIM model of one unit">cấu kiện trong mô hình BIM của một đơn nguyên</small></div>
+      </div>
+      <p class="nho" data-en="Structures are shown at research level, not construction design. Scenery, tugs, the restaurant module, gate motion and flow around the structures are illustrative.">Hình công trình ở mức nghiên cứu, chưa phải hồ sơ thiết kế thi công. Cảnh quan, tàu lai, mô-đun nhà hàng, chuyển động cửa van và dòng chảy quanh công trình là minh họa.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tinh-toan" class="tv">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Design and checking">Thiết kế và kiểm tra</div>
+    <h2 data-en="Loads, stability, seepage, settlement, stress, structure">Lực, ổn định, thấm, lún, ứng suất, kết cấu</h2>
+    <p data-en="Each design passes through a chain of calculations: wave loading, sliding, overturning and flotation stability, seepage, bearing capacity and settlement of the ground, and 2D and 3D structural analysis. The figures below are exported directly by the design program. Tap a figure to enlarge it.">Mỗi phương án đi qua một chuỗi tính toán: tải trọng sóng, ổn định trượt, lật và đẩy nổi, thấm, sức chịu tải và lún của nền, kết cấu 2D và 3D. Các hình dưới đây xuất trực tiếp từ chương trình thiết kế. Bấm vào hình để xem lớn.</p>
+    <div class="chip" id="loc_hinh" role="group" aria-label="Lọc hình theo công trình">
+      <button type="button" aria-pressed="true" data-loc="" data-en="All figures">Tất cả hình</button><button type="button" aria-pressed="false" data-loc="dhc" data-en="Submerged box dam">Đập hộp chìm</button><button type="button" aria-pressed="false" data-loc="dtt" data-en="Ship-type dam">Đập tàu thủy</button>
+    </div>
+  </div>
+  <div class="luoi" id="luoi">
+      <!-- HINH:DAU -->
+      <button class="h" data-ct="dhc" data-ma="dhc_01_hinh_hoc_3d"><img src="tai_nguyen/hinh/nho_dhc_01_hinh_hoc_3d.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="3D geometry of one submerged box-dam unit, operating state">Hình học 3D một đơn nguyên đập hộp chìm, trạng thái vận hành</span></button>
+      <button class="h" data-ct="dhc" data-ma="dhc_02_ap_luc_song"><img src="tai_nguyen/hinh/nho_dhc_02_ap_luc_song.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Goda wave-pressure distribution and uplift, storm load case">Phân bố áp lực sóng theo Goda và đẩy nổi đáy, tổ hợp bão</span></button>
+      <button class="h" data-ct="dhc" data-ma="dhc_03_luoi_tham"><img src="tai_nguyen/hinh/nho_dhc_03_luoi_tham.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Seepage flow net beneath the structure, finite elements, three-layer ground, storm case">Lưới thấm dưới đáy công trình, phần tử hữu hạn, nền ba lớp, tổ hợp bão</span></button>
+      <button class="h" data-ct="dhc" data-ma="dhc_04_truong_ung_suat_nen"><img src="tai_nguyen/hinh/nho_dhc_04_truong_ung_suat_nen.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Stress fields in the foundation soil, plane-strain finite elements">Trường ứng suất trong nền, phần tử hữu hạn biến dạng phẳng</span></button>
+      <button class="h" data-ct="dhc" data-ma="dhc_05_bau_ung_suat"><img src="tai_nguyen/hinh/nho_dhc_05_bau_ung_suat.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Stress-increment bulb beneath the base">Bầu ứng suất gia tăng dưới đáy móng</span></button>
+      <button class="h" data-ct="dhc" data-ma="dhc_06_bien_dang_lun"><img src="tai_nguyen/hinh/nho_dhc_06_bien_dang_lun.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Ground deformation and settlement, soil–structure interaction, three-layer ground">Biến dạng và lún nền, tương tác công trình – nền, nền ba lớp</span></button>
+      <button class="h" data-ct="dhc" data-ma="dhc_07_von_mises_hop_day"><img src="tai_nguyen/hinh/nho_dhc_07_von_mises_hop_day.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Von Mises stress and deformation of the base box">Ứng suất von Mises và biến dạng hộp đáy</span></button>
+      <button class="h" data-ct="dhc" data-ma="dhc_08_fe_khoi_3d"><img src="tai_nguyen/hinh/nho_dhc_08_fe_khoi_3d.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="3D solid finite-element model of the base box">Mô hình phần tử khối 3D của hộp đáy</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_01_cat_3d"><img src="tai_nguyen/hinh/nho_dtt_01_cat_3d.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Ship-dam hull with a quarter cut away: base box, walls, decks and columns inside">Thân đập tàu thủy cắt một phần tư: hộp đáy, vách, sàn, cột bên trong</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_02_so_do_luc"><img src="tai_nguyen/hinh/nho_dtt_02_so_do_luc.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Force diagram on the along-flow section when seated and blocking, storm case">Sơ đồ lực trên mặt cắt dọc dòng khi ngồi ngưỡng chắn, tổ hợp bão</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_03_luoi_tham"><img src="tai_nguyen/hinh/nho_dtt_03_luoi_tham.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Seepage flow net beneath the hull, finite elements, salinity-control case">Lưới thấm dưới thân đập, phần tử hữu hạn, tổ hợp ngăn mặn</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_04_truong_ung_suat_nen"><img src="tai_nguyen/hinh/nho_dtt_04_truong_ung_suat_nen.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Stress fields in the foundation soil, plane-strain finite elements">Trường ứng suất trong nền, phần tử hữu hạn biến dạng phẳng</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_05_bien_dang_lun"><img src="tai_nguyen/hinh/nho_dtt_05_bien_dang_lun.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Ground deformation and settlement, soil–structure interaction">Biến dạng và lún nền, tương tác công trình – nền</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_06_khung_3d_mo_men"><img src="tai_nguyen/hinh/nho_dtt_06_khung_3d_mo_men.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="3D space frame of the hull, coloured by bending moment">Khung không gian 3D của thân đập, tô màu theo mô-men uốn</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_07_von_mises_ban_day"><img src="tai_nguyen/hinh/nho_dtt_07_von_mises_ban_day.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Von Mises stress in the base slab, fine mesh">Ứng suất von Mises trong bản đáy, lưới phần tử mịn</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_08_noi_luc_khung"><img src="tai_nguyen/hinh/nho_dtt_08_noi_luc_khung.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Axial force, shear and moment diagrams of the frame, storm case">Biểu đồ nội lực N, V, M của khung, tổ hợp bão</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_09_on_dinh_noi"><img src="tai_nguyen/hinh/nho_dtt_09_on_dinh_noi.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Metacentric height GM versus draft while lowering the hull">Chiều cao ổn định GM theo mớn nước khi hạ thân đập</span></button>
+      <!-- HINH:CUOI -->
+  </div>
+  <p class="nho" style="margin-top:20px;max-width:100ch" data-en="Figures are research-level results under the project's design assumptions. Axis labels and notes inside the figures are in Vietnamese. For detailed data, please contact the principal investigator.">Hình là kết quả ở mức nghiên cứu, theo các giả định thiết kế của đề tài. Số liệu chi tiết: liên hệ chủ nhiệm đề tài.</p>
+</section>
+
+<section id="tu-dong" class="bd">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Automated design">Thiết kế tự động</div>
+    <h2 data-en="2465 designs computed,<br>436 feasible">2465 phương án được tính,<br>436 phương án khả thi</h2>
+    <p data-en="Instead of checking a single design, the program sweeps the whole design space of the submerged box dam and keeps the options that satisfy the checks. Each line is one design, crossing the axes of dimensions, safety factors, settlement and concrete volume.">Thay vì kiểm tra một phương án, chương trình quét cả không gian thiết kế của đập hộp chìm rồi giữ lại các phương án thỏa các điều kiện kiểm tra. Mỗi đường là một phương án, đi qua các trục kích thước, hệ số an toàn, lún và khối lượng bê tông.</p>
+  </div>
+  <div class="san">
+    <div class="trai">
+      <div class="khung" id="bd_khung" role="button" tabindex="0" aria-label="Xem lớn bộ duyệt phương án"><img class="a" src="tai_nguyen/td_tat_ca.jpg" alt="Bộ duyệt không gian thiết kế: toàn bộ 2465 phương án, xanh là khả thi, đỏ là bị loại" loading="lazy"><img class="b" src="tai_nguyen/td_kha_thi.jpg" alt="Bộ duyệt không gian thiết kế: chỉ 436 phương án khả thi" loading="lazy"></div>
+      <div class="chip" id="bd_chip" role="group" aria-label="Lọc phương án">
+        <button type="button" aria-pressed="true" data-kt="0" data-en="All 2465 designs">Tất cả 2465 phương án</button><button type="button" aria-pressed="false" data-kt="1" data-en="Only the 436 feasible">Chỉ 436 phương án khả thi</button>
+      </div>
+    </div>
+    <div class="ben">
+      <div class="hai-so"><div class="dem">2465<small data-en="designs computed and checked automatically">phương án được tính và kiểm tra tự động</small></div><div class="dem" style="color:#7dffb2">436<small data-en="feasible designs (green lines)">phương án khả thi (đường xanh)</small></div></div>
+      <ul class="y"><li data-en="Green lines are feasible, red lines are rejected.">Đường xanh là khả thi, đường đỏ là bị loại.</li><li data-en="The Pareto front trades concrete volume against the sliding safety factor.">Biên Pareto đặt khối lượng bê tông cạnh hệ số an toàn trượt.</li><li data-en="The star marks the design point.">Dấu sao là điểm thiết kế.</li></ul>
+      <p class="nho" data-en="Screens of the project's design-space explorer for the submerged box dam; the counts are those shown by the explorer.">Ảnh chụp trang “Bộ duyệt không gian thiết kế” đập hộp chìm của đề tài; số phương án là số trang tự ghi.</p>
+    </div>
+  </div>
+</section>
+
+<section id="an-toan" class="tv">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Structural safety twin">Bản sao số an toàn công trình</div>
+    <h2 data-en="Water level changes by the hour,<br>so do the safety factors">Mực nước đổi từng giờ,<br>hệ số an toàn đổi theo</h2>
+    <p data-en="The 3D simulations recompute the safety indicators at every time step from the sea and river levels, while the structure floats, is towed, sits on its sill and blocks the tide.">Mô phỏng 3D tính lại các chỉ số an toàn ở từng bước thời gian theo mực nước biển và sông, khi công trình đang nổi, đang lai dắt, khi ngồi ngưỡng và chắn triều.</p>
+  </div>
+  <div class="cap-doi">
+    <figure>
+      <div class="khung"><video class="tu" src="tai_nguyen/at_dtt.mp4" poster="tai_nguyen/at_dtt.jpg" muted loop playsinline preload="none"></video></div>
+      <figcaption><h3 data-en="Ship-type dam: live safety panel">Đập tàu thủy: bảng an toàn chạy trực tiếp</h3><span data-en="Metacentric height GM, freeboard, under-keel clearance while afloat; seating pressure ratio, overturning and sliding factors once on the sill.">Chiều cao ổn định GM, mạn khô, khe hở đáy khi đang nổi; hệ số ép ngồi ngưỡng, K chống lật, K chống trượt khi đã ngồi ngưỡng.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="khung"><video class="tu" src="tai_nguyen/at_dhc.mp4" poster="tai_nguyen/at_dhc.jpg" muted loop playsinline preload="none"></video></div>
+      <figcaption><h3 data-en="Submerged box dam: 15 days of tide">Đập hộp chìm: vận hành 15 ngày triều</h3><span data-en="Sea and river levels, gate opening, discharge and gate load through a spring–neap cycle. The with/without-dam impact table is labelled by the page as an illustrative estimate.">Mực nước biển và sông, độ mở van, lưu lượng, áp lực lên van qua một kỳ triều cường – kém. Bảng tác động có và không có đập được trang ghi là ước tính minh họa.</span></figcaption>
+    </figure>
+  </div>
+  <div class="tt3">
+    <div class="khung" id="tt_khung"><img src="tai_nguyen/at_dhc.jpg" alt="" loading="lazy">
+      <div class="mo3"><button type="button" id="tt_nut" data-en="Run the 3D simulation here">Chạy mô phỏng 3D ngay tại đây</button><small data-en="Interactive: rotate, zoom, switch scenarios, operate the gates. Needs a network connection; best on a tablet or computer.">Tự tay xoay, phóng to, đổi kịch bản, đóng mở cửa van. Cần có mạng; xem tốt nhất trên máy tính bảng hoặc máy tính.</small></div></div>
+    <div class="ben" style="display:grid;gap:14px">
+      <h3 data-en="Try it yourself">Tự tay điều khiển</h3>
+      <p style="color:#d0deee" data-en="The project's public interactive pages open in the browser, with no installation.">Các trang tương tác công khai của đề tài mở ngay trên trình duyệt, không cần cài đặt.</p>
+      <div class="lk">
+        <a href="tuong_tac/mo-phong-3d-dap-hop-chim.html" target="_blank" rel="noopener" data-en="3D simulation of the submerged box dam (full screen)">Mô phỏng 3D đập hộp chìm (toàn màn hình)</a>
+        <a href="https://truonghongson.github.io/KSNN5123/bim-dap-hop-chim.html" target="_blank" rel="noopener" data-en="Interactive BIM model of the submerged box dam">Mô hình BIM tương tác của đập hộp chìm</a>
+        <a href="https://truonghongson.github.io/KSNN5123/co-so-thiet-ke.html" target="_blank" rel="noopener" data-en="Design basis (in Vietnamese)">Cơ sở thiết kế</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="phim">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Short films">Phim ngắn</div>
+    <h2 data-en="Two short films">Hai phim ngắn</h2>
+  </div>
+  <div class="phim">
+    <figure>
+      <video src="tai_nguyen/phim_ban_sao_so.mp4" poster="tai_nguyen/phim_ban_sao_so.jpg" controls playsinline preload="none"></video>
+      <figcaption><h3 data-en="The operational digital twin">Bản sao số vận hành</h3><span data-en="Flood, salinity, flow around the barriers, storm and surge. 57 seconds, silent, Vietnamese captions.">Lũ, mặn, dòng chảy quanh các tuyến cống, bão và nước dâng. 57 giây, không tiếng.</span></figcaption>
+    </figure>
+    <figure>
+      <video src="tai_nguyen/phim_cong_trinh.mp4" poster="tai_nguyen/phim_cong_trinh.jpg" controls playsinline preload="none"></video>
+      <figcaption><h3 data-en="Box dam, ship-type dam, BIM">Đập hộp chìm, đập tàu thủy, BIM</h3><span data-en="Towing, sinking, blocking salinity, and the building information model. 84 seconds, silent, Vietnamese captions.">Lai dắt, đánh chìm, chắn mặn và mô hình thông tin công trình. 84 giây, không tiếng.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="nl">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Main content">Nội dung chính</div>
+    <h2 data-en="Big data, models and next-generation visualisation">Dữ liệu lớn, mô hình và trực quan hóa thế hệ mới</h2>
+    <p data-en="The Mekong Delta estuaries face dry-season salinity intrusion, flooding from storms and spring tides, and floods from upstream, all on top of sea-level rise and land subsidence. Estuarine water-control structures can keep salt out, hold fresh water and reduce flooding, but operating them at the wrong time or in the wrong order can push salt and water into a neighbouring branch.">Vùng cửa sông ĐBSCL chịu cùng lúc xâm nhập mặn mùa khô, ngập do bão và triều cường, lũ từ thượng nguồn, trên nền nước biển dâng và sụt lún. Công trình kiểm soát nguồn nước ở cửa sông có thể ngăn mặn, giữ ngọt và chống ngập, nhưng vận hành sai thời điểm hay sai thứ tự có thể đẩy mặn, đẩy nước sang nhánh sông khác.</p>
+  </div>
+  <dl>
+    <div><dt data-en="Big data">Dữ liệu lớn</dt><dd data-en="Monitoring data from many sources and field surveys merged into one comprehensive, verified dataset.">Hợp nhất dữ liệu quan trắc nhiều nguồn và khảo sát thực địa thành bộ dữ liệu toàn diện, đã kiểm chứng.</dd></div>
+    <div><dt data-en="Next-generation models">Mô hình thế hệ mới</dt><dd data-en="A multi-scale (0D – 1D – 2D) system of hydrodynamic, morphological and water-quality models from the upper Mekong to the sea; it reproduces, explains and forecasts salinity, flow and water level.">Hệ mô hình thủy động lực, hình thái và chất lượng nước đa cấp (0D – 1D – 2D), phủ từ thượng nguồn Mê Kông ra biển; tái hiện, giải thích và dự báo mặn, ngọt, dòng chảy, mực nước.</dd></div>
+    <div><dt data-en="Probabilistic simulation">Mô phỏng xác suất</dt><dd data-en="Probability distributions of salinity and water level from thousands to millions of scenarios of drought, flood, storm, sea-level rise and subsidence.">Dự báo phân bố xác suất mặn – ngọt và mực nước qua hàng nghìn tới hàng triệu kịch bản hạn, lũ, bão, nước biển dâng và sụt lún.</dd></div>
+    <div><dt data-en="Operating the structures">Vận hành công trình</dt><dd data-en="Full simulation of salinity control and fresh-water storage, protection against storm and spring-tide flooding, and flood drainage; operating logic for each structure and for the system; system response at regional and local scale.">Mô phỏng đầy đủ chức năng ngăn mặn – giữ ngọt, chống ngập do bão và triều cường, tiêu thoát lũ; logic vận hành từng công trình và cả hệ thống; ứng xử của hệ thống ở cấp vùng và cấp địa phương.</dd></div>
+    <div><dt data-en="Visualisation">Trực quan hóa</dt><dd data-en="A web-based 3D digital twin that compares operating strategies side by side on screen.">Bản sao số 3D trên nền web, so sánh trực quan các phương án vận hành ngay trên màn hình.</dd></div>
+  </dl>
+</section>
+
+<section class="kq2">
+  <div>
+    <div class="nhan" data-en="Key results">Kết quả nổi bật</div>
+    <ul>
+      <li data-en="Verified against multi-year measurements and the project's own field surveys.">Kiểm chứng bằng số liệu thực đo nhiều năm và khảo sát thực địa của đề tài.</li>
+      <li data-en="2016 drought: operating the gates with the salinity episodes gives 123 km of river more than 10 extra days of fresh water.">Mùa khô hạn mặn 2016: vận hành cống theo đợt mặn cho 123 km sông có thêm hơn 10 ngày nước ngọt.</li>
+      <li data-en="Closing the gates against a storm lowers the peak river level by 1.2 – 1.5 m at My Thuan, Ben Tre and Tra Vinh.">Đóng cống chống bão hạ đỉnh mực nước trong sông 1,2 – 1,5 m tại Mỹ Thuận, Bến Tre, Trà Vinh.</li>
+      <li data-en="Linked to structural solutions for which patent applications have been filed.">Gắn với giải pháp công trình đã đăng ký sáng chế.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="nhan" data-en="Applications and transfer">Ứng dụng và chuyển giao</div>
+    <p data-en="A decision-support tool for operating water-control systems, for management agencies, irrigation operators and provinces of the Mekong Delta; training material; digital-twin services for coastal infrastructure projects.">Công cụ hỗ trợ ra quyết định vận hành hệ thống công trình cho cơ quan quản lý, doanh nghiệp khai thác công trình thủy lợi và địa phương vùng ĐBSCL; học liệu đào tạo; dịch vụ bản sao số cho các dự án hạ tầng ven biển.</p>
+    <p class="nho" data-en="On show at TECHFEST Vietnam 2026, Hoan Kiem Lake walking street, Hanoi, 11 – 13 December 2026.">Trình diễn tại TECHFEST Việt Nam 2026, phố đi bộ Hồ Gươm, Hà Nội, 11 – 13/12/2026.</p>
+  </div>
+</section>
+
+<section id="lien-he" class="lh">
+  <img class="qr" src="tai_nguyen/qr_web_de_tai.svg" alt="Mã QR mở trang web đề tài truonghongson.github.io/KSNN5123">
+  <div>
+    <div class="nhan" data-en="Principal investigator">Chủ nhiệm đề tài</div>
+    <div class="ten" data-en="Dr. Truong Hong Son">TS. Trương Hồng Sơn</div>
+    <dl>
+      <dt data-en="Affiliation">Đơn vị</dt><dd data-en="Faculty of Civil Engineering, Thuyloi University">Khoa Công trình, Trường Đại học Thủy lợi</dd>
+      <dt data-en="Phone">Điện thoại</dt><dd><a href="tel:+84981804889">0981 804 889</a></dd>
+      <dt data-en="Email">Thư điện tử</dt><dd><a href="mailto:truonghongson@tlu.edu.vn">truonghongson@tlu.edu.vn</a></dd>
+      <dt data-en="Project website">Web đề tài</dt><dd><a href="https://truonghongson.github.io/KSNN5123/">truonghongson.github.io/KSNN5123</a></dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="lg"><img src="tai_nguyen/logo_tlu.png" alt=""><img src="tai_nguyen/logo_bkhcn.png" alt=""><b data-en="NATIONAL INDEPENDENT RESEARCH PROJECT ĐTĐL.CN-51/23">ĐỀ TÀI ĐỘC LẬP CẤP QUỐC GIA ĐTĐL.CN-51/23</b></div>
+  <div class="thang"></div>
+  <p class="nho" style="max-width:110ch" data-en="Thuyloi University · Ministry of Science and Technology of Viet Nam. Images on this page are simulation results (D-Flow FM, SFINCS), design-calculation figures and BIM models, not measurements or photographs. Satellite basemap: Sentinel-2 cloudless 2016, s2maps.eu, EOX IT Services GmbH, licence CC BY 4.0.">Trường Đại học Thủy lợi · Bộ Khoa học và Công nghệ. Hình ảnh trên trang là kết quả mô phỏng (D-Flow FM, SFINCS), hình tính toán thiết kế và mô hình BIM, không phải số đo hay ảnh chụp. Ảnh nền vệ tinh: Sentinel-2 cloudless 2016, s2maps.eu, EOX IT Services GmbH, giấy phép CC BY 4.0.</p>
+</footer>
+
+<dialog id="hop" aria-label="Xem hình lớn">
+  <div class="trong">
+    <div class="tren"><span id="hop_dem"></span><button type="button" id="hop_dong" aria-label="Đóng">✕</button></div>
+    <div class="anh"><img id="hop_anh" alt=""></div>
+    <div class="duoi"><button type="button" id="hop_truoc" aria-label="Hình trước">‹</button><p id="hop_chu"></p><button type="button" id="hop_sau" aria-label="Hình sau">›</button></div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phat = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const bam = (nhom, nut) => $$('button', nhom).forEach(b => b.setAttribute('aria-pressed', b === nut));
+
+  // ---- đổi ngôn ngữ: bản tiếng Việt là nội dung gốc trong trang, bản tiếng Anh nằm ở thuộc tính data-en
+  const TD = { vi: 'Bản sao số kiểm soát mặn ĐBSCL', en: 'Digital twin for salinity control in the Mekong Delta' };
+  $$('[data-en]').forEach(e => { e.dataset.vi = e.innerHTML; });
+  const datNN = n => {
+    document.documentElement.lang = n; document.title = TD[n];
+    $$('[data-en]').forEach(e => { e.innerHTML = n === 'en' ? e.dataset.en : e.dataset.vi; });
+    $$('.nn button').forEach(b => b.setAttribute('aria-pressed', b.dataset.nn === n));
+    try { localStorage.setItem('nn', n); } catch (e) {}
+  };
+  $$('.nn button').forEach(b => b.addEventListener('click', () => datNN(b.dataset.nn)));
+  let nn0 = /[#?&]en\b/.test(location.hash + location.search) ? 'en' : null;
+  try { nn0 = nn0 || localStorage.getItem('nn'); } catch (e) {}
+  if (nn0 === 'en') datNN('en');
+
+  // ---- thanh trượt so sánh: hai đoạn quay cùng máy quay, cùng giờ mô hình ⇒ giữ đồng bộ theo đoạn bên trái
+  const ss = $('#ss'), a = $('video.a', ss), b = $('video.b', ss), tr = $('#ss_truot');
+  const dat = () => ss.style.setProperty('--x', tr.value + '%');
+  tr.addEventListener('input', dat); dat();
+  setInterval(() => { if (!a.paused && Math.abs(a.currentTime - b.currentTime) > 0.09) b.currentTime = a.currentTime; }, 400);
+  a.addEventListener('seeked', () => { b.currentTime = a.currentTime; });
+
+  // ---- sân khấu có nút chọn: mỗi nút đổi đoạn phim và đoạn mô tả đi kèm
+  $$('.sk').forEach(sk => {
+    const v = $('.khung video', sk);
+    $$('button[data-src]', sk).forEach(nut => nut.addEventListener('click', () => {
+      bam(nut.parentElement, nut);
+      $$('[data-mt]:not(button)', sk).forEach(e => { e.hidden = e.dataset.mt !== nut.dataset.mt; });
+      v.poster = 'tai_nguyen/' + nut.dataset.src + '.jpg'; v.src = 'tai_nguyen/' + nut.dataset.src + '.mp4'; v.load(); if (!giam) phat(v);
+    }));
+  });
+  // hai loại đập: đổi nhóm nút cảnh và khối mô tả, rồi mở cảnh đang chọn của nhóm đó
+  const dap = $('#dap');
+  $$('#dap_tab button').forEach(nut => nut.addEventListener('click', () => {
+    bam(nut.parentElement, nut);
+    $$('[data-nhom]', dap).forEach(e => { e.hidden = e.dataset.nhom !== nut.dataset.dap; });
+    $(`.chip[data-nhom="${nut.dataset.dap}"] button[aria-pressed="true"]`, dap).click();
+  }));
+
+  // ---- hộp xem hình lớn (thư viện hình tính toán, bộ duyệt phương án): phím mũi tên, vuốt ngang, Esc
+  const hop = $('#hop'), hAnh = $('#hop_anh'), hChu = $('#hop_chu'), hDem = $('#hop_dem'); let ds = [], k = 0;
+  const hien = () => { const x = ds[k]; hAnh.src = x.src; hChu.innerHTML = x.chu(); hAnh.alt = hChu.textContent; hDem.textContent = (k + 1) + ' / ' + ds.length; $('#hop_truoc').style.visibility = $('#hop_sau').style.visibility = ds.length > 1 ? '' : 'hidden'; };
+  const mo = (d, i) => { ds = d; k = i; hien(); if (hop.showModal) hop.showModal(); else hop.setAttribute('open', ''); };
+  const di = n => { k = (k + n + ds.length) % ds.length; hien(); };
+  $('#hop_dong').addEventListener('click', () => hop.close()); $('#hop_truoc').addEventListener('click', () => di(-1)); $('#hop_sau').addEventListener('click', () => di(1));
+  hop.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') di(-1); if (e.key === 'ArrowRight') di(1); });
+  hop.addEventListener('click', e => { if (e.target === hop || e.target.classList.contains('anh')) hop.close(); });
+  let x0 = null; hop.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  hop.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50 && ds.length > 1) di(dx < 0 ? 1 : -1); });
+
+  const luoi = $('#luoi'), the = () => $$('.h:not([hidden])', luoi);
+  luoi.addEventListener('click', e => { const h = e.target.closest('.h'); if (!h) return; const t = the();
+    mo(t.map(x => ({ src: 'tai_nguyen/hinh/' + x.dataset.ma + '.jpg', chu: () => $('span', x).innerHTML })), t.indexOf(h)); });
+  $$('#loc_hinh button').forEach(nut => nut.addEventListener('click', () => { bam(nut.parentElement, nut); $$('.h', luoi).forEach(h => { h.hidden = !!nut.dataset.loc && h.dataset.ct !== nut.dataset.loc; }); }));
+
+  // ---- bộ duyệt phương án: đổi giữa toàn bộ và chỉ phương án khả thi; bấm vào hình để xem lớn
+  const bdK = $('#bd_khung'), bdMo = () => { const kt = bdK.classList.contains('kt'), nut = $$('#bd_chip button');
+    mo([0, 1].map(i => ({ src: 'tai_nguyen/' + (i ? 'td_kha_thi' : 'td_tat_ca') + '.jpg', chu: () => nut[i].innerHTML })), kt ? 1 : 0); };
+  $$('#bd_chip button').forEach(nut => nut.addEventListener('click', () => { bam(nut.parentElement, nut); bdK.classList.toggle('kt', nut.dataset.kt === '1'); }));
+  bdK.addEventListener('click', bdMo); bdK.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bdMo(); } });
+
+  // ---- mô phỏng 3D tương tác: chỉ tải khi người xem bấm (trang riêng của đề tài, cần mạng để lấy thư viện Three.js)
+  $('#tt_nut').addEventListener('click', () => { const kh = $('#tt_khung'), f = document.createElement('iframe');
+    f.src = 'tuong_tac/mo-phong-3d-dap-hop-chim.html'; f.title = 'Mô phỏng 3D đập hộp chìm'; f.allow = 'fullscreen'; kh.innerHTML = ''; kh.appendChild(f); });
+
+  // ---- đoạn lặp chỉ chạy khi đang nằm trong khung nhìn (đỡ tốn dữ liệu di động và pin)
+  const lap = [...$$('video.tu'), a];
+  if (giam) { lap.forEach(v => { v.controls = true; }); $('.mo video').pause(); return; }
+  if (!('IntersectionObserver' in window)) { lap.forEach(phat); phat(b); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target, cap = v === a ? [a, b] : [v];
+    cap.forEach(x => e.isIntersecting ? phat(x) : x.pause());
+  }), { threshold: 0.25 });
+  lap.forEach(v => io.observe(v));
+})();
+</script>
+</body>
+</html>
