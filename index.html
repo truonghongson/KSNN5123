@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bản sao số kiểm soát mặn ĐBSCL</title>
-<meta name="description" content="Bản sao số vận hành công trình kiểm soát mặn vùng cửa sông Đồng bằng sông Cửu Long; đập hộp chìm, đập tàu thủy, thiết kế tự động. Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23, Trường Đại học Thủy lợi.">
+<title>Vận hành cống kiểm soát mặn ĐBSCL trên bản sao số</title>
+<meta name="description" content="Vận hành cống kiểm soát mặn trên bản sao số vùng cửa sông Đồng bằng sông Cửu Long; đập hộp chìm, đập tàu thủy, thiết kế tự động. Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23, Trường Đại học Thủy lợi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
 <style>
@@ -58,7 +58,7 @@ section { padding: clamp(56px, 8vw, 120px) var(--le) }
 .mo video { object-fit: cover; z-index: -2 }
 .mo .phu { z-index: -1; background: linear-gradient(90deg, rgba(5,11,24,.94) 0%, rgba(5,11,24,.74) 42%, rgba(5,11,24,.12) 78%), linear-gradient(0deg, var(--nen) 0%, rgba(5,11,24,0) 26%) }
 .mo .trong { padding: clamp(64px, 10vw, 150px) var(--le) clamp(60px, 8vw, 120px); display: grid; gap: 22px; max-width: 1180px }
-.mo h1 { margin-top: .2em; font-size: clamp(76px, 15vw, 232px); line-height: .98; text-transform: uppercase; letter-spacing: -.005em }
+.mo h1 { margin-top: .2em; font-size: clamp(42px, 7vw, 108px); line-height: 1.02; text-transform: uppercase; letter-spacing: -.005em }
 .mo h1 span { display: block; font-size: clamp(25px, 3.5vw, 54px); line-height: 1.14; font-weight: 600; text-transform: none; margin-top: .42em; color: #dcebfb; letter-spacing: 0 }
 .mo .thang { width: min(520px, 70%) }
 .mo .thang-chu { display: flex; justify-content: space-between; width: min(520px, 70%); font-size: 12.5px; color: var(--chu2); margin-top: -14px }
@@ -222,7 +222,7 @@ dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
   <div class="phu"></div>
   <div class="trong">
     <div class="nhan" data-en="National independent research project ĐTĐL.CN-51/23 · Thuyloi University">Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23 · Trường Đại học Thủy lợi</div>
-    <h1 data-en="Digital twin <span>for operating salinity-control barriers in the Mekong Delta estuaries</span>">Bản sao số <span>vận hành công trình kiểm soát mặn vùng cửa sông Đồng bằng sông Cửu Long</span></h1>
+    <h1 data-en="Operating salinity barriers <span>on a digital twin of the Mekong Delta estuaries</span>">Vận hành cống kiểm soát mặn <span>trên bản sao số vùng cửa sông Đồng bằng sông Cửu Long</span></h1>
     <div class="thang" role="img" aria-label="Thang màu độ mặn từ 0 đến 32 gam trên lít"></div>
     <div class="thang-chu"><span data-en="0 g/L · fresh">0 g/L · ngọt</span><span data-en="depth-averaged salinity">độ mặn trung bình độ sâu</span><span data-en="32 g/L · saline">32 g/L · mặn</span></div>
     <p data-en="Managers can see the consequences of each operating strategy, at regional and local scale, before they decide.">Người quản lý nhìn thấy trước hệ quả của từng cách vận hành, ở cấp vùng và cấp địa phương, trước khi ra quyết định.</p>
@@ -281,22 +281,24 @@ dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
   <div class="dau-muc">
     <div class="nhan" data-en="Detailed model of the Ham Luong barrier · trial results">Mô hình chi tiết cống Hàm Luông · kết quả thử nghiệm</div>
     <h2 data-en="Eddies and flow<br>through the gates">Xoáy và dòng chảy<br>qua cống</h2>
-    <p data-en="At the scale of piers and gate bays, the model resolves jets, eddies and vortex shedding. Pick a view.">Ở cấp trụ pin và khoang cống, mô hình cho thấy dòng xiết, xoáy lớn và xoáy tách sau trụ. Chọn một góc nhìn.</p>
+    <p data-en="At the scale of piers and gate bays, the model resolves jets and eddies, and the 3D digital twin of the barrier replays them bay by bay. Pick a view.">Ở cấp trụ pin và khoang cống, mô hình cho thấy dòng xiết và xoáy; bản sao số 3D của cống phát lại chúng trên từng khoang. Chọn một góc nhìn.</p>
   </div>
   <div class="san sk">
     <div class="trai">
-      <div class="khung"><video class="tu" src="tai_nguyen/hl_xoay_lon.mp4" poster="tai_nguyen/hl_xoay_lon.jpg" muted loop playsinline preload="none"></video><div class="the" data-en="Trial model">Mô hình thử nghiệm</div></div>
+      <div class="khung"><video class="tu" src="tai_nguyen/hl_xoay_lon.mp4" poster="tai_nguyen/hl_xoay_lon.jpg" muted loop playsinline preload="none"></video></div>
       <div class="chip" role="group" aria-label="Chọn góc nhìn">
         <button type="button" aria-pressed="true" data-src="hl_xoay_lon" data-mt="hl1" data-en="Large eddies after closing">Xoáy lớn sau khi đóng cống</button>
-        <button type="button" aria-pressed="false" data-src="hl_xoay_tru" data-mt="hl2" data-en="Vortex shedding behind piers">Xoáy tách sau trụ</button>
-        <button type="button" aria-pressed="false" data-src="hl_don_nguyen" data-mt="hl3" data-en="Flow through one unit">Dòng qua một đơn nguyên</button>
+        <button type="button" aria-pressed="false" data-src="hl_tia_nuoc" data-mt="hl2" data-en="Jet through the last open bays">Tia nước qua khoang còn mở</button>
+        <button type="button" aria-pressed="false" data-src="hl_xoay_tru_kep" data-mt="hl3" data-en="Eddies behind the double pier">Xoáy sau trụ kép</button>
+        <button type="button" aria-pressed="false" data-src="hl_ban_dem" data-mt="hl4" data-en="The barrier at night">Cống ban đêm</button>
       </div>
     </div>
     <div class="ben">
       <div data-mt="hl1"><h3 data-en="Large eddies after closing">Xoáy lớn sau khi đóng cống</h3><p data-en="Gates are closed from both banks towards the middle during the spring tide of 19 April 2018. Once the last bays close, the jet rolls up into large eddies on the river side. Colour is flow speed.">Cửa van đóng dần từ hai bờ vào giữa trong con triều cường ngày 19/4/2018. Khi các khoang cuối khép lại, dòng xiết cuộn thành những xoáy lớn ở phía sông. Màu là tốc độ dòng chảy.</p></div>
-      <div data-mt="hl2" hidden><h3 data-en="Vortex shedding behind piers">Xoáy tách luân phiên sau trụ</h3><p data-en="Tracer particles follow the model velocity field around the double pier between two units on the ebb tide, with all 40 gates open. Vortices peel off alternately from each side of the pier.">Hạt trôi theo trường vận tốc của mô hình quanh trụ kép giữa hai đơn nguyên lúc triều rút, 40 cửa mở hết. Xoáy tách ra luân phiên ở hai bên trụ.</p></div>
-      <div data-mt="hl3" hidden><h3 data-en="Flow through one unit">Dòng chảy qua một đơn nguyên</h3><p data-en="Tracer particles passing through the gate bays at maximum ebb with all 40 gates open; the flow accelerates between the piers and leaves wakes behind them.">Hạt trôi qua các khoang cống khi triều rút lớn nhất, 40 cửa mở hết; dòng chảy tăng tốc giữa các trụ và để lại vệt xoáy phía sau.</p></div>
-      <p class="nho" data-en="D-Flow FM 2D detailed model, still under trial and not fully validated. Run parameters are written on the footage itself (in Vietnamese).">Mô hình D-Flow FM 2D chi tiết, đang thử nghiệm, chưa kiểm định đầy đủ. Thông số chạy ghi trên chính khung hình.</p>
+      <div data-mt="hl2" hidden><h3 data-en="Jet through the last open bays">Tia nước qua khoang còn mở</h3><p data-en="3D digital twin of the barrier, scenario with closure 150 minutes late (03:11, 19 April 2018): the flow is squeezed through the last open bays into a strong jet, with eddies and foam behind it.">Bản sao số 3D của cống, kịch bản đóng muộn 150 phút (03:11 ngày 19/4/2018): nước dồn qua mấy khoang cuối thành tia mạnh, xoáy và bọt phía sau.</p></div>
+      <div data-mt="hl3" hidden><h3 data-en="Eddies behind the double pier">Xoáy sau trụ kép</h3><p data-en="On the flood tide (01:26, 19 April 2018) the flow into the river separates at the double pier between two units and sheds a band of eddies behind it. Bright streaks trace the flow paths.">Lúc triều lên (01:26 ngày 19/4/2018), dòng vào sông tách khỏi trụ kép giữa hai đơn nguyên và sinh dải xoáy phía sau. Vệt sáng là đường đi của dòng chảy.</p></div>
+      <div data-mt="hl4" hidden><h3 data-en="The barrier at night">Cống ban đêm</h3><p data-en="Night view of the 3D digital twin: red signal lights on every closed gate, with bridge and lock lighting. The surrounding scenery is illustrative.">Bản sao số 3D nhìn ban đêm: đèn tín hiệu đỏ trên mọi cửa đã đóng, đèn cầu và đèn âu thuyền. Cảnh quan xung quanh là minh họa.</p></div>
+      <p class="nho" data-en="Detailed D-Flow FM 2D model and 3D digital twin of the barrier, still under trial and not fully validated.">Mô hình D-Flow FM 2D chi tiết và bản sao số 3D của cống, đang thử nghiệm, chưa kiểm định đầy đủ.</p>
     </div>
   </div>
 </section>
@@ -517,7 +519,7 @@ dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
   const bam = (nhom, nut) => $$('button', nhom).forEach(b => b.setAttribute('aria-pressed', b === nut));
 
   // ---- đổi ngôn ngữ: bản tiếng Việt là nội dung gốc trong trang, bản tiếng Anh nằm ở thuộc tính data-en
-  const TD = { vi: 'Bản sao số kiểm soát mặn ĐBSCL', en: 'Digital twin for salinity control in the Mekong Delta' };
+  const TD = { vi: 'Vận hành cống kiểm soát mặn ĐBSCL trên bản sao số', en: 'Operating salinity barriers on a digital twin of the Mekong Delta' };
   $$('[data-en]').forEach(e => { e.dataset.vi = e.innerHTML; });
   const datNN = n => {
     document.documentElement.lang = n; document.title = TD[n];
