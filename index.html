@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="khoa">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -199,10 +199,59 @@ dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
   html { scroll-padding-top: 112px }
 }
 @media (max-width: 560px) { .luoi { grid-template-columns: repeat(2, minmax(0, 1fr)) } .luoi .h { padding: 6px 6px 10px } .luoi .h span { font-size: 12.5px; padding: 0 2px } .thanh img { width: 38px; height: 38px } }
+
+/* ---- màn mở đầu kiểu rạp chiếu: đăng nhập, rồi đoạn dẫn, rồi mở màn vào trang ---- */
+html.khoa, html.khoa body { overflow: hidden }
+#rap { position: fixed; inset: 0; z-index: 1000; background: #02050c; color: #fff; display: grid; place-items: center; overflow: hidden; transition: opacity 1.1s ease }
+#rap[hidden] { display: none }
+#rap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; transform: scale(1.04); filter: saturate(1.1) }
+#rap.chieu video { opacity: .9; transform: scale(1.22); transition: transform 10s linear, opacity 2s ease }
+#rap .toi { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(2,5,12,.25) 0%, rgba(2,5,12,.82) 78%) }
+#rap .bang { position: absolute; left: 0; right: 0; height: 13vh; background: #000; transition: transform 1.1s cubic-bezier(.7,0,.2,1) } #rap .bang.t { top: 0 } #rap .bang.d { bottom: 0 }
+#rap.mo_man .bang.t { transform: translateY(-101%) } #rap.mo_man .bang.d { transform: translateY(101%) } #rap.mo_man { opacity: 0; pointer-events: none }
+#rap .cua { position: relative; width: min(400px, 88vw); padding: 30px 28px 26px; border-radius: 14px; background: rgba(6,14,30,.78); border: 1px solid rgba(120,180,255,.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; gap: 14px; transition: opacity .6s ease, transform .6s ease }
+#rap.chieu .cua { opacity: 0; transform: scale(.96); pointer-events: none }
+#rap .cua .lg { display: flex; gap: 10px; align-items: center; font: 700 15px/1.2 var(--hien); letter-spacing: .06em } #rap .cua .lg img { width: 42px; height: 42px; border-radius: 50%; background: #fff }
+#rap .cua h2 { font: 700 23px/1.2 var(--hien); margin-top: 4px } #rap .cua p { font-size: 14px; color: #b9cde6 }
+#rap label { display: grid; gap: 5px; font-size: 13px; color: #b9cde6 }
+#rap input { font: inherit; font-size: 16px; padding: 11px 12px; border-radius: 8px; border: 1px solid rgba(120,180,255,.35); background: rgba(2,8,20,.7); color: #fff }
+#rap input:focus-visible { outline: 2px solid #4cc2ff; outline-offset: 1px }
+#rap .cua button { font: 700 16px/1 var(--than); padding: 14px; border: 0; border-radius: 8px; background: #4cc2ff; color: #03101f; cursor: pointer; margin-top: 4px }
+#rap .loi { min-height: 1.2em; font-size: 13.5px; color: #ffb38a }
+#rap .loi_dan { position: absolute; left: 8vw; right: 8vw; top: 50%; transform: translateY(-50%); text-align: center; pointer-events: none }
+#rap .loi_dan > * { position: absolute; left: 0; right: 0; top: 50%; opacity: 0; text-wrap: balance; text-shadow: 0 2px 30px rgba(0,0,0,.9) }
+#rap .loi_dan .d { font: 600 clamp(22px, 3.6vw, 52px)/1.25 var(--hien); letter-spacing: .01em; transform: translateY(-50%) }
+#rap .loi_dan .d1 { font-size: clamp(15px, 1.6vw, 22px); letter-spacing: .5em; text-transform: uppercase; color: #8fd3ff }
+#rap .loi_dan .td { transform: translateY(-50%) } #rap .loi_dan .td b { display: block; font: 700 clamp(34px, 6.4vw, 100px)/1.04 var(--hien); text-transform: uppercase } #rap .loi_dan .td span { display: block; margin-top: .6em; font: 600 clamp(17px, 2.3vw, 34px)/1.2 var(--hien); color: #cfe6ff }
+@keyframes rap_dong { 0% { opacity: 0; filter: blur(8px); letter-spacing: .06em } 18% { opacity: 1; filter: blur(0) } 80% { opacity: 1; filter: blur(0) } 100% { opacity: 0; filter: blur(6px) } }
+@keyframes rap_td { 0% { opacity: 0; filter: blur(10px); transform: translateY(-50%) scale(1.08) } 35% { opacity: 1; filter: blur(0) } 100% { opacity: 1; transform: translateY(-50%) scale(1) } }
+#rap.chieu .d1 { animation: rap_dong 2.3s .5s both } #rap.chieu .d2 { animation: rap_dong 2.7s 2.7s both } #rap.chieu .d3 { animation: rap_dong 2.5s 5.3s both } #rap.chieu .td { animation: rap_td 2.6s 7.8s both }
+#rap .bo_qua { position: absolute; right: 22px; bottom: calc(13vh + 16px); font: 600 13px/1 var(--than); letter-spacing: .08em; padding: 9px 13px; border-radius: 20px; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.35); color: #fff; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s }
+#rap.chieu .bo_qua { opacity: 1; pointer-events: auto }
 </style>
 </head>
 <body>
 
+<div id="rap" aria-label="Mở đầu">
+  <video src="tai_nguyen/mo_dau.mp4" poster="tai_nguyen/mo_dau.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <div class="toi"></div><div class="bang t"></div><div class="bang d"></div>
+  <form class="cua" id="rap_cua" autocomplete="off" hidden>
+    <div class="lg"><img src="tai_nguyen/logo_tlu.png" alt=""><img src="tai_nguyen/logo_bkhcn.png" alt=""><span>ĐTĐL.CN-51/23</span></div>
+    <h2 data-en="Sign in to view">Đăng nhập để xem</h2>
+    <label><span data-en="Account">Tài khoản</span><input id="rap_tk" name="tk" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    <label><span data-en="Password">Mật khẩu</span><input id="rap_mk" name="mk" type="password" required></label>
+    <div class="loi" id="rap_loi" role="alert"></div>
+    <button type="submit" data-en="Enter">Vào xem</button>
+  </form>
+  <div class="loi_dan" aria-hidden="true">
+    <div class="d d1" data-en="The Mekong Delta">Đồng bằng sông Cửu Long</div>
+    <div class="d d2" data-en="Every dry season, the tide carries salt water deep into the river branches">Mỗi mùa khô, nước mặn theo triều đi sâu vào các nhánh sông</div>
+    <div class="d d3" data-en="When should the gates close, and when should they open?">Đóng cống lúc nào, mở cống lúc nào?</div>
+    <div class="td"><b data-en="Operating salinity barriers">Vận hành cống kiểm soát mặn</b><span data-en="on a digital twin of the Mekong Delta estuaries">trên bản sao số vùng cửa sông Đồng bằng sông Cửu Long</span></div>
+  </div>
+  <button type="button" class="bo_qua" id="rap_bo_qua" data-en="Skip ›">Bỏ qua ›</button>
+</div>
+<noscript><style>#rap { display: none } html.khoa, html.khoa body { overflow: auto }</style></noscript>
 <header class="thanh">
   <a class="dv" href="#dau" aria-label="Về đầu trang">
     <img src="tai_nguyen/logo_tlu.png" alt="Logo Trường Đại học Thủy lợi"><img src="tai_nguyen/logo_bkhcn.png" alt="Logo Bộ Khoa học và Công nghệ">
@@ -531,6 +580,28 @@ dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
   let nn0 = /[#?&]en\b/.test(location.hash + location.search) ? 'en' : null;
   try { nn0 = nn0 || localStorage.getItem('nn'); } catch (e) {}
   if (nn0 === 'en') datNN('en');
+
+  // ---- màn mở đầu: đăng nhập (chỉ là lớp che phía trình duyệt, không phải bảo mật thật), rồi đoạn dẫn kiểu điện ảnh
+  (() => {
+    const rap = $('#rap'), cua = $('#rap_cua'), BAM = '20875d87a9946ef6accf64bcfea169a81bf32489e16d3471600638d92e06feb9', PHU = '1342a8f1';
+    const djb = t => { let h = 5381; for (const c of t) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(16); };
+    const bam = async t => { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { return null; } };
+    const lay = (kho, k) => { try { return kho.getItem(k); } catch (e) { return null; } }, dat = (kho, k, v) => { try { kho.setItem(k, v); } catch (e) {} };
+    let xong = false;
+    const mo_man = () => { if (xong) return; xong = true; rap.classList.add('mo_man'); document.documentElement.classList.remove('khoa'); dat(sessionStorage, 'md', '1'); setTimeout(() => { rap.hidden = true; $('video', rap).pause(); }, 1300); };
+    const chieu = () => { cua.hidden = true; if (giam || lay(sessionStorage, 'md')) return mo_man(); rap.classList.add('chieu'); phat($('video', rap)); setTimeout(mo_man, 11200); };
+    $('#rap_bo_qua').addEventListener('click', mo_man);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && rap.classList.contains('chieu')) mo_man(); });
+    const CAN_DANG_NHAP = false;   // tạm tắt trong đợt triển lãm (khách quét mã QR vào thẳng); đổi thành true để bật lại màn đăng nhập
+    if (!CAN_DANG_NHAP || lay(localStorage, 'vao') === BAM) return chieu();
+    cua.hidden = false; setTimeout(() => $('#rap_tk').focus(), 50);
+    cua.addEventListener('submit', async e => {
+      e.preventDefault();
+      const t = $('#rap_tk').value.trim().toLowerCase() + ':' + $('#rap_mk').value, h = await bam(t);
+      if (h === BAM || (h === null && djb(t) === PHU)) { dat(localStorage, 'vao', BAM); $('#rap_mk').value = ''; chieu(); }
+      else { $('#rap_loi').textContent = document.documentElement.lang === 'en' ? 'Wrong account or password.' : 'Tài khoản hoặc mật khẩu chưa đúng.'; $('#rap_mk').select(); }
+    });
+  })();
 
   // ---- thanh trượt so sánh: hai đoạn quay cùng máy quay, cùng giờ mô hình ⇒ giữ đồng bộ theo đoạn bên trái
   const ss = $('#ss'), a = $('video.a', ss), b = $('video.b', ss), tr = $('#ss_truot');
