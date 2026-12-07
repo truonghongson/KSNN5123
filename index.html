@@ -34,7 +34,7 @@ h1, h2, h3 { font-family: var(--hien); font-weight: 700; line-height: 1.08; text
 h2 { font-size: clamp(34px, 5.2vw, 68px); text-transform: uppercase }
 h3 { font-size: clamp(24px, 2.6vw, 34px) }
 p { max-width: 66ch }
-.nhan { font: 600 13px/1.3 var(--than); letter-spacing: .26em; text-transform: uppercase; color: var(--ngot) }
+.nhan { font: 600 13px/1.6 var(--than); letter-spacing: .26em; text-transform: uppercase; color: var(--ngot) }
 .nho { font-size: 13.5px; line-height: 1.5; color: var(--chu2) }
 .thang { height: 6px; border-radius: 3px; background: var(--thang) }
 section { padding: clamp(56px, 8vw, 120px) var(--le) }
@@ -58,7 +58,7 @@ section { padding: clamp(56px, 8vw, 120px) var(--le) }
 .mo video { object-fit: cover; z-index: -2 }
 .mo .phu { z-index: -1; background: linear-gradient(90deg, rgba(5,11,24,.94) 0%, rgba(5,11,24,.74) 42%, rgba(5,11,24,.12) 78%), linear-gradient(0deg, var(--nen) 0%, rgba(5,11,24,0) 26%) }
 .mo .trong { padding: clamp(64px, 10vw, 150px) var(--le) clamp(60px, 8vw, 120px); display: grid; gap: 22px; max-width: 1180px }
-.mo h1 { margin-top: .2em; font-size: clamp(42px, 7vw, 108px); line-height: 1.02; text-transform: uppercase; letter-spacing: -.005em }
+.mo h1 { margin-top: .2em; font-size: clamp(40px, 7vw, 108px); line-height: 1.13; text-transform: uppercase; letter-spacing: -.005em }
 .mo h1 span { display: block; font-size: clamp(25px, 3.5vw, 54px); line-height: 1.14; font-weight: 600; text-transform: none; margin-top: .42em; color: #dcebfb; letter-spacing: 0 }
 .mo .thang { width: min(520px, 70%) }
 .mo .thang-chu { display: flex; justify-content: space-between; width: min(520px, 70%); font-size: 12.5px; color: var(--chu2); margin-top: -14px }
@@ -139,6 +139,11 @@ section { padding: clamp(56px, 8vw, 120px) var(--le) }
 .lh dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 22px; margin-top: 18px; font-size: 18px }
 .lh dt { color: var(--chu2) } .lh dd { font-weight: 500; overflow-wrap: anywhere }
 @media (max-width: 620px) { .lh { grid-template-columns: 1fr } }
+.lh { grid-template-columns: auto minmax(0, 1fr) auto }
+.lh .cd { width: clamp(170px, 19vw, 260px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 4px var(--nen), 0 0 0 7px var(--ngot), 0 18px 50px rgba(0, 0, 0, .35) }
+@media (max-width: 900px) { .lh { grid-template-columns: auto minmax(0, 1fr) } .lh .qr { grid-column: 1 / -1; justify-self: start } }
+@media (max-width: 620px) { .lh { grid-template-columns: 1fr } .lh .cd { width: 170px } .lh dl { grid-template-columns: 1fr; gap: 0 } .lh dt { font-size: 14px; margin-top: 10px } .lh dd { overflow-wrap: normal } }
 footer { padding: 30px var(--le) 46px; border-top: 1px solid var(--vien); display: grid; gap: 16px }
 footer .lg { display: flex; align-items: center; gap: 12px; flex-wrap: wrap } footer .lg img { width: 62px; height: 62px; border-radius: 50%; background: #fff; padding: 3px }
 footer .lg b { font: 700 22px/1.15 var(--hien); letter-spacing: .03em }
@@ -165,6 +170,8 @@ footer .lg b { font: 700 22px/1.15 var(--hien); letter-spacing: .03em }
 .dem { font: 700 clamp(40px, 5vw, 72px)/1 var(--hien); color: var(--ngot); font-variant-numeric: tabular-nums } .dem small { display: block; font: 500 16px/1.4 var(--than); color: var(--chu2); margin: 8px 0 0 }
 .hai-so { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
 @media (max-width: 900px) { .san { grid-template-columns: 1fr } }
+.san.rong { grid-template-columns: 1fr } .san.rong .ben { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; column-gap: clamp(18px, 3.4vw, 54px) }
+@media (max-width: 900px) { .san.rong .ben { grid-template-columns: 1fr } }
 .tv { background: var(--mat); border-block: 1px solid var(--vien) }
 .luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: clamp(10px, 1.6vw, 20px); margin-top: 22px }
 .luoi .h { all: unset; box-sizing: border-box; cursor: zoom-in; display: grid; gap: 9px; align-content: start; padding: 8px 8px 12px; border-radius: 10px; border: 1px solid var(--vien); background: #0e1c33 }
@@ -257,8 +264,9 @@ dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
 @media (max-width: 900px) { .tt3 { grid-template-columns: 1fr } .tt3 .khung { aspect-ratio: 3 / 4 } }
 [hidden] { display: none !important }
 /* màn hình hẹp (điện thoại, máy tính bảng dọc): mục lục thành hàng thứ hai, vuốt ngang được */
-@media (max-width: 1100px) {
+@media (max-width: 1700px) {
   .thanh { flex-wrap: wrap; row-gap: 4px } .thanh .phai { display: contents }
+  .thanh .dv { margin-right: auto }
   .thanh nav { order: 3; flex: 0 0 100%; flex-wrap: nowrap; justify-content: flex-start; gap: 20px; overflow-x: auto; padding: 4px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch }
   .thanh nav::-webkit-scrollbar { display: none } .thanh nav a, .thanh nav a:not(.giu) { display: inline-block; white-space: nowrap; padding: 4px 0 }
   html { scroll-padding-top: 112px }
@@ -269,9 +277,11 @@ dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
 html.khoa, html.khoa body { overflow: hidden }
 #rap { position: fixed; inset: 0; z-index: 1000; background: #02050c; color: #fff; display: grid; place-items: center; overflow: hidden; transition: opacity 1.1s ease }
 #rap[hidden] { display: none }
-#rap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; transform: scale(1.04); filter: saturate(1.1) }
-#rap.chieu video { opacity: .9; transform: scale(1.22); transition: transform 10s linear, opacity 2s ease }
-#rap .toi { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(2,5,12,.25) 0%, rgba(2,5,12,.82) 78%) }
+#rap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; filter: saturate(1.1); transition: opacity 1.2s ease }
+#rap.chieu video { opacity: 1 }
+#rap.cho video { opacity: .32; filter: blur(4px) saturate(1.1) }
+#rap .toi { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(2,5,12,.05) 0%, rgba(2,5,12,.55) 85%), linear-gradient(0deg, rgba(2,5,12,.78) 0%, rgba(2,5,12,0) 46%); transition: background 1s }
+#rap.cuoi .toi { background: radial-gradient(ellipse at 50% 50%, rgba(2,5,12,.45) 0%, rgba(2,5,12,.8) 80%) }
 #rap .bang { position: absolute; left: 0; right: 0; height: 13vh; background: #000; transition: transform 1.1s cubic-bezier(.7,0,.2,1) } #rap .bang.t { top: 0 } #rap .bang.d { bottom: 0 }
 #rap.mo_man .bang.t { transform: translateY(-101%) } #rap.mo_man .bang.d { transform: translateY(101%) } #rap.mo_man { opacity: 0; pointer-events: none }
 #rap .cua { position: relative; width: min(400px, 88vw); padding: 30px 28px 26px; border-radius: 14px; background: rgba(6,14,30,.78); border: 1px solid rgba(120,180,255,.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: grid; gap: 14px; transition: opacity .6s ease, transform .6s ease }
@@ -283,23 +293,56 @@ html.khoa, html.khoa body { overflow: hidden }
 #rap input:focus-visible { outline: 2px solid #4cc2ff; outline-offset: 1px }
 #rap .cua button { font: 700 16px/1 var(--than); padding: 14px; border: 0; border-radius: 8px; background: #4cc2ff; color: #03101f; cursor: pointer; margin-top: 4px }
 #rap .loi { min-height: 1.2em; font-size: 13.5px; color: #ffb38a }
-#rap .loi_dan { position: absolute; left: 8vw; right: 8vw; top: 50%; transform: translateY(-50%); text-align: center; pointer-events: none }
-#rap .loi_dan > * { position: absolute; left: 0; right: 0; top: 50%; opacity: 0; text-wrap: balance; text-shadow: 0 2px 30px rgba(0,0,0,.9) }
-#rap .loi_dan .d { font: 600 clamp(22px, 3.6vw, 52px)/1.25 var(--hien); letter-spacing: .01em; transform: translateY(-50%) }
-#rap .loi_dan .d1 { font-size: clamp(15px, 1.6vw, 22px); letter-spacing: .5em; text-transform: uppercase; color: #8fd3ff }
-#rap .loi_dan .td { transform: translateY(-50%) } #rap .loi_dan .td b { display: block; font: 700 clamp(34px, 6.4vw, 100px)/1.04 var(--hien); text-transform: uppercase } #rap .loi_dan .td span { display: block; margin-top: .6em; font: 600 clamp(17px, 2.3vw, 34px)/1.2 var(--hien); color: #cfe6ff }
-@keyframes rap_dong { 0% { opacity: 0; filter: blur(8px); letter-spacing: .06em } 18% { opacity: 1; filter: blur(0) } 80% { opacity: 1; filter: blur(0) } 100% { opacity: 0; filter: blur(6px) } }
-@keyframes rap_td { 0% { opacity: 0; filter: blur(10px); transform: translateY(-50%) scale(1.08) } 35% { opacity: 1; filter: blur(0) } 100% { opacity: 1; transform: translateY(-50%) scale(1) } }
-#rap.chieu .d1 { animation: rap_dong 2.3s .5s both } #rap.chieu .d2 { animation: rap_dong 2.7s 2.7s both } #rap.chieu .d3 { animation: rap_dong 2.5s 5.3s both } #rap.chieu .td { animation: rap_td 2.6s 7.8s both }
+/* màn chờ: chạm để bắt đầu (cử chỉ của người xem mới cho phép phát tiếng) */
+#rap .bat { position: relative; width: min(660px, 92vw); display: grid; justify-items: center; gap: 16px; text-align: center; padding: 0 24px }
+#rap .bat[hidden] { display: none }
+#rap .bat .lg { display: flex; gap: 12px } #rap .bat .lg img { width: 58px; height: 58px; border-radius: 50%; background: #fff; padding: 2px }
+#rap .bat .k { font: 600 13px/1.6 var(--than); letter-spacing: .28em; text-transform: uppercase; color: #8fd3ff }
+#rap .phat { position: relative; width: 104px; height: 104px; margin: 14px 0 4px; border-radius: 50%; border: 0; cursor: pointer; color: #03101f;
+  background: radial-gradient(circle at 35% 30%, #c9efff, #4cc2ff 60%, #1b8fd0); box-shadow: 0 0 0 1px rgba(255,255,255,.3), 0 10px 50px rgba(76,194,255,.55) }
+#rap .phat svg { width: 46px; height: 46px; margin-left: 6px }
+#rap .phat::before, #rap .phat::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 2px solid rgba(76,194,255,.6); animation: rap_vong 2.4s ease-out infinite }
+#rap .phat::after { animation-delay: 1.2s }
+#rap .phat:focus-visible { outline: 3px solid #fff; outline-offset: 6px }
+@keyframes rap_vong { 0% { transform: scale(.85); opacity: .9 } 100% { transform: scale(1.7); opacity: 0 } }
+#rap .bat .g { font: 600 15px/1.4 var(--than); color: #d9e9fb; letter-spacing: .04em }
+/* lời dẫn: mỗi câu hiện theo thời gian phim; dòng có dấu in hoa cần khoảng cách dòng rộng để dấu không chạm dòng trên */
+#rap .loi_dan { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none }
+#rap .c { position: absolute; left: 6vw; right: 6vw; bottom: calc(13vh + clamp(26px, 6vh, 70px)); display: grid; justify-items: center; gap: .55em; text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.7) }
+#rap .c > * { opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity .55s ease, transform .8s cubic-bezier(.2,.8,.2,1), filter .6s ease }
+#rap .c.hien > * { opacity: 1; transform: none; filter: none } #rap .c.hien > :nth-child(2) { transition-delay: .18s } #rap .c.hien > :nth-child(3) { transition-delay: .36s } #rap .c.hien > :nth-child(4) { transition-delay: .54s }
+#rap .c .k { display: flex; align-items: center; gap: 14px; font: 600 clamp(12px, 1.25vw, 17px)/1.5 var(--than); letter-spacing: .3em; text-transform: uppercase; color: #8fd3ff }
+#rap .c .k::before, #rap .c .k::after { content: ""; width: clamp(24px, 4vw, 60px); height: 1px; background: currentColor; opacity: .7 }
+#rap .c p { font: 600 clamp(24px, 3.4vw, 52px)/1.28 var(--hien); max-width: 20em; text-wrap: balance }
+#rap .c p.to { font: 700 clamp(44px, 7.4vw, 118px)/1.12 var(--hien); text-transform: uppercase; letter-spacing: .02em; background: linear-gradient(180deg, #fff 30%, #9fdcff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 24px rgba(0,0,0,.7)) }
+#rap .c .n { font: 500 clamp(15px, 1.5vw, 21px)/1.45 var(--than); color: #d3e6fa; max-width: 34em }
+#rap .c.td { bottom: auto; top: 50%; transform: translateY(-50%); gap: .7em }
+#rap .c.td .lg { display: flex; gap: 12px; margin-bottom: .4em } #rap .c.td .lg img { width: clamp(46px, 5vw, 68px); height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 2px }
+#rap .c.td b { font: 700 clamp(36px, 6.6vw, 104px)/1.16 var(--hien); text-transform: uppercase; letter-spacing: .015em; max-width: 13em; text-wrap: balance;
+  background: linear-gradient(100deg, #fff 0%, #fff 40%, #bfe9ff 50%, #fff 60%, #fff 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 30px rgba(0,0,0,.75)) }
+#rap .c.td.hien b { animation: rap_loe 2.2s .6s ease-in-out both }
+@keyframes rap_loe { 0% { background-position: 100% 0 } 100% { background-position: 0 0 } }
+#rap .c.td p { font-size: clamp(19px, 2.4vw, 36px); color: #dcecff }
+#rap .c.td .n { font-size: clamp(11px, 1.05vw, 15px); letter-spacing: .2em; text-transform: uppercase; color: #8fd3ff; margin-top: .6em }
+@media (max-aspect-ratio: 4/5) { #rap .bang { height: 7vh } #rap .c { bottom: calc(7vh + 7vh) } #rap button.bo_qua { bottom: auto; top: calc(7vh + 14px) } }
+#rap .c p.to, #rap .c.td b { text-shadow: none }
+#rap .c p.so_lon { text-transform: none; letter-spacing: 0 }
 #rap .bo_qua { position: absolute; right: 22px; bottom: calc(13vh + 16px); font: 600 13px/1 var(--than); letter-spacing: .08em; padding: 9px 13px; border-radius: 20px; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.35); color: #fff; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s }
-#rap.chieu .bo_qua { opacity: 1; pointer-events: auto }
+#rap.chieu .bo_qua, #rap.cho .bo_qua { opacity: 1; pointer-events: auto }
 </style>
 </head>
 <body>
 
 <div id="rap" aria-label="Mở đầu">
-  <video src="tai_nguyen/mo_dau.mp4" poster="tai_nguyen/mo_dau.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video id="rap_phim" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <audio id="rap_nhac" src="tai_nguyen/nhac_mo_dau.mp3" preload="auto"></audio>
   <div class="toi"></div><div class="bang t"></div><div class="bang d"></div>
+  <div class="bat" id="rap_bat" hidden>
+    <div class="lg"><img src="tai_nguyen/logo_tlu.png" alt="Trường Đại học Thủy lợi"><img src="tai_nguyen/logo_bkhcn.png" alt="Bộ Khoa học và Công nghệ"></div>
+    <div class="k" data-en="National independent research project ĐTĐL.CN-51/23">Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23</div>
+    <button type="button" class="phat" id="rap_phat" aria-label="Bắt đầu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+    <div class="g" data-en="Tap to start · with sound">Chạm để bắt đầu · có âm thanh</div>
+  </div>
   <form class="cua" id="rap_cua" autocomplete="off" hidden>
     <div class="lg"><img src="tai_nguyen/logo_tlu.png" alt=""><img src="tai_nguyen/logo_bkhcn.png" alt=""><span>ĐTĐL.CN-51/23</span></div>
     <h2 data-en="Sign in to view">Đăng nhập để xem</h2>
@@ -309,10 +352,21 @@ html.khoa, html.khoa body { overflow: hidden }
     <button type="submit" data-en="Enter">Vào xem</button>
   </form>
   <div class="loi_dan" aria-hidden="true">
-    <div class="d d1" data-en="The Mekong Delta">Đồng bằng sông Cửu Long</div>
-    <div class="d d2" data-en="Every dry season, the tide carries salt water deep into the river branches">Mỗi mùa khô, nước mặn theo triều đi sâu vào các nhánh sông</div>
-    <div class="d d3" data-en="When should the gates close, and when should they open?">Đóng cống lúc nào, mở cống lúc nào?</div>
-    <div class="td"><b data-en="Operating salinity barriers">Vận hành cống kiểm soát mặn</b><span data-en="on a digital twin of the Mekong Delta estuaries">trên bản sao số vùng cửa sông Đồng bằng sông Cửu Long</span></div>
+    <div class="c" data-tu="0.5" data-den="3.65"><span class="k" data-en="Hazards">Thiên tai</span><p data-en="The Mekong Delta: 17 million people, more than half of Viet Nam’s rice">Đồng bằng sông Cửu Long: 17 triệu người, hơn một nửa sản lượng lúa cả nước</p><span class="n" data-en="on land only about 0.8 m high on average">trên nền đất trung bình chỉ cao khoảng 0,8 m</span></div>
+    <div class="c" data-tu="4.25" data-den="7.25"><span class="k" data-en="Hazards">Thiên tai</span><p data-en="Four water hazards enter through the estuaries">Bốn thiên tai cùng đi vào qua cửa sông</p><span class="n" data-en="coastal flooding · river flooding · salt intrusion · freshwater shortage">ngập từ biển · ngập từ sông · xâm nhập mặn · thiếu nước ngọt</span></div>
+    <div class="c" data-tu="7.85" data-den="10.85"><span class="k" data-en="Hazards">Thiên tai</span><p class="to so_lon">90 km</p><span class="n" data-en="the 4 g/L salinity front reached 40 to more than 90 km inland in 2016, 2020 and 2024">ranh mặn 4 g/L vào sâu 40 đến hơn 90 km trong ba đợt mặn 2016, 2020, 2024</span></div>
+    <div class="c" data-tu="11.45" data-den="14.45"><span class="k" data-en="Hazards">Thiên tai</span><p class="to so_lon" data-en="0.9 – 1.7 m">0,9 – 1,7 m</p><span class="n" data-en="100-year storm surge along 310 km of coastline (simulation)">nước dâng do bão chu kỳ 100 năm dọc 310 km bờ biển (mô phỏng)</span></div>
+    <div class="c" data-tu="15.05" data-den="18.05"><span class="k" data-en="Hazards">Thiên tai</span><p data-en="Today’s rare flood becomes an almost yearly flood by 2080">Mức ngập hiếm gặp hôm nay sẽ gần như thành hằng năm vào năm 2080</p><span class="n" data-en="median subsidence 8.4 mm per year · RCP8.5 with subsidence">đất lún trung vị 8,4 mm/năm · kịch bản RCP8.5 có kể lún</span></div>
+    <div class="c" data-tu="18.65" data-den="21.65"><span class="k" data-en="At home">Trong nước</span><p data-en="954 sluices, 26,773 pumping stations, 24,000 km of dikes">954 cống, 26.773 trạm bơm, 24.000 km bờ bao</p><span class="n" data-en="enough in normal years, but in extreme years salt still enters through the open estuaries">giữ được sản xuất năm thường, nhưng năm cực đoan mặn vẫn vào qua các cửa sông lớn còn để hở</span></div>
+    <div class="c" data-tu="22.25" data-den="25.25"><span class="k" data-en="At home">Trong nước</span><p data-en="Major estuaries are up to 5,000 m wide and over 10 m deep, on soft soil">Cửa sông lớn rộng tới 5.000 m, sâu trên 10 m, nền đất yếu</p><span class="n" data-en="largest existing structures: Thao Long 472.5 m, Cai Lon 440 m">công trình lớn nhất hiện nay: Thảo Long 472,5 m, Cái Lớn 440 m</span></div>
+    <div class="c" data-tu="25.85" data-den="28.85"><span class="k" data-en="Around the world">Thế giới</span><p data-en="Coastal deltas control water right at the estuary mouth">Các đồng bằng ven biển chọn kiểm soát nước ngay tại cửa sông</p><span class="n" data-en="Netherlands · United Kingdom · Italy · United States · Japan · Singapore">Hà Lan · Anh · Ý · Hoa Kỳ · Nhật Bản · Singapore</span></div>
+    <div class="c" data-tu="29.45" data-den="32.45"><span class="k" data-en="Around the world">Thế giới</span><p data-en="Prepare early, before the risk crosses the threshold">Chuẩn bị từ sớm, trước khi rủi ro vượt ngưỡng</p><span class="n" data-en="the Dutch Delta Programme took 44 years, MOSE in Venice 32 years">Hà Lan cần 44 năm cho Chương trình Delta, Venice cần 32 năm cho MOSE</span></div>
+    <div class="c" data-tu="33.05" data-den="36.05"><span class="k" data-en="What we need">Ta cần chuẩn bị</span><p data-en="Technology for wide, deep, soft-bottomed estuaries, within domestic means">Công nghệ cho cửa sông rộng, sâu, nền yếu, hợp nguồn lực trong nước</p><span class="n" data-en="with quantitative evidence and a reference design to build on">cùng luận chứng định lượng và một thiết kế điển hình làm khuôn</span></div>
+    <div class="c" data-tu="36.65" data-den="39.65"><span class="k" data-en="What the project delivers">Đề tài làm được</span><p data-en="Submerged box dam · Ship-type dam">Đập hộp chìm · Đập tàu thủy</p><span class="n" data-en="cast on land, floated out to the line and sunk in place; two patent applications accepted">đúc trên bờ, lai dắt nổi ra tuyến rồi hạ chìm; hai đơn sáng chế được chấp nhận hợp lệ</span></div>
+    <div class="c" data-tu="40.25" data-den="43.25"><span class="k" data-en="What the project delivers">Đề tài làm được</span><p data-en="Salinity above 4 g/L: from about half of all years to zero">Mặn vượt 4 g/L: từ khoảng một nửa số năm về 0</p><span class="n" data-en="at My Hoa and Tra Vinh, 2050 dry season, with barriers at three estuaries (1,000 simulated seasons)">tại Mỹ Hóa, Trà Vinh, mùa kiệt năm 2050, có công trình ở ba cửa sông (1.000 lượt mô phỏng)</span></div>
+    <div class="c" data-tu="43.85" data-den="46.85"><span class="k" data-en="What the project delivers">Đề tài làm được</span><p class="to so_lon">77 – 85 %</p><span class="n" data-en="less area flooded by a 1 % storm with the barrier system and sea dikes (2025 and 2050 simulations)">diện tích ngập do bão tần suất 1 % được giảm nhờ hệ công trình cùng đê biển (mô phỏng 2025, 2050)</span></div>
+    <div class="c" data-tu="47.45" data-den="50.45"><span class="k" data-en="What the project delivers">Đề tài làm được</span><p data-en="Ham Luong mouth: a 1,830 m line of 10 precast units">Cửa Hàm Luông: tuyến 1.830 m, 10 đơn nguyên đúc sẵn</p><span class="n" data-en="the in-channel line costs about a quarter less than a pillar dam · BIM model and 0D – 1D – 2D digital twin">phần tuyến trong lòng sông rẻ hơn đập trụ đỡ khoảng một phần tư · mô hình BIM và bản sao số 0D – 1D – 2D</span></div>
+    <div class="c td" data-tu="51.05" data-den="99"><span class="lg"><img src="tai_nguyen/logo_tlu.png" alt=""><img src="tai_nguyen/logo_bkhcn.png" alt=""></span><b data-en="Operating salinity barriers">Vận hành cống kiểm soát mặn</b><p data-en="on a digital twin of the Mekong Delta estuaries">trên bản sao số vùng cửa sông Đồng bằng sông Cửu Long</p><span class="n" data-en="National independent research project ĐTĐL.CN-51/23 · Thuyloi University">Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23 · Trường Đại học Thủy lợi</span></div>
   </div>
   <button type="button" class="bo_qua" id="rap_bo_qua" data-en="Skip ›">Bỏ qua ›</button>
 </div>
@@ -324,7 +378,7 @@ html.khoa, html.khoa body { overflow: hidden }
   </a>
   <div class="phai">
     <nav aria-label="Mục lục">
-      <a href="#so-sanh" data-en="Compare">So sánh</a><a href="#qua-cong" data-en="Sluice hydraulics">Thủy lực qua cống</a><a href="#cong-trinh" data-en="Two dams">Hai loại đập</a><a href="#thiet-ke" data-en="Design">Thiết kế</a><a href="#tinh-toan" data-en="Calculations">Tính toán</a><a href="#tu-dong" data-en="Automated design">Thiết kế tự động</a><a href="#an-toan" data-en="Safety twin">An toàn</a><a href="#phim" data-en="Films">Phim</a><a class="giu" href="#lien-he" data-en="Contact">Liên hệ</a>
+      <a href="#so-sanh" data-en="Compare">So sánh</a><a href="#dieu-hanh" data-en="Digital twin">Bản sao số</a><a href="#van-hanh-3d" data-en="3D console">Vận hành 3D</a><a href="#qua-cong" data-en="Sluice hydraulics">Thủy lực qua cống</a><a href="#cong-trinh" data-en="Two dams">Hai loại đập</a><a href="#thiet-ke" data-en="Design">Thiết kế</a><a href="#tinh-toan" data-en="Calculations">Tính toán</a><a href="#tu-dong" data-en="Automated design">Thiết kế tự động</a><a href="#an-toan" data-en="Safety twin">An toàn</a><a href="#phim" data-en="Films">Phim</a><a class="giu" href="#lien-he" data-en="Contact">Liên hệ</a>
     </nav>
     <button type="button" class="gd1" id="gd1" aria-label="Đổi giao diện sáng / tối" title="Giao diện sáng / tối"><svg class="mt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     <div class="nn" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-nn="vi" aria-pressed="true">VI</button><button type="button" data-nn="en" aria-pressed="false">EN</button></div>
@@ -341,7 +395,7 @@ html.khoa, html.khoa body { overflow: hidden }
     <div class="thang" role="img" aria-label="Thang màu độ mặn từ 0 đến 32 gam trên lít"></div>
     <div class="thang-chu"><span data-en="0 g/L · fresh">0 g/L · ngọt</span><span data-en="depth-averaged salinity">độ mặn trung bình độ sâu</span><span data-en="32 g/L · saline">32 g/L · mặn</span></div>
     <p data-en="Managers can see the consequences of each operating strategy, at regional and local scale, before they decide.">Người quản lý nhìn thấy trước hệ quả của từng cách vận hành, ở cấp vùng và cấp địa phương, trước khi ra quyết định.</p>
-    <div class="nut"><a class="chinh" href="#so-sanh" data-en="Compare two operating strategies">So sánh hai cách vận hành</a><a href="#cong-trinh" data-en="Explore the two dams">Xem hai loại đập</a></div>
+    <div class="nut"><a class="chinh" href="#so-sanh" data-en="Compare two operating strategies">So sánh hai cách vận hành</a><a href="#cong-trinh" data-en="Explore the two dams">Xem hai loại đập</a><a href="cau_chuyen.html" data-en="The project story (Vietnamese)">Câu chuyện đề tài →</a></div>
   </div>
 </section>
 
@@ -366,7 +420,7 @@ html.khoa, html.khoa body { overflow: hidden }
   </div>
   <div class="duoi-ss">
     <p class="kq" data-en="Operating the gates with the salinity episodes gives <em>123 km of river</em> <em>more than 10 extra days of fresh water</em>.">Vận hành cống theo đợt mặn cho <em>123 km sông</em> có thêm <em>hơn 10 ngày nước ngọt</em>.</p>
-    <p class="nho" data-en="Playback of results computed with the D-Flow FM 2D model, viewed straight down with north at the top; these are not measurements. Colour is depth-averaged salinity, 0 – 32 g/L. Gate parameters at Cua Tieu, Co Chien and Cung Hau are assumed. Labels inside the footage are in Vietnamese.">Hình phát lại kết quả đã tính bằng mô hình D-Flow FM 2D, nhìn thẳng từ trên xuống, hướng bắc ở phía trên; đây không phải số đo. Màu là độ mặn trung bình độ sâu, thang 0 – 32 g/L. Thông số cống Cửa Tiểu, Cổ Chiên, Cung Hầu là giả định.</p>
+    <p class="nho" data-en="Playback of results computed with the 2D hydrodynamic model, viewed straight down with north at the top; these are not measurements. Colour is depth-averaged salinity, 0 – 32 g/L. Gate parameters at Cua Tieu, Co Chien and Cung Hau are assumed. Labels inside the footage are in Vietnamese.">Hình phát lại kết quả đã tính bằng mô hình thủy động lực 2D, nhìn thẳng từ trên xuống, hướng bắc ở phía trên; đây không phải số đo. Màu là độ mặn trung bình độ sâu, thang 0 – 32 g/L. Thông số cống Cửa Tiểu, Cổ Chiên, Cung Hầu là giả định.</p>
   </div>
 </section>
 
@@ -392,6 +446,60 @@ html.khoa, html.khoa body { overflow: hidden }
   </div>
 </section>
 
+<section id="dieu-hanh">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Digital-twin control room · 2D hydrodynamic model">Phòng điều hành bản sao số · mô hình thủy động lực 2D</div>
+    <h2 data-en="The digital twin follows<br>every tide">Bản sao số theo dõi<br>từng con triều</h2>
+    <p data-en="Map and dashboard run on one clock: the state of the four barriers, water levels on both sides of the Ham Luong barrier, salinity at the intake points and net discharge through the mouths. Each clip plays three cases in turn: no structures, closing with every tide, closing with salinity episodes. Pick a layer.">Bản đồ và bảng theo dõi chạy cùng một đồng hồ: trạng thái bốn cống, mực nước hai phía cống Hàm Luông, độ mặn tại các điểm lấy nước và lưu lượng ròng qua các cửa. Mỗi đoạn lần lượt phát ba trường hợp: không công trình, đóng – mở theo con triều, đóng theo đợt mặn. Chọn một lớp.</p>
+  </div>
+  <div class="san sk rong">
+    <div class="trai">
+      <div class="khung"><video class="tu" src="tai_nguyen/dh_man.mp4" poster="tai_nguyen/dh_man.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="chip" role="group" aria-label="Chọn lớp bản sao số">
+        <button type="button" aria-pressed="true" data-src="dh_man" data-mt="dh1" data-en="Salinity">Độ mặn</button>
+        <button type="button" aria-pressed="false" data-src="dh_muc" data-mt="dh2" data-en="Water level">Mực nước</button>
+        <button type="button" aria-pressed="false" data-src="dh_toc" data-mt="dh3" data-en="Currents">Dòng chảy</button>
+        <button type="button" aria-pressed="false" data-src="dh_ba_cach" data-mt="dh4" data-en="Three ways at once">Ba cách cùng lúc</button>
+        <button type="button" aria-pressed="false" data-src="dh_dem" data-mt="dh5" data-en="A spring-tide night">Đêm triều cường</button>
+      </div>
+    </div>
+    <div class="ben">
+      <div data-mt="dh1"><h3 data-en="Salinity">Độ mặn</h3><p data-en="Depth-averaged salinity, 0 – 32 g/L; the white line is the 4 g/L limit for rice irrigation. The panels track salinity at My Tho, Ben Tre and Tra Vinh and the net discharge through Cua Dai and the Ham Luong mouth.">Độ mặn trung bình độ sâu, thang 0 – 32 g/L; đường trắng là ngưỡng 4 g/L tưới lúa. Bảng bên phải theo dõi mặn tại Mỹ Tho, Bến Tre, Trà Vinh và lưu lượng ròng qua Cửa Đại, cửa Hàm Luông.</p></div>
+      <div data-mt="dh2" hidden><h3 data-en="Water level">Mực nước</h3><p data-en="Water level above the Hon Dau datum. When the gates close, the sea-side and river-side levels at the Ham Luong barrier split into two lines on the panel.">Mực nước theo cao độ Hòn Dấu. Khi cống đóng, mực nước phía biển và phía sông cống Hàm Luông tách thành hai đường trên bảng theo dõi.</p></div>
+      <div data-mt="dh3" hidden><h3 data-en="Currents">Dòng chảy</h3><p data-en="Depth-averaged current speed; bright particles drift with the model velocity, in model time.">Tốc độ dòng chảy trung bình độ sâu; hạt sáng trôi theo vận tốc của mô hình, đúng thời gian mô hình.</p></div>
+      <div data-mt="dh4" hidden><h3 data-en="Three ways at once">Ba cách cùng lúc</h3><p data-en="Three ways of operating the four barriers side by side at the same moment: no structures, closing with every tide, closing with salinity episodes; below, salinity at My Tho, Ben Tre and Tra Vinh.">Ba cách vận hành bốn cống đặt cạnh nhau ở cùng một thời điểm: không công trình, đóng – mở theo con triều, đóng theo đợt mặn; bên dưới là độ mặn tại Mỹ Tho, Bến Tre, Trà Vinh.</p></div>
+      <div data-mt="dh5" hidden><h3 data-en="A spring-tide night">Đêm triều cường</h3><p data-en="Currents and salinity through a spring-tide night: bright streaks trace the water, colour is salinity. City lights are illustrative.">Dòng chảy và mặn trong đêm triều cường: vệt sáng là đường đi của nước, màu là độ mặn. Ánh đèn đô thị là minh họa.</p></div>
+      <p class="nho" data-en="Playback of computed results for the spring tide of 7 – 11 April 2016, not measurements; one second of film is about four hours. Gate parameters at Cua Tieu, Co Chien and Cung Hau are assumed. Labels inside the footage are in Vietnamese.">Hình phát lại kết quả đã tính cho kỳ triều cường 7 – 11/4/2016, không phải số đo; 1 giây phim tương ứng khoảng 4 giờ. Thông số cống Cửa Tiểu, Cổ Chiên, Cung Hầu là giả định.</p>
+    </div>
+  </div>
+</section>
+
+<section id="van-hanh-3d">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Digital operating console · Ham Luong barrier, 40 bays + navigation lock">Bàn vận hành số · cống Hàm Luông, 40 khoang + âu thuyền</div>
+    <h2 data-en="Operating the barrier<br>on a 3D digital twin">Vận hành cống<br>trên bản sao số 3D</h2>
+    <p data-en="Three roles share one 3D scene: the manager is guided through a four-step close/reopen decision, the engineer inspects the physics and detailed numbers, the visitor watches pre-set moments with automatic camera flights. Click the water to read level, depth and velocity at that point; flow streaks are coloured by speed. Pick a scene.">Ba vai trò dùng chung một cảnh 3D: nhà quản lý được dẫn dắt bốn bước để quyết định đóng – mở, kỹ sư xem vật lý và số liệu chi tiết, người tham quan xem các khoảnh khắc chọn sẵn với máy ảnh tự bay. Bấm vào mặt nước để đọc mực nước, độ sâu, vận tốc tại điểm; vệt dòng tô màu theo tốc độ. Chọn một cảnh.</p>
+  </div>
+  <div class="san sk rong">
+    <div class="trai">
+      <div class="khung"><video class="tu" src="tai_nguyen/vh3d_tong.mp4" poster="tai_nguyen/vh3d_tong.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="chip" role="group" aria-label="Chọn cảnh bàn vận hành số">
+        <button type="button" aria-pressed="true" data-src="vh3d_tong" data-mt="vh1" data-en="The whole console">Toàn cảnh bàn vận hành</button>
+        <button type="button" aria-pressed="false" data-src="vh3d_mo_lai" data-mt="vh2" data-en="Reopening at high head">Mở lại khi chênh lớn</button>
+        <button type="button" aria-pressed="false" data-src="vh3d_bac" data-mt="vh3" data-en="Water step, gates closed">Bậc nước khi đóng kín</button>
+        <button type="button" aria-pressed="false" data-src="vh3d_ket" data-mt="vh4" data-en="A gate stuck open">Cửa kẹt mở</button>
+      </div>
+    </div>
+    <div class="ben">
+      <div data-mt="vh1"><h3 data-en="The whole console">Toàn cảnh bàn vận hành</h3><p data-en="The full barrier line on the flood tide (01:26, 19 April 2018) with 8 bays still open: the inflow is squeezed through the open bays and spreads into eddies on the river side. The Display panel sets the colouring and the 20,000 flow streaks; the point panel reads water level, depth, velocity and flow direction where you click.">Toàn tuyến cống lúc triều lên (01:26 ngày 19/4/2018), còn 8 khoang mở: dòng vào sông dồn qua các khoang mở rồi tỏa thành xoáy phía sông. Bảng Hiển thị chỉnh cách tô màu và 20.000 vệt dòng; bảng Số liệu tại điểm đọc mực nước, độ sâu, vận tốc, hướng chảy tại chỗ bấm.</p></div>
+      <div data-mt="vh2" hidden><h3 data-en="Reopening at high head">Mở lại khi chênh lớn</h3><p data-en="The gates are reopened while the head across the line is still 1.67 m (09:34, 19 April 2018): river water discharges hard towards the sea, about 5.6 m/s through the bays.">Mở lại cửa khi chênh mực nước hai phía còn 1,67 m (09:34 ngày 19/4/2018): nước sông xả mạnh ra phía biển, vận tốc qua khoang khoảng 5,6 m/s.</p></div>
+      <div data-mt="vh3" hidden><h3 data-en="Water step, gates closed">Bậc nước khi đóng kín</h3><p data-en="All gates closed at 02:40, 19 April 2018: the sea side stands 1.77 m above the river side, a water step right at the line. Colour is water level; the vertical scale is exaggerated five times.">Cống đóng kín lúc 02:40 ngày 19/4/2018: mực nước phía biển cao hơn phía sông 1,77 m, thành bậc nước ngay tại tuyến. Màu là mực nước; chiều đứng phóng đại 5 lần.</p></div>
+      <div data-mt="vh4" hidden><h3 data-en="A gate stuck open">Cửa kẹt mở</h3><p data-en="Failure case: one gate stays open after the other 39 have closed (01:34, 19 April 2018). The flood tide is funnelled through a single bay into a strong jet, about 3.5 m/s.">Tình huống sự cố: một cửa kẹt mở khi 39 cửa còn lại đã đóng (01:34 ngày 19/4/2018). Dòng triều lên dồn qua một khoang thành tia mạnh, khoảng 3,5 m/s.</p></div>
+      <p class="nho" data-en="Screen recordings of the digital console running in a web browser. It replays results of the detailed 2D hydrodynamic model for the spring tide of 19 April 2018, not measurements; the surrounding scenery and the water sound are illustrative, and the console is still under trial. Labels inside the footage are in Vietnamese.">Hình quay từ bàn vận hành số chạy trên trình duyệt, phát lại kết quả mô hình thủy động lực 2D chi tiết cho con triều cường ngày 19/4/2018, không phải số đo. Cảnh quan xung quanh và tiếng nước là minh họa; bàn vận hành số đang thử nghiệm.</p>
+    </div>
+  </div>
+</section>
+
 <section id="qua-cong" class="tv">
   <div class="dau-muc">
     <div class="nhan" data-en="Detailed model of the Ham Luong barrier · trial results">Mô hình chi tiết cống Hàm Luông · kết quả thử nghiệm</div>
@@ -413,7 +521,7 @@ html.khoa, html.khoa body { overflow: hidden }
       <div data-mt="hl2" hidden><h3 data-en="Jet through the last open bays">Tia nước qua khoang còn mở</h3><p data-en="3D digital twin of the barrier, scenario with closure 150 minutes late (03:11, 19 April 2018): the flow is squeezed through the last open bays into a strong jet, with eddies and foam behind it.">Bản sao số 3D của cống, kịch bản đóng muộn 150 phút (03:11 ngày 19/4/2018): nước dồn qua mấy khoang cuối thành tia mạnh, xoáy và bọt phía sau.</p></div>
       <div data-mt="hl3" hidden><h3 data-en="Eddies behind the double pier">Xoáy sau trụ kép</h3><p data-en="On the flood tide (01:26, 19 April 2018) the flow into the river separates at the double pier between two units and sheds a band of eddies behind it. Bright streaks trace the flow paths.">Lúc triều lên (01:26 ngày 19/4/2018), dòng vào sông tách khỏi trụ kép giữa hai đơn nguyên và sinh dải xoáy phía sau. Vệt sáng là đường đi của dòng chảy.</p></div>
       <div data-mt="hl4" hidden><h3 data-en="The barrier at night">Cống ban đêm</h3><p data-en="Night view of the 3D digital twin: red signal lights on every closed gate, with bridge and lock lighting. The surrounding scenery is illustrative.">Bản sao số 3D nhìn ban đêm: đèn tín hiệu đỏ trên mọi cửa đã đóng, đèn cầu và đèn âu thuyền. Cảnh quan xung quanh là minh họa.</p></div>
-      <p class="nho" data-en="Detailed D-Flow FM 2D model and 3D digital twin of the barrier, still under trial and not fully validated.">Mô hình D-Flow FM 2D chi tiết và bản sao số 3D của cống, đang thử nghiệm, chưa kiểm định đầy đủ.</p>
+      <p class="nho" data-en="Detailed 2D hydrodynamic model and 3D digital twin of the barrier, still under trial and not fully validated. The water sound is synthesised for illustration.">Mô hình thủy động lực 2D chi tiết và bản sao số 3D của cống, đang thử nghiệm, chưa kiểm định đầy đủ. Tiếng nước là âm thanh tổng hợp minh họa.</p>
     </div>
   </div>
 </section>
@@ -526,12 +634,6 @@ html.khoa, html.khoa body { overflow: hidden }
     <button class="h" data-ma="bb_luoi_tham"><img src="tai_nguyen/thiet_ke/nho_bb_luoi_tham.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Seepage flow net under the base with an 18 m cut-off, finite elements">Lưới thấm dưới đáy với cừ chống thấm 18 m, phần tử hữu hạn</span></button>
     <button class="h" data-ma="bb_so_do_luc"><img src="tai_nguyen/thiet_ke/nho_bb_so_do_luc.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Forces on the along-flow section in four load cases, with the sliding and overturning factors">Sơ đồ lực trên mặt cắt dọc dòng ở bốn tổ hợp tải trọng, kèm hệ số an toàn trượt và lật</span></button>
   </div>
-  <h3 class="tieu" data-en="The 50 cm table-top models">Mô hình sa bàn in 3D</h3>
-  <p class="nho" data-en="Renders of the 50 cm 3D-printed models made from the same parameters (box dam at 1:300).">Hình dựng của mô hình sa bàn dài 50 cm in 3D từ cùng bộ thông số (đập hộp chìm tỉ lệ 1:300).</p>
-  <div class="ad hai">
-    <figure><div class="khung"><video class="tu" src="tai_nguyen/thiet_ke/ad_dhc_quay_vong.mp4" poster="tai_nguyen/thiet_ke/ad_dhc_quay_vong.jpg" muted loop playsinline preload="none"></video><span class="the" data-en="Box dam">Đập hộp chìm</span></div><figcaption data-en="One unit, full turn">Một đơn nguyên, quay toàn cảnh</figcaption></figure>
-    <figure><div class="khung"><video class="tu" src="tai_nguyen/thiet_ke/ad_dtt_mo_nap.mp4" poster="tai_nguyen/thiet_ke/ad_dtt_mo_nap.jpg" muted loop playsinline preload="none"></video><span class="the" data-en="Ship-type dam">Đập tàu thủy</span></div><figcaption data-en="Lid off: the cell grid inside, dry cells between coloured-water cells">Mở nắp: lưới ô bên trong, ô khô xen ô nước màu</figcaption></figure>
-  </div>
   <p class="nho" style="margin-top:20px;max-width:100ch" data-en="Renders, figures and results are at research level, for the proposed design under the project's assumptions (checked to TCVN 4253:2012); not a construction design dossier. Dimensions in metres, levels relative to mean sea level.">Ảnh phối cảnh, hình và kết quả tính ở mức nghiên cứu, cho phương án đề xuất theo các giả định thiết kế của đề tài (kiểm tra theo TCVN 4253:2012); chưa phải hồ sơ thiết kế công trình. Kích thước tính bằng mét, cao độ theo mực nước biển trung bình.</p>
 </section>
 
@@ -560,9 +662,9 @@ html.khoa, html.khoa body { overflow: hidden }
       <button class="h" data-ct="dtt" data-ma="dtt_04_truong_ung_suat_nen"><img src="tai_nguyen/hinh/nho_dtt_04_truong_ung_suat_nen.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Stress fields in the foundation soil, plane-strain finite elements">Trường ứng suất trong nền, phần tử hữu hạn biến dạng phẳng</span></button>
       <button class="h" data-ct="dtt" data-ma="dtt_05_bien_dang_lun"><img src="tai_nguyen/hinh/nho_dtt_05_bien_dang_lun.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Ground deformation and settlement, soil–structure interaction">Biến dạng và lún nền, tương tác công trình – nền</span></button>
       <button class="h" data-ct="dtt" data-ma="dtt_06_khung_3d_mo_men"><img src="tai_nguyen/hinh/nho_dtt_06_khung_3d_mo_men.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="3D space frame of the hull, coloured by bending moment">Khung không gian 3D của thân đập, tô màu theo mô-men uốn</span></button>
-      <button class="h" data-ct="dtt" data-ma="dtt_07_von_mises_ban_day"><img src="tai_nguyen/hinh/nho_dtt_07_von_mises_ban_day.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Von Mises stress in the base slab, fine mesh">Ứng suất von Mises trong bản đáy, lưới phần tử mịn</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_07_ung_suat_vo_3d"><img src="tai_nguyen/hinh/nho_dtt_07_ung_suat_vo_3d.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Equivalent stress on the upper face of the 3D hull shell, shell finite elements, operating stage">Ứng suất tương đương ở thớ trên vỏ thân đập 3D, phần tử vỏ, giai đoạn vận hành</span></button>
       <button class="h" data-ct="dtt" data-ma="dtt_08_noi_luc_khung"><img src="tai_nguyen/hinh/nho_dtt_08_noi_luc_khung.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Axial force, shear and moment diagrams of the frame, storm case">Biểu đồ nội lực N, V, M của khung, tổ hợp bão</span></button>
-      <button class="h" data-ct="dtt" data-ma="dtt_09_on_dinh_noi"><img src="tai_nguyen/hinh/nho_dtt_09_on_dinh_noi.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Metacentric height GM versus draft while lowering the hull">Chiều cao ổn định GM theo mớn nước khi hạ thân đập</span></button>
+      <button class="h" data-ct="dtt" data-ma="dtt_09_luc_mang_vo_3d"><img src="tai_nguyen/hinh/nho_dtt_09_luc_mang_vo_3d.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Membrane force N11 on the 3D hull shell, shell finite elements, operating stage">Lực màng N11 trên vỏ thân đập 3D, phần tử vỏ, giai đoạn vận hành</span></button>
       <!-- HINH:CUOI -->
   </div>
   <p class="nho" style="margin-top:20px;max-width:100ch" data-en="Figures are research-level results under the project's design assumptions. Axis labels and notes inside the figures are in Vietnamese. For detailed data, please contact the principal investigator.">Hình là kết quả ở mức nghiên cứu, theo các giả định thiết kế của đề tài. Số liệu chi tiết: liên hệ chủ nhiệm đề tài.</p>
@@ -670,7 +772,7 @@ html.khoa, html.khoa body { overflow: hidden }
 </section>
 
 <section id="lien-he" class="lh">
-  <img class="qr" src="tai_nguyen/qr_web_de_tai.svg" alt="Mã QR mở trang web đề tài truonghongson.github.io/KSNN5123">
+  <img class="cd" src="tai_nguyen/chan_dung.jpg" width="1060" height="1060" loading="lazy" alt="Chân dung TS. Trương Hồng Sơn">
   <div>
     <div class="nhan" data-en="Principal investigator">Chủ nhiệm đề tài</div>
     <div class="ten" data-en="Dr. Truong Hong Son">TS. Trương Hồng Sơn</div>
@@ -681,13 +783,14 @@ html.khoa, html.khoa body { overflow: hidden }
       <dt data-en="Project website">Web đề tài</dt><dd><a href="https://truonghongson.github.io/KSNN5123/">truonghongson.github.io/KSNN5123</a></dd>
     </dl>
   </div>
+  <img class="qr" src="tai_nguyen/qr_web_de_tai.svg" alt="Mã QR mở trang web đề tài truonghongson.github.io/KSNN5123">
 </section>
 </main>
 
 <footer>
   <div class="lg"><img src="tai_nguyen/logo_tlu.png" alt=""><img src="tai_nguyen/logo_bkhcn.png" alt=""><b data-en="NATIONAL INDEPENDENT RESEARCH PROJECT ĐTĐL.CN-51/23">ĐỀ TÀI ĐỘC LẬP CẤP QUỐC GIA ĐTĐL.CN-51/23</b></div>
   <div class="thang"></div>
-  <p class="nho" style="max-width:110ch" data-en="Thuyloi University · Ministry of Science and Technology of Viet Nam. Images on this page are simulation results (D-Flow FM, SFINCS), design-calculation figures and BIM models, not measurements or photographs. Satellite basemap: Sentinel-2 cloudless 2016, s2maps.eu, EOX IT Services GmbH, licence CC BY 4.0.">Trường Đại học Thủy lợi · Bộ Khoa học và Công nghệ. Hình ảnh trên trang là kết quả mô phỏng (D-Flow FM, SFINCS), hình tính toán thiết kế và mô hình BIM, không phải số đo hay ảnh chụp. Ảnh nền vệ tinh: Sentinel-2 cloudless 2016, s2maps.eu, EOX IT Services GmbH, giấy phép CC BY 4.0.</p>
+  <p class="nho" style="max-width:110ch" data-en="Thuyloi University · Ministry of Science and Technology of Viet Nam. Images on this page are simulation results, design-calculation figures and BIM models, not measurements or photographs. Satellite basemap: Sentinel-2 cloudless 2016, s2maps.eu, EOX IT Services GmbH, licence CC BY 4.0.">Trường Đại học Thủy lợi · Bộ Khoa học và Công nghệ. Hình ảnh trên trang là kết quả mô phỏng, hình tính toán thiết kế và mô hình BIM, không phải số đo hay ảnh chụp. Ảnh nền vệ tinh: Sentinel-2 cloudless 2016, s2maps.eu, EOX IT Services GmbH, giấy phép CC BY 4.0.</p>
 </footer>
 
 <dialog id="hop" aria-label="Xem hình lớn">
@@ -698,7 +801,7 @@ html.khoa, html.khoa body { overflow: hidden }
   </div>
 </dialog>
 <audio id="nhac" src="tai_nguyen/nhac_nen.mp3" loop preload="auto"></audio>
-<button type="button" class="am" id="am" aria-pressed="true" aria-label="Bật / tắt nhạc nền" title="Nhạc nền"><svg class="bat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="tat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg></button>
+<button type="button" class="am" id="am" aria-pressed="true" aria-label="Bật / tắt âm thanh (nhạc nền, tiếng nước)" title="Âm thanh"><svg class="bat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="tat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg></button>
 
 <script>
 (() => {
@@ -732,8 +835,13 @@ html.khoa, html.khoa body { overflow: hidden }
   (() => {
     const am = $('#nhac'), nut = $('#am'); let muon = true; am.volume = 0;
     try { muon = localStorage.getItem('am') !== '0'; } catch (e) {}
-    const len = () => { let v = 0; const t = setInterval(() => { v = Math.min(0.32, v + 0.016); am.volume = v; if (v >= 0.32) clearInterval(t); }, 120); };
-    const thu = () => { if (!muon || !am.paused) return; const p = am.play(); if (p && p.then) p.then(len).catch(() => {}); };
+    const dich = () => (window.__giamNhac ? 0.12 : 0.32);   // hạ nhạc nền khi đang có tiếng nước
+    let dangLen = false;
+    const len = () => { dangLen = true; let v = 0; const t = setInterval(() => { v = Math.min(dich(), v + 0.016); am.volume = v; if (v >= dich()) { clearInterval(t); dangLen = false; } }, 120); };
+    setInterval(() => { if (am.paused || dangLen) return; const d = dich(), v = am.volume; if (Math.abs(v - d) > 0.006) am.volume = Math.max(0, Math.min(1, v + Math.sign(d - v) * 0.012)); }, 80);
+    const rapChieu = () => { const r = $('#rap'); return r && !r.hidden && !r.classList.contains('mo_man'); };   // đang ở màn mở đầu: để nhạc mở đầu phát
+    const thu = () => { if (rapChieu() || !muon || !am.paused) return; const p = am.play(); if (p && p.then) p.then(len).catch(() => {}); };
+    window.__nhacNen = thu; window.__muonNhac = () => muon;
     const ve = () => nut.setAttribute('aria-pressed', muon && !am.paused);
     am.addEventListener('play', ve); am.addEventListener('pause', ve);
     nut.addEventListener('click', e => { e.stopPropagation(); muon = am.paused; try { localStorage.setItem('am', muon ? '1' : '0'); } catch (x) {}
@@ -749,10 +857,26 @@ html.khoa, html.khoa body { overflow: hidden }
     const bam = async t => { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { return null; } };
     const lay = (kho, k) => { try { return kho.getItem(k); } catch (e) { return null; } }, dat = (kho, k, v) => { try { kho.setItem(k, v); } catch (e) {} };
     let xong = false;
-    const mo_man = () => { if (xong) return; xong = true; rap.classList.add('mo_man'); document.documentElement.classList.remove('khoa'); dat(sessionStorage, 'md', '1'); setTimeout(() => { rap.hidden = true; $('video', rap).pause(); }, 1300); };
-    const chieu = () => { cua.hidden = true; if (giam || lay(sessionStorage, 'md')) return mo_man(); rap.classList.add('chieu'); phat($('video', rap)); setTimeout(mo_man, 11200); };
+    const phim = $('#rap_phim'), nhac = $('#rap_nhac'), cau = $$('#rap .c');
+    const doc = () => innerHeight > innerWidth * 1.1;                        // màn dọc (điện thoại) dùng bản phim 9:16
+    phim.poster = 'tai_nguyen/mo_dau_' + (doc() ? 'doc' : 'ngang') + '.jpg';
+    const tat_dan = () => { const v0 = nhac.volume; let k = 0; const t = setInterval(() => { k++; nhac.volume = Math.max(0, v0 * (1 - k / 12)); if (k >= 12) { clearInterval(t); nhac.pause(); } }, 100); };
+    const mo_man = () => { if (xong) return; xong = true; rap.classList.add('mo_man'); document.documentElement.classList.remove('khoa'); dat(sessionStorage, 'md', '1');
+      if (!nhac.paused) tat_dan(); if (window.__nhacNen) setTimeout(window.__nhacNen, 400);
+      setTimeout(() => { rap.hidden = true; phim.pause(); }, 1300); };
+    const nhip = () => { if (xong) return; const t = phim.currentTime;            // lời dẫn canh theo thời gian phim
+      cau.forEach(c => c.classList.toggle('hien', t >= +c.dataset.tu && t < +c.dataset.den)); rap.classList.toggle('cuoi', t >= 50.8);
+      if (t >= 54.6) return mo_man(); requestAnimationFrame(nhip); };
+    const bat_dau = () => { $('#rap_bat').hidden = true; rap.classList.remove('cho'); rap.classList.add('chieu');
+      phim.currentTime = 0; phat(phim);
+      if (!window.__muonNhac || window.__muonNhac()) { nhac.currentTime = 0; nhac.volume = 0.85; phat(nhac); }
+      requestAnimationFrame(nhip); setTimeout(mo_man, 58500); };
+    const chieu = () => { cua.hidden = true; if (giam || lay(sessionStorage, 'md')) return mo_man();
+      phim.src = 'tai_nguyen/mo_dau_' + (doc() ? 'doc' : 'ngang') + '.mp4'; phim.load();
+      rap.classList.add('cho'); $('#rap_bat').hidden = false; setTimeout(() => $('#rap_phat').focus({ preventScroll: true }), 60); };
+    $('#rap_phat').addEventListener('click', bat_dau);
     $('#rap_bo_qua').addEventListener('click', mo_man);
-    addEventListener('keydown', e => { if (e.key === 'Escape' && rap.classList.contains('chieu')) mo_man(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && (rap.classList.contains('chieu') || rap.classList.contains('cho'))) mo_man(); });
     const CAN_DANG_NHAP = false;   // tạm tắt trong đợt triển lãm (khách quét mã QR vào thẳng); đổi thành true để bật lại màn đăng nhập
     if (!CAN_DANG_NHAP || lay(localStorage, 'vao') === BAM) return chieu();
     cua.hidden = false; setTimeout(() => $('#rap_tk').focus(), 50);
@@ -816,6 +940,38 @@ html.khoa, html.khoa body { overflow: hidden }
   // ---- mô phỏng 3D tương tác: chỉ tải khi người xem bấm (trang riêng của đề tài, cần mạng để lấy thư viện Three.js)
   $('#tt_nut').addEventListener('click', () => { const kh = $('#tt_khung'), f = document.createElement('iframe');
     f.src = 'tuong_tac/mo-phong-3d-dap-hop-chim.html'; f.title = 'Mô phỏng 3D đập hộp chìm'; f.allow = 'fullscreen'; kh.innerHTML = ''; kh.appendChild(f); });
+
+  // ---- tiếng nước tổng hợp (không phải bản ghi) đi kèm các phim dòng chảy 3D, khi đang bật âm thanh; nhạc nền hạ nhỏ lúc đó.
+  //      Web Audio (vòng lặp liền, chỉnh được âm lượng cả trên iPhone). Âm thanh làm bằng _nguon/ma/lam_tieng_nuoc.py.
+  (() => {
+    const LOAI = { vh3d_tong: 'xiet', vh3d_mo_lai: 'xiet', vh3d_ket: 'xiet', vh3d_bac: 'em', hl_xoay_lon: 'xiet', hl_tia_nuoc: 'xiet', hl_xoay_tru_kep: 'em', hl_ban_dem: 'em' };
+    const MUC = { em: 0.55, xiet: 0.6 };
+    const thay = new Set(), g = {}; let ctx = null, dangTai = false;
+    const ten = v => (v.getAttribute('src') || '').split('/').pop().replace(/\.mp4.*$/, '');
+    const rapChieu = () => { const r = $('#rap'); return r && !r.hidden && !r.classList.contains('mo_man'); };
+    async function khoi() {
+      const AC = window.AudioContext || window.webkitAudioContext; if (ctx || dangTai || !AC) return; dangTai = true; ctx = new AC();
+      await Promise.all(['em', 'xiet'].map(async k => {
+        const gn = ctx.createGain(); gn.gain.value = 0; gn.connect(ctx.destination); g[k] = gn;
+        try { const b = await new Promise((ok, loi) => fetch(`tai_nguyen/nuoc_${k}.mp3`).then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a, ok, loi)).catch(loi));
+          const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(gn); s.start(); } catch (e) {}
+      }));
+      cap();
+    }
+    function cap() {
+      const muon = window.__muonNhac ? window.__muonNhac() : false; let loai = null;
+      if (muon && !rapChieu() && !document.hidden) for (const v of thay) { const l = LOAI[ten(v)]; if (l && !v.paused) { loai = l; break; } }
+      window.__giamNhac = !!loai;
+      if (!ctx) { if (loai) khoi(); return; }
+      if (loai && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      for (const k in g) g[k].gain.setTargetAtTime(k === loai ? MUC[k] : 0, ctx.currentTime, loai ? 0.5 : 0.3);
+    }
+    window.__capNuoc = cap;
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? thay.add(e.target) : thay.delete(e.target)); cap(); }, { threshold: 0.4 });
+    $$('video.tu').forEach(v => { io.observe(v); ['play', 'pause', 'loadstart'].forEach(k => v.addEventListener(k, () => setTimeout(cap, 30))); });
+    ['pointerdown', 'keydown', 'touchend'].forEach(k => addEventListener(k, () => setTimeout(cap, 30), { passive: true }));
+    $('#am').addEventListener('click', () => setTimeout(cap, 30)); document.addEventListener('visibilitychange', cap);
+  })();
 
   // ---- đoạn lặp chỉ chạy khi đang nằm trong khung nhìn (đỡ tốn dữ liệu di động và pin)
   const lap = [...$$('video.tu'), a];
