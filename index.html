@@ -169,6 +169,15 @@ footer .lg b { font: 700 22px/1.15 var(--hien); letter-spacing: .03em }
 .luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: clamp(10px, 1.6vw, 20px); margin-top: 22px }
 .luoi .h { all: unset; box-sizing: border-box; cursor: zoom-in; display: grid; gap: 9px; align-content: start; padding: 8px 8px 12px; border-radius: 10px; border: 1px solid var(--vien); background: #0e1c33 }
 .luoi .h:hover { border-color: var(--ngot) } .luoi .h img { width: 100%; height: auto; aspect-ratio: 640 / 420; border-radius: 6px; background: #fff }
+#luoi_bv { grid-template-columns: repeat(3, minmax(0, 1fr)) } @media (max-width: 560px) { #luoi_bv { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.tk { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); align-items: center; margin-top: 26px }
+.tk img { width: 100%; height: auto; background: #fff; border-radius: 12px; padding: clamp(8px, 1.4vw, 20px) }
+.tk ul { list-style: none; margin: 0; padding: 0 } .tk li { padding: 12px 0; border-top: 1px solid var(--vien); display: grid; gap: 3px } .tk li:first-child { border-top: 0 }
+.tk li b { font: 700 clamp(20px, 2.1vw, 30px)/1.15 var(--hien); white-space: nowrap } .tk li span { color: var(--chu2); font-size: 15px; line-height: 1.4 }
+.kq4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px clamp(14px, 2.4vw, 34px); margin-top: 30px }
+.kq4 > div { border-left: 4px solid #37d39a; padding: 2px 0 4px 14px; display: grid; gap: 3px; align-content: start } .kq4 > div.cho { border-color: #ffb454 }
+.kq4 i { font-style: normal; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; color: var(--chu2) } .kq4 b { font: 700 clamp(20px, 2.3vw, 32px)/1.15 var(--hien) } .kq4 .cho b { color: #ffb454 } .kq4 span { color: var(--chu2); font-size: 14px; line-height: 1.4 }
+@media (max-width: 760px) { .tk { grid-template-columns: 1fr } .kq4 { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 .luoi .h span { font-size: 14px; line-height: 1.4; color: #d6e3f2; padding: 0 4px } .luoi .h[hidden] { display: none }
 dialog#hop { border: 0; padding: 0; background: rgba(2, 6, 14, .96); color: var(--chu); width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0 }
 dialog#hop::backdrop { background: rgba(2, 6, 14, .9) }
@@ -259,7 +268,7 @@ html.khoa, html.khoa body { overflow: hidden }
   </a>
   <div class="phai">
     <nav aria-label="Mục lục">
-      <a href="#so-sanh" data-en="Compare">So sánh</a><a href="#qua-cong" data-en="Sluice hydraulics">Thủy lực qua cống</a><a href="#cong-trinh" data-en="Two dams">Hai loại đập</a><a href="#tinh-toan" data-en="Calculations">Tính toán</a><a href="#tu-dong" data-en="Automated design">Thiết kế tự động</a><a href="#an-toan" data-en="Safety twin">An toàn</a><a href="#phim" data-en="Films">Phim</a><a class="giu" href="#lien-he" data-en="Contact">Liên hệ</a>
+      <a href="#so-sanh" data-en="Compare">So sánh</a><a href="#qua-cong" data-en="Sluice hydraulics">Thủy lực qua cống</a><a href="#cong-trinh" data-en="Two dams">Hai loại đập</a><a href="#thiet-ke" data-en="Design">Thiết kế</a><a href="#tinh-toan" data-en="Calculations">Tính toán</a><a href="#tu-dong" data-en="Automated design">Thiết kế tự động</a><a href="#an-toan" data-en="Safety twin">An toàn</a><a href="#phim" data-en="Films">Phim</a><a class="giu" href="#lien-he" data-en="Contact">Liên hệ</a>
     </nav>
     <div class="nn" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-nn="vi" aria-pressed="true">VI</button><button type="button" data-nn="en" aria-pressed="false">EN</button></div>
   </div>
@@ -395,6 +404,41 @@ html.khoa, html.khoa body { overflow: hidden }
       <p class="nho" data-en="Structures are shown at research level, not construction design. Scenery, tugs, the restaurant module, gate motion and flow around the structures are illustrative.">Hình công trình ở mức nghiên cứu, chưa phải hồ sơ thiết kế thi công. Cảnh quan, tàu lai, mô-đun nhà hàng, chuyển động cửa van và dòng chảy quanh công trình là minh họa.</p>
     </div>
   </div>
+</section>
+
+<section id="thiet-ke">
+  <div class="dau-muc">
+    <div class="nhan" data-en="Design dossier">Hồ sơ thiết kế</div>
+    <h2 data-en="Submerged box dam:<br>from drawings to safety checks">Đập hộp chìm:<br>từ bản vẽ đến kiểm tra an toàn</h2>
+    <p data-en="One parameter set generates the 3D geometry, the drawing set, the quantities and every check of one submerged box-dam unit. The drawings below are produced automatically by the design program for the proposed two-storey unit at Ham Luong. Tap a drawing to enlarge it.">Một bộ thông số sinh ra hình học 3D, bộ bản vẽ, khối lượng và toàn bộ các bài toán kiểm tra của một đơn nguyên đập hộp chìm. Các bản vẽ dưới đây do chương trình thiết kế sinh tự động cho phương án đề xuất một đơn nguyên hai tầng tại Hàm Luông. Bấm vào bản vẽ để xem lớn.</p>
+  </div>
+  <div class="tk">
+    <img src="tai_nguyen/banve/bv_01_truc_do.jpg" alt="Hình chiếu trục đo một đơn nguyên đập hộp chìm" loading="lazy">
+    <ul>
+      <li><b data-en="150 × 50 × 16.99 m">150 × 50 × 16,99 m</b><span data-en="width across the river × length along the flow × height">rộng ngang sông × dài dọc dòng × cao</span></li>
+      <li><b data-en="4 bays × 34.9 m">4 khoang × 34,9 m</b><span data-en="two vertical-lift steel leaves per bay, each 6.5 m high">mỗi khoang hai lá van thép trượt đứng, mỗi lá cao 6,5 m</span></li>
+      <li><b data-en="300 ballast cells">300 ô dằn</b><span data-en="in the 5 m high base box, filled with concrete after sinking">trong hộp đáy cao 5 m; đổ bê tông dằn sau khi đánh chìm</span></li>
+      <li><b data-en="−11.59 m / +5.40 m">−11,59 m / +5,40 m</b><span data-en="base level / top of gates and piers (MSL)">cao trình đáy / đỉnh van và trụ (MSL)</span></li>
+      <li><b data-en="≈ 27,000 m³ of concrete">≈ 27 000 m³ bê tông</b><span data-en="structural concrete of one unit; the full line has 13 units, 52 bays">kết cấu một đơn nguyên; toàn tuyến 13 đơn nguyên, 52 khoang</span></li>
+    </ul>
+  </div>
+  <div class="luoi" id="luoi_bv">
+      <button class="h" data-ma="bv_01_truc_do"><img src="tai_nguyen/banve/nho_bv_01_truc_do.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Axonometric view of one unit, gates closed, seen from the sea side">Hình chiếu trục đo một đơn nguyên, cửa van đóng, nhìn từ phía biển</span></button>
+      <button class="h" data-ma="bv_02_cat_doc"><img src="tai_nguyen/banve/nho_bv_02_cat_doc.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Along-flow section through a gate bay: base box, two gate leaves, mid deck, cut-off sheet pile">Mặt cắt dọc dòng chảy qua giữa khoang van: hộp đáy, hai lá van, sàn trung gian, cừ chống thấm</span></button>
+      <button class="h" data-ma="bv_03_chieu_dung"><img src="tai_nguyen/banve/nho_bv_03_chieu_dung.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Elevation from the sea side: four 34.9 m gate bays under the gantry crane">Chiếu đứng nhìn từ phía biển: bốn khoang van 34,9 m, cầu chân dê phía trên</span></button>
+      <button class="h" data-ma="bv_04_mat_bang"><img src="tai_nguyen/banve/nho_bv_04_mat_bang.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Plan of the operating level: four gate bays, piers and mid deck">Mặt bằng tầng vận hành: bốn khoang van, trụ pin, sàn trung gian</span></button>
+      <button class="h" data-ma="bv_05_mb_hop_day"><img src="tai_nguyen/banve/nho_bv_05_mb_hop_day.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Plan of the base box: a 30 × 10 grid of ballast cells">Mặt bằng hộp đáy: lưới 30 × 10 ô dằn</span></button>
+      <button class="h" data-ma="bv_06_hop_day_3d"><img src="tai_nguyen/banve/nho_bv_06_hop_day_3d.jpg" width="640" height="420" loading="lazy" alt=""><span data-en="Base box with the top slab removed: partition walls and cells filled with concrete ballast (illustrative)">Hộp đáy bỏ bản nắp: lưới vách ngăn và các ô đã đổ bê tông dằn (minh họa)</span></button>
+  </div>
+  <div class="kq4">
+    <div><i data-en="OVERTURNING">CHỐNG LẬT</i><b data-en="K = 1.24 – 1.56">K = 1,24 – 1,56</b><span data-en="over five load cases; required K ≥ 1.0">qua năm tổ hợp; yêu cầu K ≥ 1,0</span></div>
+    <div><i data-en="SLIDING">CHỐNG TRƯỢT</i><b data-en="K ≥ 1.17">K ≥ 1,17</b><span data-en="governed by the sea-level-rise case">tổ hợp nước biển dâng chi phối</span></div>
+    <div><i data-en="BASE PRESSURE">ỨNG SUẤT ĐÁY</i><b>78 – 116 kPa</b><span data-en="within the allowable value of the treated ground">trong giới hạn cho phép của nền đã xử lý</span></div>
+    <div><i data-en="SETTLEMENT">LÚN</i><b>159 mm</b><span data-en="ground treated with deep cement-soil columns">nền xử lý sâu bằng cọc xi măng – đất</span></div>
+    <div><i data-en="FLOATING STABILITY UNDER TOW">ỔN ĐỊNH NỔI KHI LAI DẮT</i><b data-en="K = 1.78">K = 1,78</b><span data-en="box sealed by the gates and stop logs">hộp kín bằng cửa van và tấm phai</span></div>
+    <div class="cho"><i data-en="PIPING (LANE)">XÓI NGẦM THEO LANE</i><b data-en="0.73 · not yet met">0,73 · chưa đạt</b><span data-en="lengthening the seepage path is under study">đang nghiên cứu kéo dài đường thấm</span></div>
+  </div>
+  <p class="nho" style="margin-top:20px;max-width:100ch" data-en="Drawings and results are at research level, for the proposed design under the project's assumptions (checked to TCVN 4253:2012); not a construction design dossier. Dimensions in metres, levels relative to mean sea level. Labels inside the drawings are in Vietnamese.">Bản vẽ và kết quả tính ở mức nghiên cứu, cho phương án đề xuất theo các giả định thiết kế của đề tài (kiểm tra theo TCVN 4253:2012); chưa phải hồ sơ thiết kế công trình. Kích thước tính bằng mét, cao độ theo mực nước biển trung bình.</p>
 </section>
 
 <section id="tinh-toan" class="tv">
@@ -641,6 +685,9 @@ html.khoa, html.khoa body { overflow: hidden }
   const luoi = $('#luoi'), the = () => $$('.h:not([hidden])', luoi);
   luoi.addEventListener('click', e => { const h = e.target.closest('.h'); if (!h) return; const t = the();
     mo(t.map(x => ({ src: 'tai_nguyen/hinh/' + x.dataset.ma + '.jpg', chu: () => $('span', x).innerHTML })), t.indexOf(h)); });
+  const lbv = $('#luoi_bv');
+  lbv.addEventListener('click', e => { const h = e.target.closest('.h'); if (!h) return; const t = $$('.h', lbv);
+    mo(t.map(x => ({ src: 'tai_nguyen/banve/' + x.dataset.ma + '.jpg', chu: () => $('span', x).innerHTML })), t.indexOf(h)); });
   $$('#loc_hinh button').forEach(nut => nut.addEventListener('click', () => { bam(nut.parentElement, nut); $$('.h', luoi).forEach(h => { h.hidden = !!nut.dataset.loc && h.dataset.ct !== nut.dataset.loc; }); }));
 
   // ---- bộ duyệt phương án: đổi giữa toàn bộ và chỉ phương án khả thi; bấm vào hình để xem lớn
