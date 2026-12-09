@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sa bàn hình thái cửa sông lớn vùng ĐBSCL</title>
+<meta name="claude:search" content="Trang giới thiệu sa bàn hình thái cửa sông của đề tài ĐTĐL.CN-51/23. Người xem xoay mô hình ba chiều của sa bàn, bấm vào từng thiết bị để đọc thông số, và xem mặt đáy cát xói bồi theo thời gian từ kết quả mô phỏng số. Nền tối, có ảnh và video phòng thí nghiệm.">
+<meta name="description" content="Sa bàn hình thái 5,0 × 1,2 m của đề tài ĐTĐL.CN-51/23, Trường Đại học Thủy lợi: xoay mô hình 3D, xem từng thiết bị và thông số, cát đáy và diễn biến xói bồi quanh công trình.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --nen: #050b18; --mat: #0b1628; --mat2: #101f36; --vien: rgba(132, 186, 255, .18);
+  --chu: #eaf2fb; --chu2: #9db3cd; --nhan: #4cc3ff; --cat: #e7c98a; --do: #ff6a4d;
+  --hien: 'Bahnschrift', 'Barlow Condensed', 'Roboto Condensed', 'Segoe UI', sans-serif;
+  --than: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --le: clamp(16px, 5vw, 84px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 70px }
+body { background: var(--nen); color: var(--chu); font: 400 16.5px/1.62 var(--than); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+img, video { max-width: 100%; display: block }
+a { color: var(--nhan) }
+button { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px }
+h1, h2, h3 { font-family: var(--hien); font-weight: 700; line-height: 1.08; text-wrap: balance }
+h2 { font-size: clamp(30px, 4.6vw, 58px); text-transform: uppercase }
+h3 { font-size: clamp(21px, 2.2vw, 28px) }
+p { max-width: 68ch }
+.nhan-muc { font: 600 12.5px/1.6 var(--than); letter-spacing: .24em; text-transform: uppercase; color: var(--nhan) }
+.nho { font-size: 13.5px; line-height: 1.5; color: var(--chu2) }
+section { padding: clamp(48px, 7vw, 104px) var(--le) }
+.dau-muc { display: grid; gap: 14px; margin-bottom: clamp(22px, 3.4vw, 44px) }
+.dau-muc p { color: var(--chu2); font-size: 17.5px }
+
+.thanh { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px var(--le); background: rgba(5, 11, 24, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--vien) }
+.thanh a.dv { color: var(--chu); text-decoration: none; display: grid; line-height: 1.25; min-width: 0 }
+.thanh a.dv b { font: 700 17px var(--hien); letter-spacing: .04em; text-transform: uppercase }
+.thanh a.dv span { font-size: 12px; color: var(--chu2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.thanh nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none }
+.thanh nav a { color: var(--chu2); text-decoration: none; font-size: 13.5px; padding: 7px 10px; border-radius: 8px; white-space: nowrap }
+.thanh nav a:hover { color: var(--chu); background: var(--mat2) }
+
+.mo { padding-top: clamp(34px, 5vw, 70px); padding-bottom: 26px; display: grid; gap: 22px }
+.mo h1 { font-size: clamp(42px, 8.4vw, 118px); text-transform: uppercase; letter-spacing: -.005em }
+.mo h1 em { font-style: normal; color: var(--cat) }
+.mo .dan { font-size: clamp(17px, 1.7vw, 21px); color: var(--chu2); max-width: 62ch }
+.so { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--vien); border: 1px solid var(--vien); border-radius: 14px; overflow: hidden; margin-top: 6px }
+.so div { background: var(--mat); padding: 16px 18px }
+.so b { display: block; font: 700 clamp(25px, 2.8vw, 36px)/1.05 var(--hien); color: var(--chu) }
+.so span { font-size: 13px; color: var(--chu2); line-height: 1.4; display: block; margin-top: 5px }
+
+/* khối 3D */
+.ba-d { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 16px; align-items: stretch }
+.khung3d { position: relative; height: min(74vh, 720px); min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--vien); background: radial-gradient(120% 90% at 50% 0%, #14294a 0%, #091425 55%, #050b18 100%); touch-action: none }
+.khung3d canvas { width: 100%; height: 100%; display: block; cursor: grab }
+.khung3d canvas:active { cursor: grabbing }
+.nhan3d { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.ghim { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: rgba(8, 24, 48, .82); color: #fff; font: 600 13px/1 var(--than); pointer-events: auto; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); transition: background .15s, scale .15s }
+.ghim:hover { scale: 1.15 }
+.ghim.chon { background: var(--nhan); color: #04101f; border-color: #04101f; scale: 1.2 }
+.goc, .lop { position: absolute; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; z-index: 3 }
+.goc { left: 0; top: 0 } .lop { left: 0; bottom: 0; right: 0 }
+.nut { background: rgba(9, 22, 42, .82); border: 1px solid var(--vien); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--chu); backdrop-filter: blur(6px); font-weight: 600 }
+.nut:hover { border-color: var(--nhan) }
+.nut[aria-pressed="true"], .dk .nut[aria-pressed="true"], .chips .nut[aria-pressed="true"] { background: var(--nhan); color: #04101f; border-color: transparent; font-weight: 600 }
+.meo { position: absolute; right: 10px; top: 10px; font-size: 12.5px; color: var(--chu2); background: rgba(9, 22, 42, .7); padding: 5px 10px; border-radius: 999px; z-index: 3; pointer-events: none }
+.the { background: var(--mat); border: 1px solid var(--vien); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: auto; max-height: min(74vh, 720px) }
+.the .ma { display: flex; align-items: center; gap: 10px }
+.the .ma i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: var(--nhan); color: #04101f; display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none }
+.the .ma span { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--chu2) }
+.the img { border-radius: 10px; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--mat2) }
+.ts { width: 100%; border-collapse: collapse; font-size: 14.5px }
+.ts th, .ts td { text-align: left; vertical-align: top; padding: 8px 0; border-top: 1px solid var(--vien) }
+.ts th { font-weight: 500; color: var(--chu2); width: 40%; padding-right: 12px }
+.ts td sup { color: var(--chu2); font-size: 10.5px; margin-left: 3px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px }
+.chips .nut { background: var(--mat); backdrop-filter: none }
+body.nhap .xn { background: #ffe36a; color: #1a1400; border-radius: 3px; padding: 0 3px }
+body.nhap .xn::after { content: ' [cần xác nhận]'; font-weight: 600 }
+
+/* mô phỏng */
+.dk { display: grid; gap: 12px }
+.dk .hang { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.dk .hang > span { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--chu2); width: 100%; }
+.dk .nut { background: var(--mat2); backdrop-filter: none }
+.truot { display: flex; align-items: center; gap: 10px }
+.truot input { flex: 1; accent-color: var(--nhan); height: 28px }
+.truot output { font: 600 15px var(--than); min-width: 74px; text-align: right; font-variant-numeric: tabular-nums }
+.thang-mau { height: 12px; border-radius: 6px; border: 1px solid var(--vien) }
+.thang-chu { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--chu2); font-variant-numeric: tabular-nums }
+.kq { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.kq div { background: var(--mat2); border-radius: 10px; padding: 10px 12px }
+.kq b { font: 700 22px/1.1 var(--hien); display: block }
+.kq span { font-size: 12.5px; color: var(--chu2); line-height: 1.35; display: block; margin-top: 3px }
+
+.luoi3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px }
+.o { background: var(--mat); border: 1px solid var(--vien); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start }
+.o .so-lon { font: 700 15px var(--than); color: var(--cat); letter-spacing: .16em; text-transform: uppercase }
+.o p { color: var(--chu2); font-size: 15.5px }
+.o ul { list-style: none; display: grid; gap: 7px; font-size: 15px }
+.o li { padding-left: 16px; position: relative }
+.o li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 2px; background: var(--nhan) }
+
+.bang-rong { overflow-x: auto; border: 1px solid var(--vien); border-radius: 14px }
+.bang { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px }
+.bang th, .bang td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--vien); vertical-align: top }
+.bang thead th { border-top: 0; background: var(--mat2); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--chu2); font-weight: 600 }
+.bang tbody th { font-weight: 600; width: 23%; color: var(--chu); background: var(--mat) }
+.bang td:nth-child(2) { color: var(--chu2); width: 27% }
+
+.buoc { counter-reset: b; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; list-style: none }
+.buoc li { counter-increment: b; background: var(--mat); border: 1px solid var(--vien); border-radius: 14px; padding: 18px 18px 18px 62px; position: relative; font-size: 15px; color: var(--chu2) }
+.buoc li::before { content: counter(b); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--nhan); color: var(--nhan); display: grid; place-items: center; font: 700 17px var(--hien) }
+.buoc b { display: block; color: var(--chu); font-weight: 600; margin-bottom: 3px }
+
+.anh { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px }
+.anh figure { position: relative; border-radius: 12px; overflow: hidden; background: var(--mat); grid-column: span 4 }
+.anh figure.rong { grid-column: span 8 } .anh figure.cao { grid-row: span 2 }
+.anh img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3; cursor: zoom-in }
+.anh figure.rong img { aspect-ratio: 16/7.9 } .anh figure.cao img { aspect-ratio: 3/4.6 }
+.anh figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 9px; font-size: 13px; line-height: 1.35; background: linear-gradient(transparent, rgba(3, 8, 18, .88)); pointer-events: none }
+.phim { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px }
+.phim video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 4/3; object-fit: cover }
+.phim figcaption { font-size: 13.5px; color: var(--chu2); margin-top: 6px }
+dialog { border: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto }
+dialog::backdrop { background: rgba(2, 6, 14, .9) }
+dialog img { max-width: 96vw; max-height: 90vh; border-radius: 10px }
+.luu-y { border-left: 3px solid var(--cat); padding: 4px 0 4px 18px; display: grid; gap: 8px; color: var(--chu2); max-width: 86ch }
+.luu-y b { color: var(--chu) }
+footer { padding: 34px var(--le) 60px; border-top: 1px solid var(--vien); color: var(--chu2); font-size: 14px; display: grid; gap: 6px }
+footer b { color: var(--chu) }
+@media (max-width: 980px) {
+  .ba-d { grid-template-columns: 1fr } .the { max-height: none }
+  .khung3d { height: 62vh; min-height: 380px }
+  .anh figure, .anh figure.rong { grid-column: span 6 } .anh figure.cao { grid-row: auto } .anh figure.cao img, .anh figure.rong img { aspect-ratio: 4/3 }
+  .thanh nav { display: none }
+}
+@media (max-width: 560px) { .khung3d { height: 54vh; min-height: 340px } .anh figure, .anh figure.rong { grid-column: span 12 } .meo { display: none } .kq { grid-template-columns: 1fr 1fr } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+#b-kb tbody th, #b-kq tbody th { width: auto; white-space: nowrap } #b-kq td { white-space: nowrap } #b-kb td:last-child { white-space: nowrap }
+#b-tm tbody th { width: 42% } #b-tm td:last-child { white-space: nowrap; font-weight: 600 }
+.mo h1 { font-size: clamp(32px, 4.4vw, 60px) !important; line-height: 1.32 !important; padding-top: .08em }
+.mo-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(20px, 3vw, 40px); align-items: center }
+.mo-2 .chu { display: grid; gap: 16px }
+.mo-2 figure { margin: 0 } .mo-2 img { width: 100%; display: block; border-radius: 16px; aspect-ratio: 16/9.6; object-fit: cover; border: 1px solid var(--vien) }
+.mo-2 figcaption { font-size: 13px; color: var(--chu2); margin-top: 8px }
+@media (max-width: 900px) { .mo-2 { grid-template-columns: 1fr } .mo-2 figure { order: -1 } }
+.bd2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px } .bd2 > div { background: var(--mat); border: 1px solid var(--vien); border-radius: 14px; padding: 14px 12px 8px } @media (max-width: 760px) { .bd2 { grid-template-columns: 1fr } }
+.tg { white-space: nowrap; font-size: clamp(11px, 1.05vw, 15px); color: var(--chu); letter-spacing: .01em } .tg span { color: var(--chu2) }
+.thanh a.dv { display: flex !important; align-items: center; gap: 8px } .thanh a.dv img { width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 2px; flex: none } .thanh a.dv .ten { display: grid; line-height: 1.25; min-width: 0; margin-left: 4px } @media (max-width: 560px) { .thanh a.dv img { width: 32px; height: 32px } .thanh a.dv .ten span { display: none } }
+@media (max-width: 900px) { .tg { font-size: clamp(10px, 2.9vw, 15px) } }
+</style>
+</head>
+<body>
+<header class="thanh">
+  <a class="dv" href="../index.html"><img src="anh/logo_bkhcn.png" alt="Logo Bộ Khoa học và Công nghệ"><img src="anh/logo_tlu.png" alt="Logo Trường Đại học Thủy lợi"><span class="ten"><b>Đề tài ĐTĐL.CN-51/23</b><span>Bộ Khoa học và Công nghệ · Trường Đại học Thủy lợi</span></span></a>
+  <nav aria-label="Mục trong trang"><a href="#hinh-anh">Hình ảnh</a>
+    <a href="#mo-hinh">Mô hình 3D</a><a href="#cat">Cát đáy</a><a href="#thong-so">Thông số</a><a href="#thi-nghiem">Thí nghiệm</a><a href="#van-hanh">Vận hành</a><a href="#so-lieu">Kết quả đo</a>
+  </nav>
+</header>
+
+<section class="mo">
+  <div class="mo-2">
+  <div class="chu">
+  <p class="nhan-muc">Sản phẩm của đề tài · Mô hình vật lý lòng động</p>
+  <h1>Sa bàn <em>hình thái</em></h1>
+  <p class="tg"><span>Nhóm tác giả:</span> PGS.TS. Lê Hải Trung · TS. Đào Hoàng Tùng · TS. Trương Hồng Sơn</p>
+  <p class="dan">Một đoạn sông và vùng cửa sông thu nhỏ trên đáy cát, có dòng chảy tuần hoàn, công trình mô hình đóng mở được và hệ cảm biến laser. Sa bàn cho thấy tận mắt cách một công trình kiểm soát nguồn nước làm thay đổi mực nước, dòng chảy và xói bồi lòng dẫn ở cửa sông lớn vùng Đồng bằng sông Cửu Long.</p>
+  </div>
+  <figure><img src="anh/toan_canh_co.jpg" alt="Toàn cảnh sa bàn hình thái và khung giá thiết bị đo trong phòng thí nghiệm"><figcaption>Sa bàn hình thái tại phòng thí nghiệm của Trường Đại học Thủy lợi</figcaption></figure>
+  </div>
+  <div class="so">
+    <div><b>5,0 × 1,2 × 0,2 m</b><span>kích thước lọt lòng: dài, rộng, cao thành</span></div>
+    <div><b>0,1 – 0,3 mm</b><span>cát thạch anh trắng làm đáy động, 500 kg</span></div>
+    <div><b>25 – 400 mm</b><span>dải đo của hai cảm biến laser, không chạm nước</span></div>
+    <div><b>3 thí nghiệm</b><span>chống bão, tiêu thoát lũ, vận hành theo triều</span></div>
+    <div><b>27 tổ hợp</b><span>độ mở cửa, lưu lượng, mực nước phía biển đã đo năm 2026</span></div>
+  </div>
+</section>
+
+<section id="hinh-anh" style="background:linear-gradient(180deg,#07101f,#050b18)">
+  <div class="dau-muc">
+    <p class="nhan-muc">Ảnh và video chụp tại phòng thí nghiệm</p>
+    <h2>Sa bàn tại phòng thí nghiệm</h2>
+  </div>
+  <div class="anh" id="anh">
+    <figure class="rong"><img src="anh/toan_canh_4.jpg" alt="Toàn cảnh sa bàn với thiết bị tạo sóng, tủ điều khiển và bàn máy tính" loading="lazy"><figcaption>Sa bàn hoàn thiện: thiết bị tạo sóng, tủ điều khiển, cảm biến và máy tính ghi số liệu</figcaption></figure>
+    <figure><img src="anh/laser_day_cat.jpg" alt="Đầu đo laser chiếu điểm đỏ lên mặt cát" loading="lazy"><figcaption>Đầu đo laser chiếu lên mặt đáy cát</figcaption></figure>
+    <figure><img src="anh/cua_that.jpg" alt="Cửa mô hình màu trắng chắn ngang lòng dẫn cát, phía trước là giàn cảm biến laser" loading="lazy"><figcaption>Cửa mô hình chắn ngang lòng dẫn và giàn cảm biến laser</figcaption></figure>
+    <figure><img src="anh/cua_cam_bien.jpg" alt="Cảm biến laser gắn trên thanh giá đỡ, phía sau là cửa mô hình" loading="lazy"><figcaption>Cảm biến laser phía thượng lưu cửa</figcaption></figure>
+    <figure class="cao"><img src="anh/dong_chay_lon.jpg" alt="Dòng chảy trong lòng dẫn cát qua cửa cống ở lưu lượng lớn" loading="lazy"><figcaption>Dòng chảy qua cửa cống mô hình, lưu lượng lớn</figcaption></figure>
+    <figure><img src="anh/dia_hinh_cat.jpg" alt="Địa hình lòng dẫn tạo hình trên đáy cát dưới lưới dây" loading="lazy"><figcaption>Địa hình tạo hình trên đáy cát, lưới dây làm mốc</figcaption></figure>
+    <figure><img src="anh/cam_bien_mat_nuoc.jpg" alt="Cảm biến laser hiển thị số đo phía trên mặt nước" loading="lazy"><figcaption>Cảm biến laser đo khoảng cách tới mặt nước</figcaption></figure>
+    <figure><img src="anh/may_tao_song.jpg" alt="Thiết bị tạo sóng và tủ điều khiển có nút dừng khẩn cấp" loading="lazy"><figcaption>Thiết bị tạo sóng và tủ điều khiển</figcaption></figure>
+    <figure><img src="anh/do_day.jpg" alt="Cảm biến đo cao độ đáy trên lòng dẫn" loading="lazy"><figcaption>Đo cao độ đáy trên lòng dẫn</figcaption></figure>
+    <figure><img src="anh/cat_luoi.jpg" alt="Đáy cát san phẳng và lưới tọa độ" loading="lazy"><figcaption>Đáy cát san phẳng và lưới tọa độ trước khi tạo hình</figcaption></figure>
+    <figure><img src="anh/dau_do_xoi.jpg" alt="Tia laser chiếu lên mặt cát bị xói bồi dưới đầu đo" loading="lazy"><figcaption>Đáy cát xói, bồi dưới đầu đo</figcaption></figure>
+    <figure><img src="anh/may_tinh_ghi.jpg" alt="Hộp thu tín hiệu và máy tính hiển thị số liệu đo" loading="lazy"><figcaption>Bộ thu tín hiệu và máy tính ghi số liệu</figcaption></figure>
+    <figure><img src="anh/dong_ho_luu_luong.jpg" alt="Đồng hồ đo lưu lượng số trên ống cấp" loading="lazy"><figcaption>Đồng hồ đo lưu lượng trên ống cấp</figcaption></figure>
+  </div>
+  <div class="phim">
+    <figure><video src="phim/dong_chay_qua_cua.mp4" controls muted playsinline preload="none" poster="anh/long_dan_nho.jpg"></video><figcaption>Dòng chảy qua khe công trình</figcaption></figure>
+    <figure><video src="phim/tao_song.mp4" controls loop muted playsinline preload="none" poster="anh/may_tao_song.jpg"></video><figcaption>Thiết bị tạo sóng hoạt động</figcaption></figure>
+    <figure><video src="phim/cap_nuoc.mp4" controls muted playsinline preload="none" poster="anh/mat_nuoc.jpg"></video><figcaption>Cấp nước vào sa bàn</figcaption></figure>
+  </div>
+</section>
+
+<section id="mo-hinh">
+  <div class="dau-muc">
+    <p class="nhan-muc">Xoay, phóng to, bấm vào từng thiết bị</p>
+    <h2>Sa bàn trong không gian ba chiều</h2>
+    <p>Mô hình được dựng lại theo kích thước ghi trong biên bản nghiệm thu và báo cáo thiết kế. Bấm một số trên mô hình hoặc một tên ở dưới để xem thiết bị đó làm gì và thông số của nó.</p>
+  </div>
+  <div class="ba-d">
+    <div class="khung3d" id="k1">
+      <canvas aria-label="Mô hình ba chiều của sa bàn hình thái, kéo để xoay"></canvas>
+      <div class="nhan3d"></div>
+      <div class="goc" role="group" aria-label="Góc nhìn">
+        <button class="nut" data-goc="toan">Toàn cảnh</button><button class="nut" data-goc="tren">Từ trên</button><button class="nut" data-goc="cua">Cửa cống</button><button class="nut" data-goc="bien">Đầu phía biển</button><button class="nut" data-goc="song">Đầu cấp nước</button>
+      </div>
+      <span class="meo">Kéo để xoay · cuộn hoặc chụm hai ngón để phóng</span>
+      <div class="lop" role="group" aria-label="Lớp hiển thị">
+        <button class="nut" data-lop="nuoc" aria-pressed="true">Nước</button><button class="nut" data-lop="cat" aria-pressed="true">Cát đáy</button><button class="nut" data-lop="luoi" aria-pressed="false">Lưới dây</button><button class="nut" data-lop="phu" aria-pressed="true">Bồn, bơm</button><button class="nut" data-lop="song" aria-pressed="true">Tạo sóng</button><button class="nut" data-lop="nhan" aria-pressed="true">Số</button>
+        <span style="flex:1"></span>
+        <button class="nut" data-cua="0.01" aria-pressed="true">Cửa mở 1 cm</button><button class="nut" data-cua="0.02" aria-pressed="false">2 cm</button><button class="nut" data-cua="0.13" aria-pressed="false">Mở hoàn toàn</button>
+      </div>
+    </div>
+    <aside class="the" id="the" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Chọn thiết bị"></div>
+  <p class="nho" style="margin-top:14px">Lòng sa bàn, khung đỡ, khung giá đo, tấm tạo sóng và cửa cống vẽ theo kích thước trong hồ sơ. Vị trí và hình dáng bồn chứa, máy bơm, tuyến ống vẽ theo sơ đồ nguyên lý. Địa hình cát là lòng dẫn thẳng hình thang có bãi hai bên, mở ra vùng cửa và bể phía biển.</p>
+</section>
+
+<section id="cat" style="background:linear-gradient(180deg,#07101f,#050b18)">
+  <div class="dau-muc">
+    <p class="nhan-muc">Bản sao số (digital twin) của sa bàn</p>
+    <h2>Sa bàn số: mô phỏng thủy động lực, hình thái</h2>
+    <p>Hình dưới đây không phải mô hình vật lý mà là <b>bản sao số của sa bàn</b>: một mô hình thủy động lực, hình thái hai chiều dựng đúng kích thước 5,0 × 1,2 m, tính dòng chảy và diễn biến đáy cát từng phút trong 30 phút, khi lòng dẫn có vách chắn mỏng mở 60 % và khi không có công trình. Kết quả được đối chiếu định tính và định lượng với thí nghiệm trên sa bàn ở bảng phía dưới.</p>
+  </div>
+  <div class="ba-d">
+    <div class="khung3d" id="k2">
+      <canvas aria-label="Mặt đáy cát ba chiều theo kết quả mô phỏng số, kéo để xoay"></canvas>
+      <div class="goc" role="group" aria-label="Góc nhìn">
+        <button class="nut" data-goc2="toan">Toàn cảnh</button><button class="nut" data-goc2="tren">Từ trên</button><button class="nut" data-goc2="cua">Quanh vách chắn</button><button class="nut" data-goc2="bien">Vùng cửa</button>
+      </div>
+      <span class="meo">Kéo thanh để phóng đại chiều đứng</span>
+    </div>
+    <aside class="the">
+      <div class="dk">
+        <div class="hang" role="group" aria-label="Ca tính"><span>Ca tính</span>
+          <button class="nut" data-ca="g60" aria-pressed="true">Vách chắn mở 60 %</button><button class="nut" data-ca="dc" aria-pressed="false">Không công trình</button></div>
+        <div class="hang" role="group" aria-label="Đại lượng tô màu"><span>Tô màu theo</span>
+          <button class="nut" data-kieu="dz" aria-pressed="true">Xói, bồi</button><button class="nut" data-kieu="day" aria-pressed="false">Cao độ đáy</button><button class="nut" data-kieu="u" aria-pressed="false">Vận tốc</button><button class="nut" data-kieu="tau" aria-pressed="false">Ứng suất đáy</button></div>
+        <div>
+          <div class="thang-mau" id="tm"></div>
+          <div class="thang-chu" id="tc"></div>
+        </div>
+        <div class="hang"><span>Thời gian đáy động</span>
+          <div class="truot" style="width:100%"><button class="nut" id="chay" aria-label="Chạy diễn biến theo thời gian">▶ Chạy</button><input type="range" id="tg" min="0" max="1" step="0.005" value="1" aria-label="Thời gian đáy động"><output id="tgo">30 phút</output></div></div>
+        <div class="hang" role="group" aria-label="Phóng đại chiều đứng"><span>Phóng đại chiều đứng</span>
+          <input type="range" id="pd" min="1" max="4" step="0.1" value="1" aria-label="Phóng đại chiều đứng" style="flex:1 1 110px;accent-color:var(--nhan);min-width:90px"><output id="pdo" style="min-width:3.2em">× 1,0</output>
+          <button class="nut" data-bat="nuoc" aria-pressed="true">Mặt nước</button><button class="nut" data-bat="hat" aria-pressed="true">Hạt chỉ dòng</button></div>
+      </div>
+      <div class="kq" id="kq"></div>
+      <p class="nho" id="kqg"></p>
+    </aside>
+  </div>
+  <div class="luu-y" style="margin-top:22px">
+    <p><b>Đọc hình thế nào.</b> Màu đỏ là nơi đáy bị xói, màu lam là nơi cát bồi. Ở cả hai ca, mái lòng dẫn bị xói và cát dồn xuống giữa lòng: mặt cắt hình thang tự điều chỉnh dưới dòng chảy. Vách chắn dồn dòng vào khe giữa, nên ngay sau khe hai mép bị xói sâu hơn hẳn. Ảnh hưởng của công trình khu trú quanh vách, không lan ra toàn tuyến. Ở cuối lòng dẫn, cát được đưa ra tạo khối bồi cửa sông.</p>
+    <p><b>Điều kiện mô phỏng.</b> Cát đồng nhất 0,10 mm, mực nước phía biển 0,115 m, công trình là vách chắn mỏng mở 60 %, lưu lượng 2,2 – 2,9 lít/giây, lưới 74.700 ô.</p>
+  </div>
+  <h3 style="margin:34px 0 14px">Đối chiếu bản sao số với thí nghiệm trên sa bàn</h3>
+  <div class="bang-rong"><table class="bang"><thead><tr><th>Chỉ tiêu</th><th>Thí nghiệm trên sa bàn</th><th>Bản sao số</th><th>Đối chiếu</th></tr></thead><tbody>
+<tr><th>Chênh mực nước khi mặt cắt còn mở khoảng 60 %</th><td>0,6 – 1,1 mm (cửa mở 2 cm, pha triều cao)</td><td>1,505 mm (vách chắn mở 60 %)</td><td>cùng bậc, khoảng 1 mm</td></tr>
+<tr><th>Số Froude trong lòng dẫn</th><td>0,04 – 1,03</td><td>lớn nhất 0,288 – 0,373</td><td>nằm trong dải đo, dòng dưới phân giới</td></tr>
+<tr><th>Vận tốc dòng chảy</th><td>0,02 – 0,19 m/s ở hạ lưu cửa</td><td>0,22 – 0,24 m/s trong lòng dẫn, tới 0,332 m/s qua khe</td><td>cùng bậc</td></tr>
+<tr><th>Bề rộng dòng chảy</th><td>lòng dẫn khoảng 0,25 m</td><td>lòng dẫn khoảng 0,27 m</td><td>tương đương</td></tr>
+<tr><th>Vị trí xói</th><td>xói cục bộ ngay sau cửa</td><td>hố xói ngay sau khe, sâu nhất 21,1 mm</td><td>cùng vị trí</td></tr>
+<tr><th>Ảnh hưởng của lưu lượng</th><td>biến đổi đáy tăng mạnh theo lưu lượng</td><td>diện tích đáy hoạt động tăng phi tuyến theo lưu lượng</td><td>cùng xu hướng</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="thong-so">
+  <div class="dau-muc">
+    <p class="nhan-muc">Theo biên bản nghiệm thu và báo cáo thiết kế</p>
+    <h2>Thông số kỹ thuật</h2>
+  </div>
+  <div class="bang-rong"><table class="bang" id="bang"><thead><tr><th>Phân hệ, thiết bị</th><th>Hạng mục</th><th>Thông số</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin:34px 0 14px">Dải làm việc đã dùng trong thí nghiệm</h3>
+  <div class="bang-rong"><table class="bang"><thead><tr><th>Đại lượng</th><th>Đợt năm 2025, không công trình</th><th>Đợt năm 2026, có cửa cống</th></tr></thead><tbody>
+    <tr><th>Lưu lượng cấp</th><td>2,2 – 15,2 lít/phút</td><td>10 – 24 lít/phút, ba cấp</td></tr>
+    <tr><th>Mực nước</th><td>mực nước tĩnh 5,3 và 6,5 cm</td><td>mực nước hạ lưu 4 – 36 mm tại điểm đo, ba khối ứng với triều thấp, trung bình, cao</td></tr>
+    <tr><th>Bề rộng dòng chảy</th><td>toàn bề rộng 1,2 m</td><td>lòng dẫn khoảng 0,25 m</td></tr>
+    <tr><th>Số Froude</th><td>dưới 0,01</td><td>0,04 – 1,03</td></tr>
+    <tr><th>Số Reynolds theo chiều sâu</th><td>28 – 190</td><td>690 – 1.590</td></tr>
+    <tr><th>Thời gian một lượt</th><td>15 phút mỗi cấp lưu lượng</td><td>khoảng 7 – 14 phút</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="thi-nghiem" style="background:linear-gradient(180deg,#07101f,#050b18)">
+  <div class="dau-muc">
+    <p class="nhan-muc">Sa bàn làm được gì</p>
+    <h2>Ba thí nghiệm theo nhiệm vụ của đề tài</h2>
+    <p>Mỗi thí nghiệm đo hai nhóm đại lượng: thủy động lực (mực nước hai phía công trình, chênh mực nước, chế độ chảy qua cửa) và hình thái (xói, bồi, biến đổi lòng dẫn quanh công trình).</p>
+  </div>
+  <div class="luoi3">
+    <div class="o"><span class="so-lon">Thí nghiệm 1</span><h3>Chống bão, nước dâng từ biển</h3><p>Cửa khép còn 1 cm trong khi mực nước phía biển ở mức cao nhất.</p>
+      <ul><li>Cửa khép một phần không giữ được mực nước phía sông thấp hơn phía biển, vì nước qua công trình theo diện tích lớn hơn khe cửa.</li><li>Muốn chặn nước dâng phải đóng kín toàn bộ mặt cắt tới trên mực nước dâng.</li><li>Nước sâu làm dòng chảy chậm, đáy lòng dẫn ổn định.</li></ul></div>
+    <div class="o"><span class="so-lon">Thí nghiệm 2</span><h3>Tiêu thoát lũ từ thượng nguồn</h3><p>Cửa mở hoàn toàn, ba cấp lưu lượng sông, ba mực nước phía biển.</p>
+      <ul><li>Tốc độ thoát lũ do mực nước phía biển quyết định.</li><li>Xả lúc triều thấp làm xói lòng dẫn mạnh hơn nhiều so với xả lúc triều cao.</li><li>Một công trình chỉ thu hẹp một phần mặt cắt (vách chắn mở 60 %, theo bản sao số) chỉ thêm tổn thất cột nước cỡ một milimét.</li></ul></div>
+    <div class="o"><span class="so-lon">Thí nghiệm 3</span><h3>Vận hành theo chu kỳ triều</h3><p>Cửa mở 1 cm và 2 cm ở ba pha triều, mỗi lượt là một trạng thái của chu kỳ đóng mở.</p>
+      <ul><li>Cửa chỉ điều tiết khi mực nước thượng lưu vượt mép cửa.</li><li>Với cửa mở 1 cm, chênh mực nước lớn nhất ở pha triều trung bình, gần 2 cm.</li><li>Tia dòng qua khe nhanh gấp nhiều lần dòng trung bình và gây xói cục bộ ngay sau cửa.</li></ul></div>
+  </div>
+  <div class="luu-y" style="margin-top:26px">
+    <p><b>Điều chuyển được sang công trình thật.</b> Thứ bậc theo pha triều, điều kiện để cửa tham gia điều tiết, yêu cầu đóng kín khi chắn nước dâng và vị trí xói ngay sau khe cửa. Đây là căn cứ cho quy trình vận hành và yêu cầu gia cố đáy hạ lưu của công trình kiểm soát nguồn nước ở cửa sông lớn.</p>
+    <p><b>Điều không chuyển trực tiếp.</b> Trị số tuyệt đối của chênh mực nước, hệ số lưu lượng, độ sâu xói và thời gian để đáy đạt cân bằng, vì sa bàn là mô hình thu nhỏ có biến dạng, số Reynolds thấp và cát không thu nhỏ theo tỷ lệ hình học.</p>
+  </div>
+</section>
+
+<section id="so-lieu">
+  <div class="dau-muc"><p class="nhan-muc">Các đợt đo trên sa bàn</p><h2>Kịch bản, thông số đo và kết quả</h2>
+    <p>Ba thí nghiệm theo nhiệm vụ của đề tài được thực hiện qua 27 tổ hợp độ mở cửa, lưu lượng sông và mực nước phía biển. Mỗi tổ hợp là một lượt đo ở trạng thái ổn định, ghi bằng mã ba phần: độ mở cửa (C1 = 1 cm, C2 = 2 cm, C0 = mở hoàn toàn), cấp lưu lượng sông (Q1 lớn nhất tới Q3 nhỏ nhất) và khối mực nước phía biển (d1 thấp, d2 trung bình, d3 cao). Ví dụ C1Q2d3 là cửa mở 1 cm, lưu lượng cấp 2, mực nước biển cao. Riêng nhóm đối chứng năm 2025 dùng K = không công trình, h1 = mực nước tĩnh 5,3 cm, h2 = 6,5 cm, cấp lưu lượng đánh số từ lớn đến nhỏ.</p></div>
+  <h3 style="margin:0 0 14px">Đối chiếu với thuyết minh đề tài</h3>
+  <div class="bang-rong"><table class="bang" id="b-tm"><thead><tr><th>Yêu cầu theo thuyết minh</th><th>Kết quả thực hiện</th><th>Kết quả</th></tr></thead><tbody><tr><th>Thực hiện được thí nghiệm mô hình nước nông, mô phỏng thủy động lực sông và cửa sông</th><td>40 lượt đo: 27 lượt năm 2026 và 13 lượt năm 2025</td><td><span class="tich" role="img" aria-label="đạt" style="color:#22a565;font-weight:800;font-size:1.25em;line-height:1">✓</span></td></tr><tr><th>Độ sâu nước lớn hơn 4 cm</th><td>Lòng sa bàn sâu 0,20 m; đã vận hành ở mực nước 5,3 và 6,5 cm</td><td><span class="tich" role="img" aria-label="đạt" style="color:#22a565;font-weight:800;font-size:1.25em;line-height:1">✓</span></td></tr><tr><th>Thêm được vật liệu hạt để mô phỏng diễn biến bùn cát</th><td>Đáy cát thạch anh 0,1 – 0,3 mm, 500 kg; ghi nhận xói, bồi sau từng lượt</td><td><span class="tich" role="img" aria-label="đạt" style="color:#22a565;font-weight:800;font-size:1.25em;line-height:1">✓</span></td></tr><tr><th>Thí nghiệm 1: chống bão từ biển</th><td>Kịch bản TN1-1, 3 lượt đo và 3 lượt đối chứng</td><td><span class="tich" role="img" aria-label="đạt" style="color:#22a565;font-weight:800;font-size:1.25em;line-height:1">✓</span></td></tr><tr><th>Thí nghiệm 2: tiêu thoát lũ từ thượng nguồn</th><td>Kịch bản TN2-1, TN2-2, TN2-3 và TN2-ĐC, 22 lượt đo</td><td><span class="tich" role="img" aria-label="đạt" style="color:#22a565;font-weight:800;font-size:1.25em;line-height:1">✓</span></td></tr><tr><th>Thí nghiệm 3: vận hành theo chu kỳ triều</th><td>Kịch bản TN3-1 đến TN3-5, 15 lượt đo</td><td><span class="tich" role="img" aria-label="đạt" style="color:#22a565;font-weight:800;font-size:1.25em;line-height:1">✓</span></td></tr></tbody></table></div>
+  <h3 style="margin:34px 0 14px">Bảng kịch bản</h3>
+  <div class="bang-rong"><table class="bang" id="b-kb"></table></div>
+  <h3 style="margin:34px 0 14px">Thông số đo</h3>
+  <div class="bang-rong"><table class="bang" id="b-do"></table></div>
+  <h3 style="margin:34px 0 14px">Bảng kết quả</h3>
+  <div class="bang-rong"><table class="bang" id="b-kq"></table></div>
+  <h3 style="margin:34px 0 14px">Phân tích kết quả giữa các kịch bản</h3>
+  <div id="bd" style="background:var(--mat);border:1px solid var(--vien);border-radius:14px;padding:18px 14px 10px"></div>
+  <p class="nho" style="margin-top:12px;max-width:none;line-height:1.6"><b>Hình tổng hợp các lượt đo năm 2026 (25 dòng số liệu của 27 tổ hợp).</b> <b>a</b>, chênh mực nước qua cửa ΔH theo lưu lượng, trục tung logarit; nét liền là cửa mở 1 cm, nét đứt là cửa mở 2 cm. <b>b</b>, mực nước thượng lưu theo mực nước hạ lưu; đoạn thẳng đứng nối mỗi điểm với đường 1 : 1 chính là ΔH, màu chỉ chế độ chảy qua cửa. <b>c</b>, số Froude hạ lưu theo độ sâu hạ lưu trên hai trục logarit, gồm cả các lượt cửa mở hoàn toàn; đường chấm là độ dốc −3/2 của quan hệ Fr ∝ h⁻³ᐟ² khi lưu lượng không đổi, vẽ để tham chiếu. <b>d</b>, ma trận ΔH theo độ mở, pha triều và cấp lưu lượng; ô nét đứt là tổ hợp được ghi theo cấp lưu lượng lân cận. Mỗi điểm là một lượt đo, không có lượt lặp nên không vẽ khoảng sai số.</p>
+  <p class="nho" style="margin-top:12px">ΔH là chênh mực nước so với lượt cửa mở hoàn toàn cùng khối mực nước. Kịch bản đối chứng TN2-ĐC (không công trình, đo năm 2025): dòng trải trên toàn bề rộng sa bàn, số Froude dưới 0,01. Hai tổ hợp C0Q2d2 và C2Q3d1 có mực nước gần trùng với hai cấp lưu lượng lân cận nên được ghi theo hai cấp đó.</p>
+</section>
+
+<section id="van-hanh">
+  <div class="dau-muc">
+    <p class="nhan-muc">Tám bước</p>
+    <h2>Một lượt thí nghiệm diễn ra thế nào</h2>
+    <p>Ví dụ với kịch bản vận hành theo triều: cửa mở 1 cm, mực nước phía biển ở pha triều trung bình, ba cấp lưu lượng sông.</p>
+  </div>
+  <ol class="buoc">
+    <li><b>Kiểm tra an toàn và thiết bị</b>Nguồn điện, nút dừng khẩn cấp, van, đường ống, mực nước trong bồn, cáp cảm biến.</li>
+    <li><b>Tạo hình đáy cát</b>San cát theo địa hình ban đầu, tạo lòng dẫn và bãi hai bên, căng lưới dây làm mốc, chụp ảnh đáy.</li>
+    <li><b>Đặt công trình</b>Đặt cửa cống ngang lòng dẫn, chèn kín chân và hai bên, đặt độ mở 1 cm.</li>
+    <li><b>Đặt và kiểm tra cảm biến</b>Treo hai cảm biến cách cửa 30 cm về hai phía; đo khoảng cách tới đáy khi chưa có nước; kiểm bằng thước chia vạch.</li>
+    <li><b>Cấp nước, đặt mực nước phía biển</b>Cấp nước chậm để không xới cát, giữ mực nước hạ lưu ở khối trung bình.</li>
+    <li><b>Đặt lưu lượng sông</b>Chỉnh van theo đồng hồ lưu lượng tới cấp cần chạy, giữ không đổi trong cả lượt.</li>
+    <li><b>Chờ ổn định, ghi số, chụp ảnh</b>Khi mực nước hai điểm đo ổn định thì ghi số; chụp ảnh trước và sau lượt từ khung cố định; mỗi lượt khoảng 7 – 14 phút.</li>
+    <li><b>Kết thúc và xử lý số liệu</b>Tắt bơm, tháo nước nhẹ, chụp và đo đáy; tính chiều sâu, vận tốc, số Froude, chênh mực nước và ứng suất đáy.</li>
+  </ol>
+</section>
+
+
+<footer>
+  <b>Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23</b>
+  <span>Nghiên cứu một số giải pháp công trình kiểu mới kiểm soát nguồn nước ở các cửa sông lớn phục vụ phát triển kinh tế xã hội vùng Đồng bằng sông Cửu Long</span>
+  <span>Cơ quan chủ trì: Trường Đại học Thủy lợi · Chủ nhiệm: TS. Trương Hồng Sơn</span>
+  <span><a href="../index.html">Về trang chính của đề tài</a></span>
+</footer>
+<dialog id="xem"><img alt=""></dialog>
+
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script src="du_lieu/thiet_bi.js"></script>
+<script src="du_lieu/ket_qua.js"></script>
+<script src="du_lieu/mp.js"></script>
+<script src="js/mo_hinh.js"></script>
+<script src="js/mo_phong.js"></script>
+<script>
+(function () {
+  var Q = new URLSearchParams(location.search);
+  if (Q.has('nhap')) document.body.classList.add('nhap');
+  var $ = function (s, g) { return (g || document).querySelector(s); }, $$ = function (s, g) { return [].slice.call((g || document).querySelectorAll(s)); };
+  function o(v, c) { return c === 'xn' ? '<span class="xn">' + v + '</span>' : v; }
+
+  // thẻ thiết bị
+  var the = $('#the'), TB = window.TB, theo = {}; TB.forEach(function (t) { theo[t.id] = t; });
+  function veThe(id) {
+    var t = theo[id];
+    the.innerHTML = '<div class="ma"><i>' + t.so + '</i><span>' + t.nhom + '</span></div><h3>' + t.ten + '</h3><p style="color:var(--chu2);font-size:15.5px">' + t.tom + '</p>' +
+      (t.anh ? '<img src="anh/' + t.anh + '.jpg" alt="Ảnh ' + t.ten.toLowerCase() + ' tại phòng thí nghiệm">' : '') +
+      '<table class="ts">' + t.ts.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + o(r[1], r[3]) + '</td></tr>'; }).join('') + '</table>';
+    $$('#chips .nut').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === id); });
+  }
+  var mh = window.dungSaBan($('#k1'), { khiChon: veThe });
+  TB.forEach(function (t) { var b = document.createElement('button'); b.className = 'nut'; b.dataset.id = t.id; b.textContent = t.so + ' · ' + t.ten; b.setAttribute('aria-pressed', 'false'); b.onclick = function () { mh.chon(t.id, true); }; $('#chips').appendChild(b); });
+  veThe('long'); the.insertAdjacentHTML('afterbegin', '');
+  $$('[data-goc]').forEach(function (b) { b.onclick = function () { mh.goc(b.dataset.goc); }; });
+  $$('[data-lop]').forEach(function (b) { b.onclick = function () { var bat = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', bat); mh.lop(b.dataset.lop, bat); }; });
+  $$('[data-cua]').forEach(function (b) { b.onclick = function () { $$('[data-cua]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); mh.cua(+b.dataset.cua); mh.goc('cua'); }; });
+
+  // bảng thông số
+  var tb = $('#bang tbody');
+  TB.forEach(function (t) { t.ts.forEach(function (r, i) { tb.insertAdjacentHTML('beforeend', '<tr>' + (i === 0 ? '<th rowspan="' + t.ts.length + '">' + t.so + '. ' + t.ten + '</th>' : '') + '<td>' + r[0] + '</td><td>' + o(r[1], r[3]) + '</td></tr>'); }); });
+
+  // mô phỏng
+  var KQ = {
+    g60: [['2,77 L/s', 'lưu lượng qua lòng dẫn'], ['161,6 mm', 'bề rộng khe của vách chắn'], ['−21,1 mm', 'xói lớn nhất trên đoạn sông'], ['+15,8 mm', 'bồi lớn nhất trên đoạn sông']],
+    dc: [['2,78 L/s', 'lưu lượng qua lòng dẫn'], ['không', 'công trình trên lòng dẫn'], ['−12,5 mm', 'xói lớn nhất trên đoạn sông'], ['+14,3 mm', 'bồi lớn nhất trên đoạn sông']]
+  };
+  var TM = { dz: ['dz', ['xói 15 mm', '0', 'bồi 15 mm']], day: ['day', ['0', 'cao độ đáy', '135 mm']], u: ['u', ['0', 'vận tốc', '0,32 m/s']], tau: ['tau', ['0', 'ứng suất đáy', '1,0 Pa']] };
+  function veThang(k) { var f = window.THANG_MAU[TM[k][0]], s = []; for (var i = 0; i <= 10; i++) { var c = f(i / 10); s.push('rgb(' + c.map(function (v) { return Math.round(v * 255); }).join(',') + ') ' + i * 10 + '%'); } $('#tm').style.background = 'linear-gradient(90deg,' + s.join(',') + ')'; $('#tc').innerHTML = TM[k][1].map(function (x) { return '<span>' + x + '</span>'; }).join(''); }
+  var mp = window.dungMoPhong($('#k2'), {
+    khiDoi: function (st, x) { $('#tgo').textContent = x.phut.toFixed(1).replace('.', ',') + ' phút'; $('#tg').value = st.t; },
+    khiDung: function () { $('#chay').textContent = '▶ Chạy'; }
+  });
+  function veKq(ca) { $('#kq').innerHTML = KQ[ca].map(function (r) { return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join(''); $('#kqg').textContent = 'Trị số sau 30 phút đáy động, theo kết quả mô phỏng số; lưới tính 74.700 ô, ô nhỏ nhất 10 × 5 mm; cát đồng nhất 0,10 mm; mực nước phía biển 0,115 m. Mặt đáy trên hình được lấy mẫu lại trên lưới đều 12,5 mm.'; }
+  function nhom(thuoc, ham) { $$('[data-' + thuoc + ']').forEach(function (b) { b.onclick = function () { $$('[data-' + thuoc + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); ham(b.dataset[thuoc]); }; }); }
+  nhom('ca', function (v) { mp.dat({ ca: v }); veKq(v); });
+  nhom('kieu', function (v) { mp.dat({ kieu: v }); veThang(v); });
+  $('#pd').oninput = function () { mp.dat({ pd: +this.value }); $('#pdo').textContent = '× ' + (+this.value).toFixed(1).replace('.', ','); };
+  $$('[data-bat]').forEach(function (b) { b.onclick = function () { var bat = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', bat); var d = {}; d[b.dataset.bat] = bat; mp.dat(d); }; });
+  $$('[data-goc2]').forEach(function (b) { b.onclick = function () { mp.goc(b.dataset.goc2); }; });
+  $('#tg').oninput = function () { mp.chay(false); $('#chay').textContent = '▶ Chạy'; mp.dat({ t: +this.value }); };
+  $('#chay').onclick = function () { var c = !mp.dangChay(); mp.chay(c); this.textContent = c ? '❚❚ Dừng' : '▶ Chạy'; };
+  veKq('g60'); veThang('dz');
+
+  // phóng ảnh
+  var dlg = $('#xem'); $$('#anh img').forEach(function (i) { i.onclick = function () { $('img', dlg).src = i.src; $('img', dlg).alt = i.alt; dlg.showModal(); }; }); dlg.onclick = function () { dlg.close(); };
+  window._mh = mh; window._mp = mp;
+})();
+</script>
+<script>(function () { var b = sbBang(); document.getElementById("b-kb").innerHTML = b.kb; document.getElementById("b-do").innerHTML = b["do"]; document.getElementById("b-kq").innerHTML = b.kq; document.getElementById("bd").innerHTML = sbBieuDo(false); })();</script>
+</body>
+</html>

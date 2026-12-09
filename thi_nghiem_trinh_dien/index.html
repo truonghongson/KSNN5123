@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thí nghiệm trình diễn đập tàu thủy</title>
+<meta name="claude:search" content="Trang giới thiệu thí nghiệm trình diễn đập tàu thủy của đề tài ĐTĐL.CN-51/23. Người xem xoay mô hình ba chiều của bể thử, phát lại quá trình hạ chìm và nổi lại của mô hình theo số đo từ video, bấm từng bộ phận để đọc thông số. Nền tối, có ảnh và video thí nghiệm.">
+<meta name="description" content="Thí nghiệm trình diễn đập tàu thủy: mô hình vỏ trong suốt hai tầng khoang dằn, hạ chìm đặt lên ngưỡng và xả dằn nổi lại, xem ba chiều theo số đo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --nen: #050b18; --mat: #0b1628; --mat2: #101f36; --vien: rgba(132, 186, 255, .18);
+  --chu: #eaf2fb; --chu2: #9db3cd; --nhan: #4cc3ff; --cat: #e7c98a; --do: #ff6a4d;
+  --hien: 'Bahnschrift', 'Barlow Condensed', 'Roboto Condensed', 'Segoe UI', sans-serif;
+  --than: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --le: clamp(16px, 5vw, 84px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 70px }
+body { background: var(--nen); color: var(--chu); font: 400 16.5px/1.62 var(--than); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+img, video { max-width: 100%; display: block }
+a { color: var(--nhan) }
+button { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px }
+h1, h2, h3 { font-family: var(--hien); font-weight: 700; line-height: 1.08; text-wrap: balance }
+h2 { font-size: clamp(30px, 4.6vw, 58px); text-transform: uppercase }
+h3 { font-size: clamp(21px, 2.2vw, 28px) }
+p { max-width: 68ch }
+.nhan-muc { font: 600 12.5px/1.6 var(--than); letter-spacing: .24em; text-transform: uppercase; color: var(--nhan) }
+.nho { font-size: 13.5px; line-height: 1.5; color: var(--chu2) }
+section { padding: clamp(48px, 7vw, 104px) var(--le) }
+.dau-muc { display: grid; gap: 14px; margin-bottom: clamp(22px, 3.4vw, 44px) }
+.dau-muc p { color: var(--chu2); font-size: 17.5px }
+
+.thanh { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px var(--le); background: rgba(5, 11, 24, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--vien) }
+.thanh a.dv { color: var(--chu); text-decoration: none; display: grid; line-height: 1.25; min-width: 0 }
+.thanh a.dv b { font: 700 17px var(--hien); letter-spacing: .04em; text-transform: uppercase }
+.thanh a.dv span { font-size: 12px; color: var(--chu2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.thanh nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none }
+.thanh nav a { color: var(--chu2); text-decoration: none; font-size: 13.5px; padding: 7px 10px; border-radius: 8px; white-space: nowrap }
+.thanh nav a:hover { color: var(--chu); background: var(--mat2) }
+
+.mo { padding-top: clamp(34px, 5vw, 70px); padding-bottom: 26px; display: grid; gap: 22px }
+.mo h1 { font-size: clamp(42px, 8.4vw, 118px); text-transform: uppercase; letter-spacing: -.005em }
+.mo h1 em { font-style: normal; color: var(--cat) }
+.mo .dan { font-size: clamp(17px, 1.7vw, 21px); color: var(--chu2); max-width: 62ch }
+.so { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--vien); border: 1px solid var(--vien); border-radius: 14px; overflow: hidden; margin-top: 6px }
+.so div { background: var(--mat); padding: 16px 18px }
+.so b { display: block; font: 700 clamp(25px, 2.8vw, 36px)/1.05 var(--hien); color: var(--chu) }
+.so span { font-size: 13px; color: var(--chu2); line-height: 1.4; display: block; margin-top: 5px }
+
+/* khối 3D */
+.ba-d { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 16px; align-items: stretch }
+.khung3d { position: relative; height: min(74vh, 720px); min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--vien); background: radial-gradient(120% 90% at 50% 0%, #14294a 0%, #091425 55%, #050b18 100%); touch-action: none }
+.khung3d canvas { width: 100%; height: 100%; display: block; cursor: grab }
+.khung3d canvas:active { cursor: grabbing }
+.nhan3d { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.ghim { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: rgba(8, 24, 48, .82); color: #fff; font: 600 13px/1 var(--than); pointer-events: auto; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); transition: background .15s, scale .15s }
+.ghim:hover { scale: 1.15 }
+.ghim.chon { background: var(--nhan); color: #04101f; border-color: #04101f; scale: 1.2 }
+.goc, .lop { position: absolute; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; z-index: 3 }
+.goc { left: 0; top: 0 } .lop { left: 0; bottom: 0; right: 0 }
+.nut { background: rgba(9, 22, 42, .82); border: 1px solid var(--vien); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--chu); backdrop-filter: blur(6px); font-weight: 600 }
+.nut:hover { border-color: var(--nhan) }
+.nut[aria-pressed="true"], .dk .nut[aria-pressed="true"], .chips .nut[aria-pressed="true"] { background: var(--nhan); color: #04101f; border-color: transparent; font-weight: 600 }
+.meo { position: absolute; right: 10px; top: 10px; font-size: 12.5px; color: var(--chu2); background: rgba(9, 22, 42, .7); padding: 5px 10px; border-radius: 999px; z-index: 3; pointer-events: none }
+.the { background: var(--mat); border: 1px solid var(--vien); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: auto; max-height: min(74vh, 720px) }
+.the .ma { display: flex; align-items: center; gap: 10px }
+.the .ma i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: var(--nhan); color: #04101f; display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none }
+.the .ma span { font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--chu2) }
+.the img { border-radius: 10px; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--mat2) }
+.ts { width: 100%; border-collapse: collapse; font-size: 14.5px }
+.ts th, .ts td { text-align: left; vertical-align: top; padding: 8px 0; border-top: 1px solid var(--vien) }
+.ts th { font-weight: 500; color: var(--chu2); width: 40%; padding-right: 12px }
+.ts td sup { color: var(--chu2); font-size: 10.5px; margin-left: 3px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px }
+.chips .nut { background: var(--mat); backdrop-filter: none }
+body.nhap .xn { background: #ffe36a; color: #1a1400; border-radius: 3px; padding: 0 3px }
+body.nhap .xn::after { content: ' [cần xác nhận]'; font-weight: 600 }
+
+/* mô phỏng */
+.dk { display: grid; gap: 12px }
+.dk .hang { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.dk .hang > span { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--chu2); width: 100%; }
+.dk .nut { background: var(--mat2); backdrop-filter: none }
+.truot { display: flex; align-items: center; gap: 10px }
+.truot input { flex: 1; accent-color: var(--nhan); height: 28px }
+.truot output { font: 600 15px var(--than); min-width: 74px; text-align: right; font-variant-numeric: tabular-nums }
+.thang-mau { height: 12px; border-radius: 6px; border: 1px solid var(--vien) }
+.thang-chu { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--chu2); font-variant-numeric: tabular-nums }
+.kq { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.kq div { background: var(--mat2); border-radius: 10px; padding: 10px 12px }
+.kq b { font: 700 22px/1.1 var(--hien); display: block }
+.kq span { font-size: 12.5px; color: var(--chu2); line-height: 1.35; display: block; margin-top: 3px }
+
+.luoi3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px }
+.o { background: var(--mat); border: 1px solid var(--vien); border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start }
+.o .so-lon { font: 700 15px var(--than); color: var(--cat); letter-spacing: .16em; text-transform: uppercase }
+.o p { color: var(--chu2); font-size: 15.5px }
+.o ul { list-style: none; display: grid; gap: 7px; font-size: 15px }
+.o li { padding-left: 16px; position: relative }
+.o li::before { content: ''; position: absolute; left: 0; top: .62em; width: 7px; height: 2px; background: var(--nhan) }
+
+.bang-rong { overflow-x: auto; border: 1px solid var(--vien); border-radius: 14px }
+.bang { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px }
+.bang th, .bang td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--vien); vertical-align: top }
+.bang thead th { border-top: 0; background: var(--mat2); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--chu2); font-weight: 600 }
+.bang tbody th { font-weight: 600; width: 23%; color: var(--chu); background: var(--mat) }
+.bang td:nth-child(2) { color: var(--chu2); width: 27% }
+
+.buoc { counter-reset: b; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; list-style: none }
+.buoc li { counter-increment: b; background: var(--mat); border: 1px solid var(--vien); border-radius: 14px; padding: 18px 18px 18px 62px; position: relative; font-size: 15px; color: var(--chu2) }
+.buoc li::before { content: counter(b); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--nhan); color: var(--nhan); display: grid; place-items: center; font: 700 17px var(--hien) }
+.buoc b { display: block; color: var(--chu); font-weight: 600; margin-bottom: 3px }
+
+.anh { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px }
+.anh figure { position: relative; border-radius: 12px; overflow: hidden; background: var(--mat); grid-column: span 4 }
+.anh figure.rong { grid-column: span 8 } .anh figure.cao { grid-row: span 2 }
+.anh img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/3; cursor: zoom-in }
+.anh figure.rong img { aspect-ratio: 16/7.9 } .anh figure.cao img { aspect-ratio: 3/4.6 }
+.anh figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 9px; font-size: 13px; line-height: 1.35; background: linear-gradient(transparent, rgba(3, 8, 18, .88)); pointer-events: none }
+.phim { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px }
+.phim { grid-template-columns: repeat(2, 1fr) !important } @media (max-width: 760px) { .phim { grid-template-columns: 1fr !important } } .phim { gap: 18px !important; align-items: start } .phim figure { margin: 0 } .phim video { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 12px; background: #080e1c; border: 1px solid var(--vien); display: block }
+.phim figcaption { font-size: 13.5px; color: var(--chu2); margin-top: 6px }
+dialog { border: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto }
+dialog::backdrop { background: rgba(2, 6, 14, .9) }
+dialog img { max-width: 96vw; max-height: 90vh; border-radius: 10px }
+.luu-y { border-left: 3px solid var(--cat); padding: 4px 0 4px 18px; display: grid; gap: 8px; color: var(--chu2); max-width: 86ch }
+.luu-y b { color: var(--chu) }
+footer { padding: 34px var(--le) 60px; border-top: 1px solid var(--vien); color: var(--chu2); font-size: 14px; display: grid; gap: 6px }
+footer b { color: var(--chu) }
+@media (max-width: 980px) {
+  .ba-d { grid-template-columns: 1fr } .the { max-height: none }
+  .khung3d { height: 62vh; min-height: 380px }
+  .anh figure, .anh figure.rong { grid-column: span 6 } .anh figure.cao { grid-row: auto } .anh figure.cao img, .anh figure.rong img { aspect-ratio: 4/3 }
+  .thanh nav { display: none }
+}
+@media (max-width: 560px) { .khung3d { height: 54vh; min-height: 340px } .anh figure, .anh figure.rong { grid-column: span 12 } .meo { display: none } .kq { grid-template-columns: 1fr 1fr } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.kb { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px }
+.kb div { background: var(--mat); border: 1px solid var(--vien); border-radius: 12px; padding: 14px; display: grid; gap: 4px; border-top: 3px solid #c0392b }
+.kb div.gd { border-top-color: #e0a526 }
+.kb b { font: 700 19px var(--hien) } .kb span { font-size: 13.5px; color: var(--chu2) } .kb i { font-style: normal; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #ff8a75 } .kb .gd i { color: #f2c14e }
+.hud { position: absolute; right: 10px; top: 44px; z-index: 3; background: rgba(9,22,42,.82); border: 1px solid var(--vien); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: auto auto; gap: 2px 12px; font-size: 13px; pointer-events: none; font-variant-numeric: tabular-nums }
+.hud span { color: var(--chu2) } .hud b { text-align: right; font-weight: 600 }
+@media (max-width: 980px) { .kb { grid-template-columns: repeat(2, 1fr) } }
+@media (max-width: 560px) { .hud { top: auto; bottom: 96px; right: 8px; font-size: 12px } }
+#b-kb tbody th, #b-kq tbody th { width: auto; white-space: nowrap } #b-kq td { white-space: nowrap } #b-kb td:last-child { white-space: nowrap } #b-kb td:nth-child(3) { min-width: 46%  }
+.mo h1 { font-size: clamp(32px, 4.4vw, 60px) !important; line-height: 1.32 !important; padding-top: .08em }
+.mo-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(20px, 3vw, 40px); align-items: center }
+.mo-2 .chu { display: grid; gap: 16px }
+.mo-2 figure { margin: 0 } .mo-2 img { width: 100%; display: block; border-radius: 16px; aspect-ratio: 16/9.6; object-fit: cover; border: 1px solid var(--vien) }
+.mo-2 figcaption { font-size: 13px; color: var(--chu2); margin-top: 8px }
+@media (max-width: 900px) { .mo-2 { grid-template-columns: 1fr } .mo-2 figure { order: -1 } }
+.bd2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px } .bd2 > div { background: var(--mat); border: 1px solid var(--vien); border-radius: 14px; padding: 14px 12px 8px } @media (max-width: 760px) { .bd2 { grid-template-columns: 1fr } }
+.tg { white-space: nowrap; font-size: clamp(11px, 1.05vw, 15px); color: var(--chu); letter-spacing: .01em } .tg span { color: var(--chu2) }
+.thanh a.dv { display: flex !important; align-items: center; gap: 8px } .thanh a.dv img { width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 2px; flex: none } .thanh a.dv .ten { display: grid; line-height: 1.25; min-width: 0; margin-left: 4px } @media (max-width: 560px) { .thanh a.dv img { width: 32px; height: 32px } .thanh a.dv .ten span { display: none } }
+@media (max-width: 900px) { .tg { font-size: clamp(10px, 2.9vw, 15px) } }
+</style>
+</head>
+<body>
+<header class="thanh">
+  <a class="dv" href="../index.html"><img src="anh/logo_bkhcn.png" alt="Logo Bộ Khoa học và Công nghệ"><img src="anh/logo_tlu.png" alt="Logo Trường Đại học Thủy lợi"><span class="ten"><b>Đề tài ĐTĐL.CN-51/23</b><span>Bộ Khoa học và Công nghệ · Trường Đại học Thủy lợi</span></span></a>
+  <nav aria-label="Mục trong trang"><a href="#hinh-anh">Hình ảnh</a><a href="#mo-hinh">Mô hình 3D</a><a href="#kich-ban">Kịch bản và kết quả</a><a href="#ket-qua">Kết quả</a><a href="#thong-so">Thông số</a></nav>
+</header>
+
+<section class="mo">
+  <div class="mo-2">
+  <div class="chu">
+  <p class="nhan-muc">Thí nghiệm trình diễn · Đập tàu thủy</p>
+  <h1>Đập nổi, <em>chìm xuống</em>, rồi nổi lại</h1>
+  <p class="tg"><span>Nhóm tác giả:</span> PGS.TS. Lê Hải Trung · TS. Đào Hoàng Tùng · TS. Trương Hồng Sơn</p>
+  <p class="dan">Đập tàu thủy là một thân hộp rỗng được kéo nổi tới cửa sông, bơm nước dằn cho chìm xuống ngồi lên ngưỡng đáy để chắn nước, và rút nước dằn để nổi lên khi cần di dời. Thí nghiệm này cho xem trọn chuỗi đó trên một mô hình vỏ trong suốt, và đo từng chuyển động của thân bằng video.</p>
+  </div>
+  <figure><img src="anh/dau_trang.jpg" alt="Mô hình đập tàu thủy vỏ trong suốt nổi trong bể kính phía trên ngưỡng, nhìn từ đầu thân"><figcaption>Mô hình đập tàu thủy nổi phía trên ngưỡng, nhìn từ đầu thân, lượt N4 (03/12/2026)</figcaption></figure>
+  </div>
+  <div class="so">
+    <div><b>376 × 132 × 142 mm</b><span>thân mô hình vỏ trong suốt, hai tầng khoang</span></div>
+    <div><b>khoảng 1:213</b><span>tỉ lệ theo chiều dài so với nguyên mẫu 80 × 30 × 16,99 m</span></div>
+    <div><b>40 lượt thử</b><span>trong bốn đợt, từ tháng 10 đến 07/12/2026</span></div>
+    <div><b>12 kịch bản</b><span>lai dắt, hạ chìm, vận hành; đều đạt yêu cầu</span></div>
+    <div><b>tới 21°</b><span>góc nghiêng ngang lớn nhất đo được khi dằn ở mớn nhỏ</span></div>
+  </div>
+</section>
+
+<section id="hinh-anh">
+  <div class="dau-muc"><p class="nhan-muc">Khung hình và video từ các lượt thử</p><h2>Hình ảnh thí nghiệm</h2></div>
+  <div class="anh" id="anh">
+    <figure><img src="anh/noi_dan.jpg" alt="Mô hình vỏ trong suốt nổi phía trên ngưỡng khi bắt đầu nhận nước dằn" loading="lazy"><figcaption>Thân nổi, bắt đầu nhận nước dằn</figcaption></figure>
+    <figure><img src="anh/chui_dau.jpg" alt="Mô hình chúi về một đầu khi đang chìm dần" loading="lazy"><figcaption>Thân chúi về một đầu khi chìm dần</figcaption></figure>
+    <figure><img src="anh/tren_nguong.jpg" alt="Mô hình nằm phẳng trên ngưỡng dưới mặt nước" loading="lazy"><figcaption>Nằm phẳng trên ngưỡng mô hình</figcaption></figure>
+    <figure><img src="anh/nghieng_ngang.jpg" alt="Mô hình nhìn từ đầu thân với vạch đỏ trên nóc" loading="lazy"><figcaption>Nhìn từ đầu thân: vạch đỏ để đọc góc lắc ngang</figcaption></figure>
+    <figure><img src="anh/nhac_dau.jpg" alt="Một đầu mô hình nhấc khỏi ngưỡng khi rút nước dằn" loading="lazy"><figcaption>Rút dằn: một đầu nhấc khỏi ngưỡng trước</figcaption></figure>
+    <figure><img src="anh/song.jpg" alt="Mô hình dẹt nhỏ được kéo trong sóng đều phía trên ngưỡng" loading="lazy"><figcaption>Kéo mô hình nhỏ trong sóng đều</figcaption></figure>
+  </div>
+  <div class="phim">
+    <figure><video src="phim/ha_chim.mp4" controls muted playsinline preload="none" poster="anh/ha_chim_do.jpg"></video><figcaption>Dằn nước hạ chìm, lượt D2 (02/12/2026), kèm số đo</figcaption></figure>
+    <figure><video src="phim/noi_lai.mp4" controls muted playsinline preload="none" poster="anh/noi_lai_do.jpg"></video><figcaption>Xả dằn nổi lại, lượt RD2 (06/12/2026), kèm số đo</figcaption></figure>
+    <figure><video src="phim/bat_diem.mp4" controls muted playsinline preload="none" poster="anh/bat_diem.jpg"></video><figcaption>Bám ba điểm mũi, giữa, đuôi khi kéo mô hình</figcaption></figure>
+    <figure><video src="phim/keo_trong_song.mp4" controls muted playsinline preload="none" poster="anh/song.jpg"></video><figcaption>Lai dắt trong sóng đều (07/12/2026)</figcaption></figure>
+  </div>
+</section>
+
+<section id="mo-hinh">
+  <div class="dau-muc">
+    <p class="nhan-muc">Xoay, phóng to, bấm chạy</p>
+    <h2>Xem lại thí nghiệm trong không gian ba chiều</h2>
+    <p>Chuyển động của thân mô hình dưới đây phát lại đúng chuỗi số đo từ video của bốn lượt thử: góc nghiêng, cao độ tâm thân và độ trôi ngang theo thời gian. Bấm một số để xem bộ phận đó.</p>
+  </div>
+  <div class="ba-d">
+    <div class="khung3d" id="k1">
+      <canvas aria-label="Mô hình ba chiều của thí nghiệm trình diễn đập tàu thủy, kéo để xoay"></canvas>
+      <div class="nhan3d"></div>
+      <div class="goc" role="group" aria-label="Góc nhìn">
+        <button class="nut" data-goc="toan">Toàn cảnh</button><button class="nut" data-goc="ben">Mặt bên</button><button class="nut" data-goc="dau">Đầu thân</button><button class="nut" data-goc="gan">Cận cảnh</button><button class="nut" data-goc="tren">Từ trên</button>
+      </div>
+      <div class="hud" aria-live="off"><span>Thời gian</span><b id="h-t"></b><span>Góc nghiêng</span><b id="h-g"></b><span>Đáy thân dưới mặt nước</span><b id="h-d"></b><span>Cách mặt ngưỡng</span><b id="h-c"></b></div>
+      <div class="lop" role="group" aria-label="Lượt thử">
+        <button class="nut" data-luot="D2" aria-pressed="true">Hạ chìm, nhìn mặt bên</button><button class="nut" data-luot="N2" aria-pressed="false">Hạ chìm, nhìn đầu thân</button><button class="nut" data-luot="RD2" aria-pressed="false">Nổi lại, nhìn mặt bên</button><button class="nut" data-luot="RN2" aria-pressed="false">Nổi lại, nhìn đầu thân</button>
+        <span style="flex:1"></span>
+        <button class="nut" id="chay">▶ Chạy</button>
+        <input type="range" id="tg" min="0" max="1" step="0.002" value="0" aria-label="Thời gian trong lượt thử" style="flex:1 1 160px;accent-color:var(--nhan);min-width:120px">
+      </div>
+    </div>
+    <aside class="the" id="the" aria-live="polite"></aside>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Chọn bộ phận"></div>
+  <p class="nho" style="margin-top:14px" id="mo-ta-luot"></p>
+  <p class="nho" style="margin-top:6px">Thân mô hình và ngưỡng vẽ theo kích thước đo trong báo cáo. Bể, chân ngưỡng, ống mềm, máy quay vẽ theo sơ đồ. Mực nước dằn trong thân là hình minh họa, không phải số đo. Hai lượt nổi lại diễn ra chậm nên được phát nhanh gấp 6 lần.</p>
+</section>
+
+<section id="kich-ban" style="background:linear-gradient(180deg,#07101f,#050b18)">
+  <div class="dau-muc">
+    <p class="nhan-muc">Ma trận theo thuyết minh đề tài</p>
+    <h2>Mười hai kịch bản và kết quả</h2>
+    <p>Ba loại thí nghiệm theo thuyết minh đề tài, mỗi loại bốn kịch bản là tổ hợp mực nước và sóng ở quy mô công trình thật. Bảng dưới ghi lượt thử và kết quả đo của từng kịch bản.</p>
+  </div>
+  <div class="bang-rong"><table class="bang" id="b-kb"></table></div>
+  <h3 style="margin:34px 0 14px">Thông số đo</h3>
+  <div class="bang-rong"><table class="bang" id="b-do"></table></div>
+  <h3 style="margin:34px 0 14px">Biểu đồ số đo giữa các lượt thử</h3>
+  <div id="bd"></div>
+  <p class="nho" style="margin-top:10px">Chuỗi số đo lấy từ video 30 khung hình mỗi giây của bốn lượt thử. Khi hạ chìm, tâm thân đi xuống đều rồi dừng trên ngưỡng. Khi nổi lại, một đầu thân nhấc khỏi ngưỡng trước nên góc nghiêng tăng rồi mới giảm.</p>
+  <p class="nho" style="margin-top:12px">Sóng ở mô hình theo tỉ lệ 1:57,5: sóng Hs 1,5 m ứng với 26,1 mm, sóng Hs 2,0 m ứng với 34,8 mm. H1/3 là chiều cao sóng có nghĩa đo tại vách kính.</p>
+</section>
+
+<section id="ket-qua">
+  <div class="dau-muc">
+    <p class="nhan-muc">Điều thí nghiệm cho thấy</p>
+    <h2>Kết quả chính và bài học vận hành</h2>
+  </div>
+  <div class="luoi3">
+    <div class="o"><span class="so-lon">Hạ chìm</span><h3>Thân nghiêng mạnh ở giữa chừng, rồi tự về thẳng</h3><p>Khi mớn còn nhỏ, thân nghiêng ngang tới 9 – 21°. Mớn tăng thì thân tự cân bằng lại và nằm phẳng trên ngưỡng, góc không quá 2,1°.</p>
+      <ul><li>Nguyên nhân: mặt thoáng của nước dằn chạy liền trong lòng thân.</li><li>Bài học: chia nhỏ khoang dằn, dằn đối xứng theo cấp, để đáy chạm ngưỡng trước khi nóc ngập.</li></ul></div>
+    <div class="o"><span class="so-lon">Nổi lại</span><h3>Một đầu nhấc trước</h3><p>Khi rút dằn, thân không tách ngưỡng đều: một đầu nhấc lên trước, chúi dọc 5,2 – 8,5°, rồi nghiêng ngang 6,7 – 11,8° khi mớn nhỏ, và trôi qua lại khoảng 0,11 – 0,12 lần chiều dài.</p>
+      <ul><li>Bài học: rút dằn đối xứng theo cặp khoang, neo giữ thân trước khi tách ngưỡng.</li></ul></div>
+    <div class="o"><span class="so-lon">Định vị</span><h3>Đặt đúng tâm ngưỡng cần dẫn hướng</h3><p>Khi chìm tự do, thân trôi chủ yếu theo phương ngang thân. Độ lệch lớn nhất giữa tâm thân và tâm ngưỡng là 96 mm, bằng 0,73 lần bề rộng thân; ở hai buổi 03/12 và 06/12 không quá 34 mm.</p>
+      <ul><li>Bài học: giữ thân nổi có kiểm soát tới sát ngưỡng, có dây neo định vị hoặc chốt dẫn hướng.</li></ul></div>
+    <div class="o"><span class="so-lon">Lai dắt</span><h3>Kéo trong nước lặng: dao động rất nhỏ</h3><p>Ở vận tốc quy đổi 0,42 – 0,99 m/s của công trình thật, mô hình nhấp nhô với độ lệch chuẩn khoảng 0,6 mm và lắc dọc dưới 0,5°.</p>
+      <ul><li>Bể đã tạo được sóng lai dắt quy đổi ở tỉ lệ 1:57,5; mô hình bám mặt sóng với tỉ số đáp ứng đứng 0,44 – 1,15.</li></ul></div>
+    <div class="o"><span class="so-lon">Trên ngưỡng</span><h3>Nằm yên trong mức nhiễu đo</h3><p>Khi đã ngồi lên ngưỡng trong nước lặng, thân đứng yên. Với công trình thật, kết quả nhấn mạnh yêu cầu giữ chiều cao ổn định ngang không nhỏ hơn 4,55 m trong cả chuỗi dằn và chuỗi xả dằn.</p></div>
+    <div class="o"><span class="so-lon">Công trình thật</span><h3>Nguyên mẫu 80 × 30 × 16,99 m</h3><p>Mớn khi lai dắt 14,10 m; dằn ở trạng thái chắn 24.110 m³ nước, ép lên ngưỡng 217 MN. Theo tính toán của đề tài, làm nổi lại thân rỗng chỉ khả thi khi mực nước từ +2,71 m trở lên.</p></div>
+  </div>
+  <div class="luu-y" style="margin-top:26px">
+    <p><b>Phạm vi sử dụng kết quả.</b> Số đo ở tỉ lệ mô hình được quy đổi về công trình thật theo tương tự Froude. Chiều cao thân mô hình lớn gấp khoảng 1,8 lần đồng dạng, nên các góc đo được là cận trên của góc ở công trình thật. Kết quả dùng để hoàn thiện quy trình dằn, xả dằn, định vị và là căn cứ cho mô hình tỉ lệ 1:160 và 1:80 đã thiết kế.</p>
+  </div>
+</section>
+
+<section id="thong-so" style="background:linear-gradient(180deg,#07101f,#050b18)">
+  <div class="dau-muc"><p class="nhan-muc">Theo báo cáo kết quả thí nghiệm trình diễn</p><h2>Thông số</h2></div>
+  <div class="bang-rong"><table class="bang" id="bang"><thead><tr><th>Bộ phận</th><th>Hạng mục</th><th>Thông số</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin:34px 0 14px">Bốn đợt thử</h3>
+  <div class="bang-rong"><table class="bang"><thead><tr><th>Đợt</th><th>Nội dung</th><th>Mô hình và số lượt</th></tr></thead><tbody>
+    <tr><th>Tháng 10/2026</th><td>nổi tự do và lai dắt trong nước lặng</td><td>mô hình hộp nhỏ dài khoảng 0,19 m, tỉ lệ ước 1:400; hai lượt kéo và một lượt đặt tay</td></tr>
+    <tr><th>Tháng 11/2026</th><td>chìm tự do đặt lên ngưỡng</td><td>mô hình hộp năm ô dài 144 mm, tỉ lệ khoảng 1:555; mười lượt</td></tr>
+    <tr><th>02/12/2026</th><td>dằn nước hạ chìm đặt lên ngưỡng, nóc ngập</td><td>mô hình vỏ trong suốt nhiều khoang, tỉ lệ khoảng 1:213; sáu lượt</td></tr>
+    <tr><th>03 – 07/12/2026</th><td>hạ chìm, xả dằn nổi lại, lai dắt trong sóng</td><td>sáu lượt hạ chìm, năm lượt nổi lại trên cùng mô hình; mười lượt kéo một mô hình dẹt nhỏ trong sóng đều</td></tr>
+  </tbody></table></div>
+</section>
+
+
+<footer>
+  <b>Đề tài độc lập cấp quốc gia ĐTĐL.CN-51/23</b>
+  <span>Nghiên cứu một số giải pháp công trình kiểu mới kiểm soát nguồn nước ở các cửa sông lớn phục vụ phát triển kinh tế xã hội vùng Đồng bằng sông Cửu Long</span>
+  <span>Cơ quan chủ trì: Trường Đại học Thủy lợi · Chủ nhiệm: TS. Trương Hồng Sơn</span>
+  <span><a href="../sa_ban/index.html">Xem sa bàn hình thái</a> · <a href="../index.html">Về trang chính của đề tài</a></span>
+</footer>
+<dialog id="xem"><img alt=""></dialog>
+
+<script src="js/three.min.js"></script>
+<script src="js/OrbitControls.js"></script>
+<script src="du_lieu/bo_phan.js"></script>
+<script src="du_lieu/luot.js"></script>
+<script src="js/mo_hinh_tn.js"></script>
+<script>
+(function () {
+  if (new URLSearchParams(location.search).has('nhap')) document.body.classList.add('nhap');
+  var $ = function (s, g) { return (g || document).querySelector(s); }, $$ = function (s, g) { return [].slice.call((g || document).querySelectorAll(s)); };
+  function o(v, c) { return c === 'xn' ? '<span class="xn">' + v + '</span>' : v; }
+  function so(v, n) { return v.toFixed(n).replace('.', ',').replace('-', '−'); }
+  var BP = window.BP, theo = {}; BP.forEach(function (t) { theo[t.id] = t; });
+  var the = $('#the');
+  function veThe(id) { var t = theo[id]; the.innerHTML = '<div class="ma"><i>' + t.so + '</i><span>' + t.nhom + '</span></div><h3>' + t.ten + '</h3><p style="color:var(--chu2);font-size:15.5px">' + t.tom + '</p>' + (t.anh ? '<img src="anh/' + t.anh + '.jpg" alt="Khung hình thí nghiệm: ' + t.ten.toLowerCase() + '">' : '') + '<table class="ts">' + t.ts.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + o(r[1], r[2]) + '</td></tr>'; }).join('') + '</table>'; $$('#chips .nut').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === id); }); }
+  var MT = { D2: 'Lượt D2, ngày 02/12/2026: thân nhận nước dằn, chìm dần và đặt lên ngưỡng; máy quay nhìn mặt bên dài nên góc là góc chúi dọc. Mặt ngưỡng dưới mặt nước khoảng 150 – 174 mm, nóc thân ngập khi nằm yên.', N2: 'Lượt N2, ngày 02/12/2026: cùng thao tác, máy quay nhìn đầu thân nên góc là góc nghiêng ngang. Đây là lượt có góc nghiêng lớn nhất, gần 21° khi mớn còn nhỏ.', RD2: 'Lượt RD2, ngày 06/12/2026: rút nước dằn, một đầu thân nhấc khỏi ngưỡng trước rồi cả thân nổi lên; góc là góc chúi dọc. Nước nông hơn đợt 02/12 nên nóc thân nhô khỏi mặt nước.', RN2: 'Lượt RN2, ngày 06/12/2026: rút nước dằn, máy quay nhìn đầu thân; góc là góc nghiêng ngang, lớn nhất khoảng 12° khi mớn nhỏ.' };
+  var mh = window.dungThiNghiem($('#k1'), {
+    khiChon: veThe,
+    khiDoi: function (x) { $('#h-t').textContent = so(x.t, 1) + ' / ' + so(x.T, 0) + ' s'; $('#h-g').textContent = so(x.goc, 1) + '°'; $('#h-d').textContent = so(x.day, 0) + ' mm'; $('#h-c').textContent = so(x.cach, 0) + ' mm'; $('#tg').value = mh ? mh.st.u : 0; },
+    khiDung: function () { $('#chay').textContent = '▶ Chạy'; }
+  });
+  BP.forEach(function (t) { var b = document.createElement('button'); b.className = 'nut'; b.dataset.id = t.id; b.textContent = t.so + ' · ' + t.ten; b.setAttribute('aria-pressed', 'false'); b.onclick = function () { mh.chon(t.id, true); }; $('#chips').appendChild(b); });
+  veThe('than'); $('#mo-ta-luot').textContent = MT.D2;
+  $$('[data-goc]').forEach(function (b) { b.onclick = function () { mh.goc(b.dataset.goc); }; });
+  $$('[data-luot]').forEach(function (b) { b.onclick = function () { $$('[data-luot]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); var l = b.dataset.luot; mh.dat({ luot: l }); mh.goc(l.indexOf('N') >= 0 ? 'dau' : 'ben'); $('#mo-ta-luot').textContent = MT[l]; mh.chay(true); $('#chay').textContent = '❚❚ Dừng'; }; });
+  $('#chay').onclick = function () { var c = !mh.dangChay(); mh.chay(c); this.textContent = c ? '❚❚ Dừng' : '▶ Chạy'; };
+  $('#tg').oninput = function () { mh.chay(false); $('#chay').textContent = '▶ Chạy'; mh.dat({ u: +this.value }); };
+  var tb = $('#bang tbody');
+  BP.forEach(function (t) { t.ts.forEach(function (r, i) { tb.insertAdjacentHTML('beforeend', '<tr>' + (i === 0 ? '<th rowspan="' + t.ts.length + '">' + t.so + '. ' + t.ten + '</th>' : '') + '<td>' + r[0] + '</td><td>' + o(r[1], r[2]) + '</td></tr>'); }); });
+  var tb2 = window.tnBang(); $('#b-kb').innerHTML = tb2.kb; $('#b-do').innerHTML = tb2['do'];
+  document.getElementById("bd").innerHTML = tnBieuDo(false);
+  var dlg = $('#xem'); $$('#anh img').forEach(function (i) { i.onclick = function () { $('img', dlg).src = i.src; $('img', dlg).alt = i.alt; dlg.showModal(); }; }); dlg.onclick = function () { dlg.close(); };
+  window._mh = mh;
+})();
+</script>
+</body>
+</html>
