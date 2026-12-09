@@ -164,7 +164,7 @@
     // ---------- nhãn số trên mô hình
     var CHO = { long: [3.4, y0 + 0.1, B + 0.02], gia: [2.75, yg + 0.03, B + 0.03], cb: [XC - 0.3, yg - 0.3, B / 2], daq: [1.3, 0.95, -0.62], bon: [1.35, 0.4, 1.08], bom: [-0.72, 0.34, 0.6], dh: [-0.3, 0.7, 0.6], mau: [0.1, 1.02, -0.45], cat: [1.2, y0 + 0.15, 0.25], cong: [XC, y0 + 0.2, B / 2], song: [4.62, yr + 0.16, B / 2] };
     var lop = khung.querySelector('.nhan3d'), ghim = {};
-    window.TB.forEach(function (t) { var e = document.createElement('button'); e.type = 'button'; e.className = 'ghim'; e.textContent = t.so; e.title = t.ten; e.setAttribute('aria-label', t.ten); e.onclick = function () { chon(t.id, true); }; lop.appendChild(e); ghim[t.id] = e; });
+    window.TB.forEach(function (t) { var e = document.createElement('button'); e.type = 'button'; e.className = 'ghim'; e.textContent = t.so; e.title = t.ten; e.setAttribute('aria-label', t.ten); e.onclick = function () { chon(t.id, false); }; lop.appendChild(e); ghim[t.id] = e; });
 
     var dangChon = null, vp = new T.Vector3();
     function sang(id, bat) { if (!nhom[id]) return; nhom[id].traverse(function (o) { if (o.isMesh && o.material && o.material.emissive) { if (!o.userData.rieng) { o.material = o.material.clone(); o.userData.rieng = 1; } o.material.emissive.setHex(bat ? 0x2a7fd6 : 0x000000); o.material.emissiveIntensity = bat ? 0.55 : 0; } }); }

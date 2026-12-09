@@ -114,7 +114,7 @@
       if (st.chay) { var D = window.LUOT[st.luot], Tt = D.t[D.t.length - 1]; st.u += dt * st.toc * (Tt > 100 ? 6 : 1) / Tt; if (st.u >= 1) { st.u = 1; st.chay = false; if (goi.khiDung) goi.khiDung(); } capNhat(); }
       dk.update(); rd.render(sc, cam);
       var w = khung.clientWidth, h = khung.clientHeight;
-      NH.forEach(function (n) { var b = ghim[n[0]]; v3.set(n[2][0], n[2][1], n[2][2]); if (n[3]) than.localToWorld(v3); v3.project(cam); var an = !hienNhan || v3.z > 1 || Math.abs(v3.x) > 1 || Math.abs(v3.y) > 1; b.style.display = an ? 'none' : ''; b.style.transform = 'translate(' + ((v3.x + 1) / 2 * w - 14) + 'px,' + ((1 - v3.y) / 2 * h - 14) + 'px)'; });
+      NH.forEach(function (n) { var b = ghim[n[0]]; v3.set(n[2][0], n[2][1], n[2][2]); if (n[3]) than.localToWorld(v3); v3.project(cam); var an = !hienNhan || v3.z > 1 || Math.abs(v3.x) > 1 || Math.abs(v3.y) > 1; b.style.display = an ? 'none' : ''; var gx = (v3.x + 1) / 2 * w - 14, gy = (1 - v3.y) / 2 * h - 14; if (b._x == null || an || Math.abs(gx - b._x) + Math.abs(gy - b._y) > 60) { b._x = gx; b._y = gy; } else { b._x += (gx - b._x) * 0.12; b._y += (gy - b._y) * 0.12; } b.style.transform = 'translate(' + b._x.toFixed(1) + 'px,' + b._y.toFixed(1) + 'px)'; });
     }
     capNhat(); ve();
     return {

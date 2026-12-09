@@ -76,14 +76,55 @@ window.veDuong = function (o) {
   return s + '</svg>';
 };
 
-/* Biểu đồ từ chuỗi số đo video của bốn lượt thử: cao độ tâm thân và góc nghiêng theo thời gian. */
+/* Hình bốn ô từ chuỗi số đo video của bốn lượt thử (LUOT): (a, b) quỹ đạo trạng thái góc nghiêng theo cao độ tâm, (c) cao độ tâm theo thời gian chuẩn hóa, (d) phân bố góc nghiêng. */
 window.tnBieuDo = function (sang) {
-  var lay = function (ma, k, buoc) { var L = LUOT[ma], p = []; for (var i = 0; i < L.t.length; i += buoc) if (L[k][i] != null) p.push([L.t[i], L[k][i]]); return p; };
-  var mm = function (ds) { var a = 1e9, b = -1e9, x = 0; ds.forEach(function (d) { d.p.forEach(function (q) { a = Math.min(a, q[1]); b = Math.max(b, q[1]); x = Math.max(x, q[0]); }); }); return [a, b, x]; };
-  var tron = function (a, b, n) { var s = Math.pow(10, Math.floor(Math.log10((b - a) / n))); var buoc = [1, 2, 5, 10].map(function (m) { return m * s; }).filter(function (v) { return (b - a) / v <= n; })[0]; return [Math.floor(a / buoc) * buoc, Math.ceil(b / buoc) * buoc, buoc]; };
-  var c = sang ? ['#b45309', '#1e40af'] : ['#f5a524', '#4cc3ff'];
-  var ve = function (tde, k, ty, cap) { var ds = cap.map(function (m, i) { return { ten: m[1], mau: c[i], p: lay(m[0], k, 4) }; }), r = mm(ds), y = tron(r[0], r[1], 6), x = tron(0, r[2], 6);
-    return veDuong({ sang: sang, tde: tde, tx: 'Thời gian (giây)', ty: ty, x: [0, x[1]], y: [y[0], y[1]], nx: Math.round(x[1] / x[2]), ny: Math.round((y[1] - y[0]) / y[2]), ds: ds, cot: 2, khongDiem: true, h: 300 }); };
-  var ha = [['D2', 'Lượt D2, quay mặt bên'], ['N2', 'Lượt N2, quay đầu thân']], noi = [['RD2', 'Lượt RD2, quay mặt bên'], ['RN2', 'Lượt RN2, quay đầu thân']];
-  return '<div class="bd2"><div>' + ve('Hạ chìm: cao độ tâm thân', 'z', 'Cao độ tâm thân (mm)', ha) + '</div><div>' + ve('Hạ chìm: góc nghiêng', 'goc', 'Góc nghiêng (°)', ha) + '</div><div>' + ve('Nổi lại: cao độ tâm thân', 'z', 'Cao độ tâm thân (mm)', noi) + '</div><div>' + ve('Nổi lại: góc nghiêng', 'goc', 'Góc nghiêng (°)', noi) + '</div></div>';
+  var so = function (v) { return ('' + Math.round(v * 100) / 100).replace('.', ',').replace('-', '−'); };
+  var chu = sang ? '#16202e' : '#e4ebf7', mo = sang ? '#55657a' : '#93a4c0', luoi = sang ? '#e3e8ef' : '#18233b', truc = sang ? '#8492a6' : '#42526e', nen = sang ? '#ffffff' : '#0a1326';
+  var MAU = sang ? { D2: '#c2410c', N2: '#1d4ed8', RD2: '#0f766e', RN2: '#7c3aed' } : { D2: '#ff9d5c', N2: '#6aa8ff', RD2: '#3fd6c2', RN2: '#b794ff' };
+  var TEN = { D2: 'D2 · quay mặt bên', N2: 'N2 · quay đầu thân', RD2: 'RD2 · quay mặt bên', RN2: 'RN2 · quay đầu thân' };
+  var tron = function (a, w) { var o = [], n = a.length; for (var i = 0; i < n; i++) { var s = 0, c = 0; for (var k = Math.max(0, i - w); k <= Math.min(n - 1, i + w); k++) if (a[k] != null) { s += a[k]; c++; } o.push(c ? s / c : null); } return o; };
+  var R = {}; ['D2', 'N2', 'RD2', 'RN2'].forEach(function (m) { var L = LUOT[m]; R[m] = { t: L.t, T: L.t[L.t.length - 1], z: L.z, g: L.goc, zs: tron(L.z, 7), gs: tron(L.goc, 7) }; });
+  var T = function (x, y, t, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.c || mo) + '" font-size="' + (o.s || 12.5) + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + (o.b ? ' font-weight="700"' : '') + (o.i ? ' font-style="italic"' : '') + (o.r ? ' transform="rotate(' + o.r + ' ' + x + ' ' + y + ')"' : '') + '>' + t + '</text>'; };
+  var PW = 400, PH = 270;
+  var vach = function (a, b, n) { var s = Math.pow(10, Math.floor(Math.log((b - a) / n) / Math.LN10)), bu = [1, 2, 5, 10].map(function (m) { return m * s; }).filter(function (v) { return (b - a) / v <= n; })[0], lo = Math.floor(a / bu) * bu, hi = Math.ceil(b / bu) * bu, t = []; for (var v = lo; v <= hi + 1e-9; v += bu) t.push(Math.round(v * 1000) / 1000); return { min: lo, max: hi, ticks: t }; };
+  var khung = function (ox, oy, kh, tde, ax, ay) {
+    var X = function (v) { return ox + PW * (v - ax.min) / (ax.max - ax.min); }, Y = function (v) { return oy + PH - PH * (v - ay.min) / (ay.max - ay.min); };
+    var s = T(ox - 56, oy - 16, kh, { c: chu, s: 19, b: 1 }) + T(ox - 30, oy - 16, tde, { c: chu, s: 14, b: 1 });
+    ay.ticks.forEach(function (v) { s += '<line x1="' + ox + '" x2="' + (ox + PW) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + luoi + '"/>' + T(ox - 8, Y(v) + 4, so(v), { a: 'end' }); });
+    ax.ticks.forEach(function (v) { s += '<line x1="' + X(v) + '" x2="' + X(v) + '" y1="' + oy + '" y2="' + (oy + PH) + '" stroke="' + luoi + '"/>' + T(X(v), oy + PH + 17, so(v), { a: 'middle' }); });
+    s += '<rect x="' + ox + '" y="' + oy + '" width="' + PW + '" height="' + PH + '" fill="none" stroke="' + truc + '"/>';
+    s += T(ox + PW / 2, oy + PH + 36, ax.ten, { a: 'middle', c: chu }) + T(ox - 44, oy + PH / 2, ay.ten, { a: 'middle', r: -90, c: chu });
+    return { s: s, X: X, Y: Y };
+  };
+  var mm = function (ms, k) { var a = 1e9, b = -1e9; ms.forEach(function (m) { R[m][k].forEach(function (v) { if (v != null) { a = Math.min(a, v); b = Math.max(b, v); } }); }); var d = (b - a) * 0.06; return [a - d, b + d]; };
+  var chuGiai = function (x, y, ds) { var s = ''; ds.forEach(function (d) { s += (d.k === 'o' ? '<circle cx="' + (x + 7) + '" cy="' + (y - 4) + '" r="5" fill="' + (d.rong ? nen : mo) + '" stroke="' + mo + '" stroke-width="1.8"/>' : '<line x1="' + x + '" x2="' + (x + 16) + '" y1="' + (y - 4) + '" y2="' + (y - 4) + '" stroke="' + d.c + '" stroke-width="' + (d.w || 3) + '" opacity="' + (d.o || 1) + '"/>') + T(x + 21, y, d.t, { s: 11.5, c: chu }); x += 29 + d.t.length * 6.3; }); return s; };
+  /* quỹ đạo trạng thái: đường đậm dần theo thời gian, vòng rỗng = bắt đầu, chấm đặc = kết thúc */
+  var quyDao = function (ox, oy, kh, tde, ms) {
+    var rx = mm(ms, 'zs'), ry = mm(ms, 'gs'), p = khung(ox, oy, kh, tde, Object.assign(vach(rx[0], rx[1], 9), { ten: 'Cao độ tâm thân (mm)' }), Object.assign(vach(ry[0], ry[1], 9), { ten: 'Góc nghiêng (°)' })), s = p.s;
+    if (p.Y(0) > oy && p.Y(0) < oy + PH) s += '<line x1="' + ox + '" x2="' + (ox + PW) + '" y1="' + p.Y(0) + '" y2="' + p.Y(0) + '" stroke="' + truc + '" stroke-dasharray="6 4"/>' + T(ox + PW - 6, p.Y(0) + 15, 'thân nằm ngang', { s: 11.5, a: 'end', i: 1 });
+    ms.forEach(function (m) { var r = R[m], n = r.t.length, K = 36, buoc = Math.ceil(n / K), dau = null, cuoi = null;
+      for (var k = 0; k < K; k++) { var pts = []; for (var i = k * buoc; i <= Math.min(n - 1, (k + 1) * buoc); i++) if (r.zs[i] != null && r.gs[i] != null) { var q = [p.X(r.zs[i]), p.Y(r.gs[i])]; pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); if (!dau) dau = q; cuoi = q; }
+        if (pts.length > 1) s += '<polyline fill="none" stroke="' + MAU[m] + '" stroke-width="2.4" stroke-linecap="round" opacity="' + (0.22 + 0.78 * k / (K - 1)).toFixed(2) + '" points="' + pts.join(' ') + '"/>'; }
+      s += '<circle cx="' + dau[0].toFixed(1) + '" cy="' + dau[1].toFixed(1) + '" r="6" fill="' + nen + '" stroke="' + MAU[m] + '" stroke-width="2.2"/><circle cx="' + cuoi[0].toFixed(1) + '" cy="' + cuoi[1].toFixed(1) + '" r="6" fill="' + MAU[m] + '" stroke="' + nen + '" stroke-width="1.5"/>'; });
+    return s + chuGiai(ox, oy + PH + 58, ms.map(function (m) { return { c: MAU[m], t: TEN[m] }; }).concat([{ k: 'o', rong: 1, t: 'bắt đầu' }, { k: 'o', t: 'kết thúc' }]));
+  };
+  var s = '<svg viewBox="0 0 1040 800" role="img" aria-label="Hình tổng hợp chuyển động của thân mô hình trong bốn lượt thử" style="width:100%;height:auto;display:block;font-family:inherit">';
+  s += quyDao(76, 40, 'a', 'Hạ chìm: quỹ đạo góc nghiêng theo cao độ', ['D2', 'N2']) + quyDao(596, 40, 'b', 'Nổi lại: quỹ đạo góc nghiêng theo cao độ', ['RD2', 'RN2']);
+  /* (c) cao độ tâm theo thời gian chuẩn hóa: nét mảnh là số đo, nét đậm là trung bình trượt */
+  var tat = ['D2', 'N2', 'RD2', 'RN2'], rz = mm(tat, 'z'), c = khung(76, 440, 'c', 'Cao độ tâm thân theo thời gian chuẩn hóa', { min: 0, max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], ten: 'Thời gian chuẩn hóa t / T' }, Object.assign(vach(rz[0], rz[1], 9), { ten: 'Cao độ tâm thân (mm)' }));
+  s += c.s + '<line x1="76" x2="' + (76 + PW) + '" y1="' + c.Y(0) + '" y2="' + c.Y(0) + '" stroke="' + truc + '" stroke-dasharray="6 4"/>';
+  tat.forEach(function (m) { var r = R[m], a = [], b = []; for (var i = 0; i < r.t.length; i++) { var x = c.X(r.t[i] / r.T).toFixed(1); if (r.z[i] != null) a.push(x + ',' + c.Y(r.z[i]).toFixed(1)); if (r.zs[i] != null && i % 2 === 0) b.push(x + ',' + c.Y(r.zs[i]).toFixed(1)); }
+    s += '<polyline fill="none" stroke="' + MAU[m] + '" stroke-width="1" opacity=".32" points="' + a.join(' ') + '"/><polyline fill="none" stroke="' + MAU[m] + '" stroke-width="2.4" points="' + b.join(' ') + '"/>'; });
+  s += chuGiai(76, 768, tat.map(function (m) { return { c: MAU[m], t: m + ' (T = ' + so(Math.round(R[m].T)) + ' s)' }; }));
+  /* (d) phân bố góc nghiêng từng lượt: hộp = tứ phân vị, vạch = trung vị, râu = nhỏ nhất đến lớn nhất */
+  var rg = mm(tat, 'g'), ag = Object.assign(vach(rg[0], rg[1], 9), { ten: 'Góc nghiêng (°)' }), d = khung(596, 440, 'd', 'Phân bố góc nghiêng trong từng lượt', ag, { min: 0, max: 4, ticks: [], ten: '' });
+  s += d.s + '<line x1="' + d.X(0) + '" x2="' + d.X(0) + '" y1="440" y2="' + (440 + PH) + '" stroke="' + truc + '" stroke-dasharray="6 4"/>';
+  tat.forEach(function (m, i) { var v = R[m].g.filter(function (x) { return x != null; }).sort(function (p, q) { return p - q; }), q = function (f) { var k = (v.length - 1) * f, lo = Math.floor(k); return v[lo] + (v[Math.min(v.length - 1, lo + 1)] - v[lo]) * (k - lo); }, y = 440 + PH * (i + 0.5) / 4, h = 15;
+    var st = { lo: v[0], q1: q(0.25), me: q(0.5), q3: q(0.75), hi: v[v.length - 1] };
+    s += '<line x1="' + d.X(st.lo) + '" x2="' + d.X(st.hi) + '" y1="' + y + '" y2="' + y + '" stroke="' + MAU[m] + '" stroke-width="1.6"/>';
+    [st.lo, st.hi].forEach(function (e) { s += '<line x1="' + d.X(e) + '" x2="' + d.X(e) + '" y1="' + (y - 7) + '" y2="' + (y + 7) + '" stroke="' + MAU[m] + '" stroke-width="1.6"/>'; });
+    s += '<rect x="' + d.X(st.q1) + '" y="' + (y - h) + '" width="' + Math.max(2, d.X(st.q3) - d.X(st.q1)) + '" height="' + (2 * h) + '" rx="3" fill="' + MAU[m] + '" fill-opacity=".28" stroke="' + MAU[m] + '" stroke-width="1.8"/><line x1="' + d.X(st.me) + '" x2="' + d.X(st.me) + '" y1="' + (y - h) + '" y2="' + (y + h) + '" stroke="' + MAU[m] + '" stroke-width="3"/>';
+    s += T(598 + 6, y - h - 7, m, { c: MAU[m], s: 12.5, b: 1 }) + T(d.X(st.lo), y + h + 14, so(Math.round(st.lo * 10) / 10) + '°', { s: 11, a: 'middle' }) + T(d.X(st.hi), y + h + 14, so(Math.round(st.hi * 10) / 10) + '°', { s: 11, a: 'middle' }); });
+  s += T(596, 768, 'hộp: tứ phân vị · vạch đậm: trung vị · râu: nhỏ nhất đến lớn nhất', { s: 11.5, c: chu });
+  return s + '</svg>';
 };
